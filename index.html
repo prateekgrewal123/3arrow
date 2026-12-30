@@ -607,6 +607,18 @@
               </div>
               <div class="p-6 space-y-4">
                 <div id="quote-items-list" class="divide-y divide-slate-100 max-h-64 overflow-y-auto text-xs"></div>
+                <div class="pt-3 border-t border-slate-100 space-y-2">
+                  <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Promo / Coupon Code</label>
+                  <div class="flex gap-2">
+                    <input id="coupon-input" type="text" placeholder="e.g., 3ARROW10" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-xs uppercase font-semibold focus:outline-none focus:ring-2 focus:ring-[#0B3C5D]" />
+                    <button type="button" onclick="applyCoupon()" class="px-4 py-2 rounded-lg bg-[#0B3C5D] hover:bg-[#082c45] text-white text-xs font-bold transition">Apply</button>
+                  </div>
+                  <div id="coupon-feedback" class="hidden text-[11px] font-semibold"></div>
+                </div>
+                <div id="quote-discount-row" class="hidden flex justify-between items-center text-xs font-bold text-emerald-700">
+                  <span id="quote-discount-label">Discount</span>
+                  <span id="quote-discount-amt">-$0.00</span>
+                </div>
                 <div class="pt-4 border-t flex justify-between items-baseline">
                   <span class="text-sm font-bold text-slate-700">Estimated Total</span>
                   <span id="quote-total" class="text-3xl font-extrabold text-[#0B3C5D]">$0.00</span>
@@ -983,14 +995,74 @@
           <div class="border-b pb-4">
             <span class="text-xs font-bold uppercase text-[#D97706]">3 Arrow Logistics Inc • Legal</span>
             <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Terms of Service</h1>
-            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026 | California Entity No: 6060693</p>
+            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026 | Last Updated: December 2026 | California Entity No: 6060693</p>
           </div>
-          <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
-            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. Scope of Services & Non-Carrier Disclaimer</h2><p>3 Arrow Logistics Inc (operating 3arrowservices.com) is a California-registered B2B corporation providing administrative dispatch coordination support, TMS/ELD software configuration, digital marketing, and carrier compliance documentation services. <strong>3 Arrow Logistics Inc is NOT a licensed motor carrier, freight broker, or freight forwarder</strong>, and does not operate commercial motor vehicles, take possession of cargo, or haul freight directly.</p></div>
-            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Account Registration & Authorized Use</h2><p>Clients must register an authorized account (via Email or Google) prior to completing checkout. You are responsible for maintaining the confidentiality of your account credentials and for all activities performed under your account.</p></div>
-            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Billing, Currency & Statement Descriptor</h2><p>All services are billed in US Dollars (USD) according to the itemized quote approved by the client prior to checkout. Charges appearing on client credit card or bank statements will be displayed clearly as: <strong>3 ARROW LOGISTICS INC</strong>.</p></div>
-            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">4. Limitation of B2B Liability</h2><p>To the fullest extent permitted by applicable US law, 3 Arrow Logistics Inc’s total cumulative liability arising from or related to any service engagement shall not exceed the total fees actually paid by the client for the specific order giving rise to the claim during the preceding thirty (30) days.</p></div>
-            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">5. Contact Information</h2><p>4657 W Cornell Ave, Fresno, CA 93722, USA | Phone: +1 (507) 620-5481 | Email: billing@3arrowservices.com</p></div>
+          <div class="space-y-5 text-sm text-slate-600 leading-relaxed">
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. Acceptance of Terms & B2B Eligibility</h2><p>By accessing <strong>3arrowservices.com</strong>, registering a Client Portal account, or purchasing any service from <strong>3 Arrow Logistics Inc</strong> (a California corporation, Entity No: 6060693), you represent that you are an authorized representative of a business entity (carrier, owner-operator, or freight brokerage) and agree to be bound by these Terms of Service. If you do not agree, do not use the platform.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Scope of Services & Non-Carrier Disclaimer</h2><p>3 Arrow Logistics Inc provides remote B2B administrative dispatch coordination support, TMS/ELD software configuration, digital marketing & lead generation, and carrier compliance documentation services. <strong>3 Arrow Logistics Inc is NOT a licensed motor carrier, freight broker, or freight forwarder.</strong> We do not own, lease, or operate commercial motor vehicles, do not employ CDL drivers, do not take possession of physical cargo, and do not broker freight independently or assume cargo liability.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Account Security & Client Responsibilities</h2><p>Clients must register an authorized account (via Email & Password or Google) before completing checkout. You are responsible for maintaining the confidentiality of your login credentials, ensuring accurate company/USDOT information, and supplying necessary access, ELD exports, or carrier packets required for onboarding.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">4. Pricing, Coupons, Currency & Statement Descriptor</h2><p>All services are billed in US Dollars (USD) according to the itemized quote approved by the client prior to checkout. Valid promotional coupon codes are applied prior to final billing and cannot be combined unless explicitly stated. All card or bank statement charges appear clearly as: <strong>3 ARROW LOGISTICS INC</strong>.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">5. Intellectual Property & Deliverable Usage</h2><p>Upon full payment, clients receive a non-exclusive, business-use license to use all custom templates, compliance checklists, landing pages, and reports delivered through the engagement. Underlying platform software, calculators, and proprietary workflows remain the intellectual property of 3 Arrow Logistics Inc.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">6. Limitation of B2B Liability & Indemnification</h2><p>To the fullest extent permitted by applicable law, 3 Arrow Logistics Inc is not liable for indirect, incidental, lost-profit, or cargo-related damages arising from carrier operations, broker non-payment, or third-party software outages. Total cumulative liability arising from any engagement shall not exceed the total fees actually paid by the client for the specific order giving rise to the claim during the preceding thirty (30) days.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">7. Governing Law & Dispute Resolution</h2><p>These Terms are governed by the laws of the State of California, USA, without regard to conflict-of-law principles. Any dispute shall first be submitted in good faith to <strong>billing@3arrowservices.com</strong> for resolution within 15 business days prior to formal arbitration or court proceedings in Fresno County, California.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">8. Corporate Contact Information</h2><p>3 Arrow Logistics Inc • 4657 W Cornell Ave, Fresno, CA 93722, USA<br />Phone: +1 (507) 620-5481 • Billing: billing@3arrowservices.com • Support: support@3arrowservices.com</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-refund" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white p-8 sm:p-10 rounded-xl border space-y-6">
+          <div class="border-b pb-4">
+            <span class="text-xs font-bold uppercase text-[#D97706]">3 Arrow Logistics Inc • Legal</span>
+            <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Refund & Cancellation Policy</h1>
+            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026 | Last Updated: December 2026</p>
+          </div>
+          <div class="space-y-5 text-sm text-slate-600 leading-relaxed">
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. 24-Hour Full Cancellation Window</h2><p>Clients may cancel an order for a <strong>100% full refund within 24 hours of purchase</strong>, provided that onboarding, software configuration, account audits, or administrative deliverables have not yet commenced. Cancellation requests must be emailed to <strong>billing@3arrowservices.com</strong> with the Order ID (e.g., <code>3AL-2026-XXXX</code>).</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Partial Refunds & Work-in-Progress</h2><p>Once digital fulfillment or dedicated staff hours have begun, completed milestones and delivered templates are non-refundable. If an engagement is cancelled mid-cycle for documented operational reasons, 3 Arrow Logistics Inc may, at its discretion, issue a prorated credit or partial refund covering only the unused portion of the service period.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Non-Refundable Items</h2><p>Completed one-time audits (such as ELD Log Audits, Route Optimization Audits, or Ad Campaign Audits), Express 24-Hr Priority Processing fees once initiated, and third-party software subscription fees paid directly by the client are non-refundable once delivered.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">4. Refund Processing Timeline</h2><p>Approved refunds are initiated back to the original payment method within <strong>2 business days</strong> of written approval. Depending on your issuing bank or card network, funds typically appear on your statement within <strong>5–10 business days</strong>.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">5. Chargebacks & Good-Faith Resolution</h2><p>All charges appear clearly on statements as <strong>3 ARROW LOGISTICS INC</strong>. If you have any billing question, discrepancy, or concern about a deliverable, please contact <strong>billing@3arrowservices.com</strong> or call <strong>+1 (507) 620-5481</strong> prior to filing a bank dispute or chargeback so our billing desk can resolve the issue quickly.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-privacy" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white p-8 sm:p-10 rounded-xl border space-y-6">
+          <div class="border-b pb-4">
+            <span class="text-xs font-bold uppercase text-[#D97706]">3 Arrow Logistics Inc • Legal</span>
+            <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Privacy Policy</h1>
+            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026 | Last Updated: December 2026</p>
+          </div>
+          <div class="space-y-5 text-sm text-slate-600 leading-relaxed">
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. Information We Collect</h2><p>We collect only the business and account data required to deliver our B2B services, including: full name, company/fleet name, business email address, phone number, billing address, optional USDOT number, saved quote configurations, order history, and support ticket messages.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. How We Use Your Information</h2><p>Collected data is used strictly to: (a) provision and secure your Client Portal account; (b) generate itemized quotes, orders, and printable invoices; (c) fulfill dispatch support, software setup, marketing, and compliance services; (d) respond to support inquiries; and (e) maintain audit-ready billing records.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Payment Security & PCI-DSS Compliance</h2><p>3 Arrow Logistics Inc <strong>never stores raw credit card numbers, expiration dates, or CVV security codes</strong> on our servers or inside Firestore. All online card transactions are processed directly through encrypted, PCI-DSS Level 1 compliant third-party payment processors.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">4. Third-Party Infrastructure & Data Sharing</h2><p>We never sell, rent, or trade your personal or business information. Data is shared only with essential service infrastructure providers (such as Google Firebase for authentication and secure database storage, and our payment processor for billing) bound by confidentiality obligations.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">5. Data Retention, Security & Your Rights</h2><p>Account and invoice records are retained for as long as your account remains active or as required for US tax, accounting, and legal compliance. You may request access to, correction of, or deletion of your account data at any time by emailing <strong>billing@3arrowservices.com</strong>.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-fulfillment" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white p-8 sm:p-10 rounded-xl border space-y-6">
+          <div class="border-b pb-4">
+            <span class="text-xs font-bold uppercase text-[#D97706]">3 Arrow Logistics Inc • Legal</span>
+            <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Service / Fulfillment Policy</h1>
+            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026 | Last Updated: December 2026</p>
+          </div>
+          <div class="space-y-5 text-sm text-slate-600 leading-relaxed">
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. 100% Digital B2B Service Delivery</h2><p>All products and modular add-ons offered by 3 Arrow Logistics Inc on <strong>3arrowservices.com</strong> are <strong>digital business services</strong>. No physical goods are shipped. Immediately after order confirmation, clients receive an Order ID and access to track status inside the Client Portal.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Standard & Express Onboarding Timelines</h2><p>Standard onboarding begins within <strong>24–48 business hours</strong> (Mon–Fri, 8:00 AM – 6:00 PM EST) after payment confirmation. Orders including the <strong>24-Hr Express Priority Processing</strong> add-on receive expedited kickoff within 24 hours.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Service Deliverables & Proof of Fulfillment</h2><p>Each engagement is fulfilled via documented deliverables—such as configured TMS/ELD dashboards, check-call & dispatch logs, Google Business Profile updates, DQ file checklists, or IFTA data sheets. Fulfillment is recorded via timestamped Client Portal status updates and support ticket confirmations.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">4. Client Cooperation & Dependencies</h2><p>Meeting delivery timelines requires the client to supply necessary inputs promptly (e.g., USDOT details, software admin logins, ELD exports, W-9, or carrier authority documents). Delays in receiving client materials extend the delivery window accordingly.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">5. Ongoing Support & Escalations</h2><p>Active clients can raise operations or billing tickets 24/7 inside the Client Portal. Our US support desk responds during business hours via <strong>support@3arrowservices.com</strong> and <strong>+1 (507) 620-5481</strong>.</p></div>
           </div>
         </div>
       </div>
@@ -1211,48 +1283,48 @@
     let currentAddonFilter = 'All';
     let currentStatusFilter = 'all';
     let activeToolTitle = '';
+    let appliedCoupon = null;
 
-    window.purchasedServices = new Set();
+    const COUPONS = {
+      '3ARROW10': { type: 'percent', value: 10, label: '10% Off Promo' },
+      'WELCOME15': { type: 'percent', value: 15, label: '15% Off Welcome Offer' },
+      'FLEET50': { type: 'flat', value: 50, label: '$50 Flat Fleet Discount' }
+    };
 
-    function renderAll20StatusMenu(filterStatus = currentStatusFilter) {
-      currentStatusFilter = filterStatus;
-      const all20 = [
-        ...SERVICES.map(s => ({ id: s.id, title: s.title, cat: s.cat, price: s.price, unit: '', kind: 'Core' })),
-        ...ADDONS.map(a => ({ id: a.id, title: a.title, cat: a.cat, price: a.price, unit: a.unit || '', kind: 'Add-On' }))
-      ];
-      // Show ONLY real purchased services here (do not include Demo Mode preview)
-      const activeCount = all20.filter(x => window.purchasedServices.has(x.id)).length;
-      const inactiveCount = all20.length - activeCount;
-
-      const actEl = document.getElementById('count-active-20');
-      const inactEl = document.getElementById('count-inactive-20');
-      if (actEl) actEl.textContent = activeCount;
-      if (inactEl) inactEl.textContent = inactiveCount;
-
-      document.querySelectorAll('.svc-status-btn').forEach(btn => {
-        const isSel = btn.dataset.sfilter === filterStatus;
-        if (btn.dataset.sfilter === 'all') {
-          btn.className = isSel
-            ? 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white'
-            : 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
-        } else if (btn.dataset.sfilter === 'active') {
-          btn.className = isSel
-            ? 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white'
-            : 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100';
-        } else {
-          btn.className = isSel
-            ? 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-white'
-            : 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+    function applyCoupon() {
+      const input = document.getElementById('coupon-input');
+      const feedback = document.getElementById('coupon-feedback');
+      const code = (input ? input.value : '').trim().toUpperCase();
+      if (!code) {
+        appliedCoupon = null;
+        if (feedback) {
+          feedback.textContent = 'Please enter a coupon code (e.g., 3ARROW10).';
+          feedback.className = 'text-[11px] font-semibold text-red-600';
+          feedback.classList.remove('hidden');
         }
-      });
-
-      const grid = document.getElementById('all-20-status-grid');
-      if (!grid) return;
-
-      const filtered = all20.filter(x => {
-        const isActive = window.purchasedServices.has(x.id);
-        if (filterStatus === 'active') return isActive;
-        if (filterStatus === 'inactive') return !isActive;
+        updateQuote();
+        return;
+      }
+      if (COUPONS[code]) {
+        appliedCoupon = { code, ...COUPONS[code] };
+        if (feedback) {
+          feedback.textContent = `✓ Coupon ${code} applied (${appliedCoupon.label})!`;
+          feedback.className = 'text-[11px] font-semibold text-emerald-700';
+          feedback.classList.remove('hidden');
+        }
+        notify(`✓ Coupon ${code} applied (${appliedCoupon.label})!`);
+      } else {
+        appliedCoupon = null;
+        if (feedback) {
+          feedback.textContent = `Invalid coupon code "${code}". Try 3ARROW10 or WELCOME15.`;
+          feedback.className = 'text-[11px] font-semibold text-red-600';
+          feedback.classList.remove('hidden');
+        }
+        notify(`Invalid coupon code: ${code}`);
+      }
+      updateQuote();
+    }
+    window.applyCoupon = applyCoupon;
         return true;
       });
 
@@ -1681,12 +1753,52 @@
       const q = getQuoteState();
       const totalEl = document.getElementById('quote-total');
       if (totalEl) totalEl.textContent = fmt(q.total);
+      const discRow = document.getElementById('quote-discount-row');
+      const discLabel = document.getElementById('quote-discount-label');
+      const discAmt = document.getElementById('quote-discount-amt');
+      if (discRow && discLabel && discAmt) {
+        if (q.discount > 0 && q.couponCode) {
+          discRow.classList.remove('hidden');
+          discLabel.textContent = `Coupon (${q.couponCode})`;
+          discAmt.textContent = `-${fmt(q.discount)}`;
+        } else {
+          discRow.classList.add('hidden');
+        }
+      }
       const listEl = document.getElementById('quote-items-list');
       if (listEl) {
         listEl.innerHTML = q.items.length
           ? q.items.map(i => `<div class="py-2 flex justify-between gap-2"><span>${i.label}</span><span class="font-bold text-[#0B3C5D]">${fmt(i.total)}</span></div>`).join('')
           : '<div class="py-4 text-center text-slate-400">Select at least one service or add-on.</div>';
       }
+    }
+
+    function getQuoteState() {
+      const dur = DURATIONS.find(d => d.id === selectedDuration) || DURATIONS[0];
+      const items = [];
+      let subtotal = 0;
+
+      SERVICES.filter(s => selectedServices.includes(s.id)).forEach(s => {
+        const lineTotal = Math.round(s.price * dur.mult);
+        items.push({ label: `${s.title} (${dur.label})`, total: lineTotal });
+        subtotal += lineTotal;
+      });
+
+      ADDONS.filter(a => selectedAddons.includes(a.id)).forEach(a => {
+        items.push({ label: `${a.title}${a.unit ? ' (' + a.unit + ')' : ''}`, total: a.price });
+        subtotal += a.price;
+      });
+
+      let discount = 0;
+      if (appliedCoupon && subtotal > 0) {
+        discount = appliedCoupon.type === 'percent'
+          ? Math.round(subtotal * (appliedCoupon.value / 100))
+          : Math.min(appliedCoupon.value, subtotal);
+      }
+      const total = Math.max(0, subtotal - discount);
+
+      return { dur, items, subtotal, discount, couponCode: appliedCoupon ? appliedCoupon.code : null, total };
+    }
     }
 
     function getQuoteState() {
@@ -1902,6 +2014,9 @@
           quoteId,
           duration: q.dur.label,
           items: q.items,
+          subtotal: q.subtotal,
+          discount: q.discount || 0,
+          couponCode: q.couponCode || null,
           total: q.total,
           createdAt: new Date().toISOString()
         });
@@ -1990,6 +2105,9 @@
         await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'orders'), {
           orderId,
           summary: q.items.map(i => i.label).join(', '),
+          subtotal: q.subtotal,
+          discount: q.discount || 0,
+          couponCode: q.couponCode || null,
           total: q.total,
           status: 'Pending Payment',
           termsAcceptedAt: nowIso,
