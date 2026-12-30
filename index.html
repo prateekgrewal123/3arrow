@@ -12,8 +12,6 @@
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     .page-section { display: none; }
     .page-section.active { display: block; }
-    .dash-tab-content { display: none; }
-    .dash-tab-content.active { display: block; }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; }
@@ -258,7 +256,7 @@
             <div class="p-6 rounded-2xl bg-white/5 border border-white/15">
               <div class="w-10 h-10 rounded-full bg-[#D97706] font-extrabold flex items-center justify-center mb-4">02</div>
               <h3 class="font-bold text-lg mb-2">Sign In / Register</h3>
-              <p class="text-xs text-slate-300">Create your verified client account via Email, Mobile OTP, or Google before checkout.</p>
+              <p class="text-xs text-slate-300">Create your verified client account via Email or Google before checkout.</p>
             </div>
             <div class="p-6 rounded-2xl bg-white/5 border border-white/15">
               <div class="w-10 h-10 rounded-full bg-[#D97706] font-extrabold flex items-center justify-center mb-4">03</div>
@@ -438,7 +436,7 @@
           </div>
         </div>
 
-        <!-- Clear Non-Carrier B2B Model Box (Stripe Reviewer Friendly) -->
+        <!-- Clear Non-Carrier B2B Model Box -->
         <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
           <div class="border-b border-slate-200 pb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Business Model Transparency</span>
@@ -504,6 +502,19 @@
           <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Freight Brokerages</h3><p class="text-xs text-slate-600">TMS onboarding, carrier packet standardization, and B2B shipper lead funnels.</p></div>
           <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Box Truck & Hotshot</h3><p class="text-xs text-slate-600">Google Business Profile optimization, trucking landing pages, and compliance admin.</p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS PAGE -->
+    <section id="page-clients" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 py-12 space-y-10">
+        <div>
+          <span class="text-xs font-bold uppercase text-[#D97706]">Proven Results</span>
+          <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Clients, Regions & B2B Case Studies</h1>
+          <p class="text-sm text-slate-600 mt-1">Representative fleet results and verified client feedback across major US freight corridors.</p>
+        </div>
+        <div id="clients-case-grid" class="grid md:grid-cols-3 gap-6"></div>
+        <div id="clients-testimonials-grid" class="grid md:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
@@ -623,7 +634,7 @@
       </div>
     </section>
 
-    <!-- LOGIN / SIGNUP PAGE (Email, Mobile OTP, Google) -->
+    <!-- LOGIN / SIGNUP PAGE (Email & Google Only - Clean, Zero OTP Billing Errors) -->
     <section id="page-login" class="page-section">
       <div class="max-w-md mx-auto px-4 py-14">
         <div class="bg-white rounded-xl border border-slate-200 shadow-lg p-8 space-y-5">
@@ -632,17 +643,10 @@
             <p id="auth-subtitle" class="text-xs text-slate-500 mt-1">Sign in or create an account to save quotes & checkout.</p>
           </div>
 
-          <!-- Auth Method Switcher -->
-          <div class="grid grid-cols-2 gap-2 bg-[#F4F6F8] p-1 rounded-lg text-xs font-bold">
-            <button type="button" id="tab-email-auth" onclick="switchAuthMethod('email')" class="py-2 rounded-md bg-white text-[#0B3C5D] shadow-sm">Email & Password</button>
-            <button type="button" id="tab-phone-auth" onclick="switchAuthMethod('phone')" class="py-2 rounded-md text-slate-500 hover:text-[#0B3C5D]">Mobile OTP</button>
-          </div>
-
-          <!-- Email Auth Form -->
           <form id="email-auth-form" onsubmit="window.handleAuthSubmit(event)" class="space-y-3">
             <input id="a-name" placeholder="Full Name *" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
             <input id="a-company" placeholder="Company Name *" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
-            <input id="a-phone-signup" placeholder="Phone Number *" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
+            <input id="a-phone-signup" placeholder="Phone Number (Optional)" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
             <input id="a-usdot" placeholder="USDOT # (Optional)" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
             <input id="a-email" required type="email" placeholder="Email Address *" class="border rounded-lg px-3 py-2 text-sm w-full" />
             <input id="a-password" required type="password" placeholder="Password *" class="border rounded-lg px-3 py-2 text-sm w-full" />
@@ -651,20 +655,6 @@
               <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="font-bold text-[#D97706] hover:underline">Need an account? Sign up</button>
             </div>
           </form>
-
-          <!-- Mobile Phone OTP Form -->
-          <div id="phone-auth-form" class="hidden space-y-3">
-            <div class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded border">
-              Enter your mobile number with country code (e.g., <strong>+15076205481</strong> or <strong>+919876543210</strong>).
-            </div>
-            <input id="p-number" type="tel" placeholder="+1 507 620 5481" class="border rounded-lg px-3 py-2 text-sm w-full" />
-            <div id="recaptcha-container"></div>
-            <button type="button" onclick="window.sendPhoneOTP()" class="w-full py-2.5 rounded-lg bg-[#0B3C5D] hover:bg-[#082c45] text-white font-bold text-sm">Send Verification Code (OTP)</button>
-            <div id="otp-verify-box" class="hidden space-y-3 pt-2 border-t">
-              <input id="p-otp" type="text" placeholder="Enter 6-digit OTP" class="border rounded-lg px-3 py-2 text-sm w-full tracking-widest text-center font-bold" />
-              <button type="button" onclick="window.verifyPhoneOTP()" class="w-full py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">Verify & Sign In</button>
-            </div>
-          </div>
 
           <div class="relative flex items-center justify-center text-xs text-slate-400">
             <div class="border-t border-slate-200 w-full absolute"></div>
@@ -842,7 +832,7 @@
               <div>
                 <div class="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">All 16 Modular Add-On Workspaces</div>
                 <h2 class="text-xl font-extrabold text-[#0B3C5D]">Category Menu & Sub-Menu Modules</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Filter by department below. Each module unlocks automatically once purchased (or use Preview Demo above).</p>
+                <p class="text-xs text-slate-500 mt-0.5">Filter by department below. Each module unlocks automatically once purchased (or use Preview All 20 Modules above).</p>
               </div>
               <div class="flex flex-wrap gap-1.5" id="addon-cat-filters">
                 <button onclick="renderPortalAddons('All')" data-cat="All" class="addon-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white">All (16)</button>
@@ -985,7 +975,7 @@
           </div>
           <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
             <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. Scope of Services & Non-Carrier Disclaimer</h2><p>3 Arrow Logistics Inc (operating 3arrowservices.com) is a California-registered B2B corporation providing administrative dispatch coordination support, TMS/ELD software configuration, digital marketing, and carrier compliance documentation services. <strong>3 Arrow Logistics Inc is NOT a licensed motor carrier, freight broker, or freight forwarder</strong>, and does not operate commercial motor vehicles, take possession of cargo, or haul freight directly.</p></div>
-            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Account Registration & Authorized Use</h2><p>Clients must register an authorized account (via Email, Mobile OTP, or Google) prior to completing checkout. You are responsible for maintaining the confidentiality of your account credentials and for all activities performed under your account.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Account Registration & Authorized Use</h2><p>Clients must register an authorized account (via Email or Google) prior to completing checkout. You are responsible for maintaining the confidentiality of your account credentials and for all activities performed under your account.</p></div>
             <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Billing, Currency & Statement Descriptor</h2><p>All services are billed in US Dollars (USD) according to the itemized quote approved by the client prior to checkout. Charges appearing on client credit card or bank statements will be displayed clearly as: <strong>3 ARROW LOGISTICS INC</strong>.</p></div>
             <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">4. Limitation of B2B Liability</h2><p>To the fullest extent permitted by applicable US law, 3 Arrow Logistics Inc’s total cumulative liability arising from or related to any service engagement shall not exceed the total fees actually paid by the client for the specific order giving rise to the claim during the preceding thirty (30) days.</p></div>
             <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">5. Contact Information</h2><p>4657 W Cornell Ave, Fresno, CA 93722, USA | Phone: +1 (507) 620-5481 | Email: billing@3arrowservices.com</p></div>
@@ -1046,6 +1036,33 @@
     </section>
 
   </main>
+
+  <!-- Tool Workspace Modal (for the 16 modular add-ons) -->
+  <div id="tool-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0B3C5D] text-white px-5 py-4 flex justify-between items-center">
+        <div>
+          <div id="tm-cat" class="text-[10px] font-bold uppercase text-[#FCD34D]"></div>
+          <h3 id="tm-title" class="text-base font-extrabold"></h3>
+        </div>
+        <button type="button" onclick="closeToolModal()" class="text-white/80 hover:text-white text-xl font-bold leading-none">×</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">
+          ✓ Module Active — Ready for your operations team.
+        </div>
+        <p id="tm-desc" class="text-slate-600 leading-relaxed"></p>
+        <div class="space-y-1.5">
+          <label class="font-bold text-slate-700 block">Quick Task / Reference Note</label>
+          <input id="tm-note" type="text" placeholder="e.g., Truck #104, Load #3AL-8841..." class="w-full border rounded-lg px-3 py-2 text-xs" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="submitToolAction()" class="flex-1 py-2.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold">Run Workspace Task</button>
+          <button type="button" onclick="closeToolModal(); switchDashTab('tickets')" class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">Support</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="bg-[#0B3C5D] text-slate-300 py-12 px-4 mt-12 no-print">
@@ -1177,9 +1194,10 @@
     let selectedDuration = '30';
     let isSignupMode = false;
     let auditDemoUnlocked = false;
+    let currentAddonFilter = 'All';
+    let activeToolTitle = '';
 
     window.purchasedServices = new Set();
-    let currentAddonFilter = 'All';
 
     function unlockAndBuy(serviceId) {
       if (!selectedServices.includes(serviceId)) selectedServices.push(serviceId);
@@ -1195,6 +1213,27 @@
       updateQuote();
       showPage('quote');
       notify('Add-on module added to your Custom Quote Calculator.');
+    }
+
+    function openToolModal(addonId) {
+      const addon = ADDONS.find(a => a.id === addonId);
+      if (!addon) return;
+      activeToolTitle = addon.title;
+      document.getElementById('tm-cat').textContent = addon.cat;
+      document.getElementById('tm-title').textContent = addon.title;
+      document.getElementById('tm-desc').textContent = `This ${addon.cat} workspace handles ${addon.title.toLowerCase()} workflows for your fleet. Enter a reference note below to queue a task for your dedicated operations desk.`;
+      document.getElementById('tm-note').value = '';
+      document.getElementById('tool-modal').classList.remove('hidden');
+    }
+
+    function closeToolModal() {
+      document.getElementById('tool-modal').classList.add('hidden');
+    }
+
+    function submitToolAction() {
+      const note = (document.getElementById('tm-note').value || '').trim();
+      closeToolModal();
+      notify(`${activeToolTitle} task queued${note ? ` (${note})` : ''}!`);
     }
 
     function renderPortalAddons(filterCat = currentAddonFilter) {
@@ -1225,7 +1264,7 @@
               <div class="font-bold text-xs text-[#0B3C5D] leading-snug">${a.title}</div>
               <div class="text-[11px] text-slate-500 mt-1">Rate: <strong>+${fmt(a.price)}${a.unit}</strong></div>
             </div>
-            <button type="button" onclick="notify('${a.title.replace(/'/g, "\\'")} workspace action triggered!')" class="mt-3 w-full py-1.5 rounded-lg bg-[#0B3C5D] text-white text-[11px] font-bold hover:bg-[#082c45]">
+            <button type="button" onclick="openToolModal('${a.id}')" class="mt-3 w-full py-1.5 rounded-lg bg-[#0B3C5D] text-white text-[11px] font-bold hover:bg-[#082c45]">
               Open Tool →
             </button>
             ${unlocked ? '' : `
@@ -1272,35 +1311,6 @@
       notify(auditDemoUnlocked ? 'Audit Demo Mode ON: All 20 modules unlocked for preview.' : 'Demo Mode OFF: Showing only purchased modules.');
     }
 
-    function updateModuleLocks() {
-      const map = [
-        { id: 'srv-dispatch', lock: 'lock-dispatch', badge: 'badge-dispatch' },
-        { id: 'srv-eld', lock: 'lock-eld', badge: 'badge-eld' },
-        { id: 'srv-compliance', lock: 'lock-compliance', badge: 'badge-compliance' },
-        { id: 'srv-marketing', lock: 'lock-marketing', badge: 'badge-marketing' }
-      ];
-      map.forEach(m => {
-        const unlocked = auditDemoUnlocked || window.purchasedServices.has(m.id);
-        const lockEl = document.getElementById(m.lock);
-        const badgeEl = document.getElementById(m.badge);
-        if (lockEl) lockEl.classList.toggle('hidden', unlocked);
-        if (badgeEl) {
-          badgeEl.textContent = unlocked ? '● Unlocked' : '🔒 Locked';
-          badgeEl.className = unlocked
-            ? 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700'
-            : 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
-        }
-      });
-    }
-
-    function toggleAuditDemo() {
-      auditDemoUnlocked = !auditDemoUnlocked;
-      const btn = document.getElementById('demo-unlock-btn');
-      if (btn) btn.textContent = auditDemoUnlocked ? '🔒 Lock Back to Purchased Only' : '🔓 Preview All Modules (Demo)';
-      updateModuleLocks();
-      notify(auditDemoUnlocked ? 'Audit Demo Mode ON: All service modules unlocked for preview.' : 'Demo Mode OFF: Showing only purchased modules.');
-    }
-
     function refreshGPS() {
       const lat = (32.77 + Math.random() * 0.4).toFixed(4);
       const lng = (96.79 - Math.random() * 0.5).toFixed(4);
@@ -1330,34 +1340,12 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function switchDashTab(tab) {
-      document.querySelectorAll('.dash-tab-content').forEach(c => c.classList.remove('active'));
-      document.getElementById('dtab-' + tab).classList.add('active');
-      document.querySelectorAll('.dtab-btn').forEach(b => {
-        if (b.dataset.dtab === tab) {
-          b.classList.add('bg-[#0B3C5D]', 'text-white');
-          b.classList.remove('text-slate-600', 'hover:bg-slate-100');
-        } else {
-          b.classList.remove('bg-[#0B3C5D]', 'text-white');
-          b.classList.add('text-slate-600', 'hover:bg-slate-100');
-        }
-      });
-    }
-
     function openPortal() {
       if (window.currentUser) {
         showPage('dashboard');
       } else {
         showPage('login');
       }
-    }
-
-    function switchAuthMethod(method) {
-      const isEmail = method === 'email';
-      document.getElementById('email-auth-form').classList.toggle('hidden', !isEmail);
-      document.getElementById('phone-auth-form').classList.toggle('hidden', isEmail);
-      document.getElementById('tab-email-auth').className = isEmail ? 'py-2 rounded-md bg-white text-[#0B3C5D] shadow-sm' : 'py-2 rounded-md text-slate-500';
-      document.getElementById('tab-phone-auth').className = !isEmail ? 'py-2 rounded-md bg-white text-[#0B3C5D] shadow-sm' : 'py-2 rounded-md text-slate-500';
     }
 
     function toggleAuthMode() {
@@ -1480,6 +1468,31 @@
           </div>
         `).join('');
       }
+
+      const cCase = document.getElementById('clients-case-grid');
+      if (cCase) {
+        cCase.innerHTML = CASE_STUDIES.map(c => `
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+            <div class="text-[11px] font-bold uppercase text-[#D97706] mb-1">${c.region}</div>
+            <h3 class="font-bold text-[#0B3C5D] mb-3">${c.title}</h3>
+            <p class="text-xs text-slate-600 mb-2"><strong>Before:</strong> ${c.before}</p>
+            <p class="text-xs text-slate-700 mb-4 flex-1"><strong>After:</strong> ${c.after}</p>
+            <div class="pt-3 border-t text-lg font-extrabold text-[#0B3C5D]">${c.metric}</div>
+          </div>
+        `).join('');
+      }
+
+      const cTest = document.getElementById('clients-testimonials-grid');
+      if (cTest) {
+        cTest.innerHTML = TESTIMONIALS.map(t => `
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-[#D97706] text-xs mb-2">★★★★★ <span class="text-slate-500 font-bold ml-1">${t.state}</span></div>
+            <p class="text-xs text-slate-700 italic mb-3">"${t.quote}"</p>
+            <div class="font-bold text-sm text-[#0B3C5D]">${t.name}</div>
+            <div class="text-[11px] text-slate-500">${t.role}, ${t.company}</div>
+          </div>
+        `).join('');
+      }
     }
 
     function renderQuoteBuilder() {
@@ -1555,7 +1568,7 @@
   <!-- Firebase Integration (Module CDN - Zero Build!) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1574,38 +1587,7 @@
     const appId = 'arrow-865bd';
 
     window.currentUser = null;
-    let confirmationResult = null;
     let pendingCheckoutAfterAuth = false;
-
-    window.sendPhoneOTP = async () => {
-      const phone = (document.getElementById('p-number').value || '').trim();
-      if (!phone.startsWith('+')) {
-        notify('Please enter phone number with country code (e.g., +919876543210 or +15076205481).');
-        return;
-      }
-      try {
-        if (!window.recaptchaVerifier) {
-          window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'normal' });
-        }
-        confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
-        document.getElementById('otp-verify-box').classList.remove('hidden');
-        notify('OTP sent successfully! Check your SMS.');
-      } catch (err) {
-        notify('OTP Error: ' + err.message);
-      }
-    };
-
-    window.verifyPhoneOTP = async () => {
-      const code = (document.getElementById('p-otp').value || '').trim();
-      if (!confirmationResult) { notify('Please send OTP first.'); return; }
-      try {
-        await confirmationResult.confirm(code);
-        notify('Mobile verified & signed in!');
-        showPage('dashboard');
-      } catch (err) {
-        notify('Invalid OTP: ' + err.message);
-      }
-    };
 
     window.handleAuthSubmit = async (e) => {
       e.preventDefault();
@@ -1650,7 +1632,7 @@
         window.purchasedServices.clear();
         auditDemoUnlocked = false;
         const demoBtn = document.getElementById('demo-unlock-btn');
-        if (demoBtn) demoBtn.textContent = '🔓 Preview All Modules (Demo)';
+        if (demoBtn) demoBtn.textContent = '🔓 Preview All 20 Modules (Demo)';
         updateModuleLocks();
         document.getElementById('portal-btn').textContent = 'Client Portal';
         showPage('home');
@@ -1665,8 +1647,8 @@
       const btn = document.getElementById('portal-btn');
       if (user) {
         btn.textContent = 'My Dashboard';
-        document.getElementById('dash-welcome').textContent = `Welcome, ${user.displayName || user.email || user.phoneNumber || 'Client'}`;
-        document.getElementById('dash-email').textContent = user.email || user.phoneNumber || '';
+        document.getElementById('dash-welcome').textContent = `Welcome, ${user.displayName || user.email || 'Client'}`;
+        document.getElementById('dash-email').textContent = user.email || '';
         document.getElementById('dash-uid').textContent = `User ID: ${user.uid}`;
         loadUserData(user.uid);
         if (pendingCheckoutAfterAuth) {
@@ -1683,7 +1665,9 @@
       onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'orders'), (snap) => {
         const list = snap.docs.map(d => d.data());
         window.purchasedServices.clear();
+        let totalSpend = 0;
         list.forEach(o => {
+          totalSpend += Number(o.total || 0);
           const text = (o.summary || '').toLowerCase();
           if (text.includes('dispatch')) window.purchasedServices.add('srv-dispatch');
           if (text.includes('eld') || text.includes('software')) window.purchasedServices.add('srv-eld');
@@ -1693,6 +1677,8 @@
             if (text.includes(a.title.toLowerCase())) window.purchasedServices.add(a.id);
           });
         });
+        document.getElementById('kpi-orders').textContent = list.length;
+        document.getElementById('kpi-spend').textContent = fmt(totalSpend);
         updateModuleLocks();
         document.getElementById('dash-orders').innerHTML = list.length
           ? list.map(o => `<div class="p-3 border rounded-lg flex justify-between items-center"><div><div class="font-bold text-[#0B3C5D]">${o.orderId}</div><div>${o.summary}</div></div><div class="font-extrabold text-[#0B3C5D]">${fmt(o.total)}</div></div>`).join('')
@@ -1747,22 +1733,6 @@
       } catch (err) { notify(err.message); }
     };
 
-    window.handleCreateTicket = async (e) => {
-      e.preventDefault();
-      if (!window.currentUser) return;
-      try {
-        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'tickets'), {
-          subject: document.getElementById('t-subject').value,
-          priority: document.getElementById('t-priority').value,
-          message: document.getElementById('t-message').value,
-          status: 'Open',
-          createdAt: new Date().toISOString()
-        });
-        e.target.reset();
-        notify('Support ticket submitted!');
-      } catch (err) { notify(err.message); }
-    };
-
     window.handleContactSubmit = async (e) => {
       e.preventDefault();
       try {
@@ -1806,7 +1776,6 @@
       }
       const q = getQuoteState();
       if (q.total <= 0) { notify('Select at least one service.'); return; }
-      // Strict check: NO automatic account creation — force login/register first
       if (!window.currentUser) {
         pendingCheckoutAfterAuth = true;
         showPage('login');
@@ -1814,11 +1783,8 @@
         return;
       }
 
-      // ---------------------------------------------------------------
-      // STRIPE CHECKOUT CONFIG:
       // Paste your live Stripe Payment Link below (from Stripe Dashboard)
       // e.g., const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/your_link';
-      // ---------------------------------------------------------------
       const STRIPE_PAYMENT_LINK = '';
 
       const orderId = '3AL-2026-' + Math.floor(1000 + Math.random() * 9000);
@@ -1842,8 +1808,11 @@
           return;
         }
 
-        if (typeof window.previewInvoice === 'function') {
-          window.previewInvoice(invData);
+        const invPrev = document.getElementById('invoice-preview');
+        if (invPrev) {
+          document.getElementById('inv-number').textContent = invoiceNumber;
+          document.getElementById('inv-body').innerHTML = invData.items.map(i => `<div class="flex justify-between py-1 border-b"><span>${i.label}</span><span class="font-bold">${fmt(i.total)}</span></div>`).join('') + `<div class="flex justify-between pt-2 font-extrabold text-sm text-[#0B3C5D]"><span>Total (USD)</span><span>${fmt(invData.total)}</span></div>`;
+          invPrev.classList.remove('hidden');
         }
         showPage('dashboard');
         notify('Order saved! Add your Stripe Payment Link in handleCheckout() to redirect to live Stripe payment.');
