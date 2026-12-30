@@ -598,6 +598,11 @@
               <h2 class="text-base font-bold text-[#0B3C5D] mb-4">3. Optional Modular Add-Ons</h2>
               <div id="quote-addons-list" class="grid sm:grid-cols-2 gap-2"></div>
             </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+              <h2 class="text-base font-bold text-[#0B3C5D] mb-1">4. Fine-Tune Volume (Micro Add-Ons)</h2>
+              <p class="text-[11px] text-slate-500 mb-4">Adjust exact per-unit quantities to match your fleet’s weekly document, call, or lane volume.</p>
+              <div id="quote-micro-list" class="grid sm:grid-cols-2 gap-3"></div>
+            </div>
           </div>
           <div class="lg:col-span-5 sticky top-24">
             <div class="bg-white rounded-xl border border-slate-200 shadow-lg overflow-hidden">
@@ -1212,6 +1217,13 @@
       { id: '90', label: '90 Days', mult: 1.95 }
     ];
 
+    const MICRO_ADDONS = [
+      { id: 'mic-doc', title: 'Extra Compliance / BOL Page', price: 1, unit: 'page', max: 50 },
+      { id: 'mic-call', title: 'Additional Check-Call Log', price: 2, unit: 'call', max: 40 },
+      { id: 'mic-follow', title: 'Extra Broker Follow-Up', price: 5, unit: 'packet', max: 30 },
+      { id: 'mic-lane', title: 'Priority Lane Rate Check', price: 10, unit: 'lane', max: 25 }
+    ];
+
     const CASE_STUDIES = [
       { title: 'Multi-State Dry Van Fleet — Dispatch & Compliance Overhaul', region: 'Dallas, TX • 14 Power Units', before: '18+ hrs/week spent manually filling broker packets and formatting IFTA spreadsheets.', after: 'Centralized packet templates, automated BOL folders, and weekly route audits.', metric: '16.5 hrs/wk saved' },
       { title: 'Regional Freight Brokerage — TMS & Lead Gen Modernization', region: 'Atlanta, GA • 6-Desk Brokerage', before: 'Disconnected spreadsheets for load tracking and zero digital search presence.', after: 'Full TMS setup, automated email invoicing, and shipper lead landing page.', metric: '+11 Shipper Leads' },
@@ -1227,6 +1239,7 @@
     let selectedServices = ['srv-dispatch'];
     let selectedAddons = [];
     let selectedDuration = '30';
+    let microCounts = { 'mic-doc': 0, 'mic-call': 0, 'mic-follow': 0, 'mic-lane': 0 };
     let isSignupMode = false;
     let auditDemoUnlocked = false;
     let currentAddonFilter = 'All';
@@ -1237,7 +1250,9 @@
     const COUPONS = {
       '3ARROW10': { type: 'percent', value: 10, label: '10% Off Promo' },
       'WELCOME15': { type: 'percent', value: 15, label: '15% Off Welcome Offer' },
-      'FLEET50': { type: 'flat', value: 50, label: '$50 Flat Fleet Discount' }
+      'FLEET50': { type: 'flat', value: 50, label: '$50 Flat Fleet Discount' },
+      'SAVE20': { type: 'percent', value: 20, label: '20% Off Special' },
+      'OFF100': { type: 'flat', value: 100, label: '$100 Flat Discount' }
     };
 
     function applyCoupon() {
@@ -1579,6 +1594,16 @@
       updateQuote();
     }
 
+    function changeMicro(id, delta) {
+      const m = MICRO_ADDONS.find(x => x.id === id);
+      if (!m) return;
+      const next = Math.max(0, Math.min(m.max, (microCounts[id] || 0) + delta));
+      microCounts[id] = next;
+      renderQuoteBuilder();
+      updateQuote();
+    }
+    window.changeMicro = changeMicro;
+
     function switchDashTab(tab) {
       document.querySelectorAll('.dash-tab').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById('dash-tab-' + tab);
@@ -1730,6 +1755,23 @@
           </button>`;
         }).join('');
       }
+      const microContainer = document.getElementById('quote-micro-list');
+      if (microContainer) {
+        microContainer.innerHTML = MICRO_ADDONS.map(m => {
+          const qty = microCounts[m.id] || 0;
+          return `<div class="flex items-center justify-between gap-2 p-3 rounded-lg border ${qty > 0 ? 'border-[#0B3C5D] bg-[#0B3C5D]/5' : 'border-slate-200'} text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-[#0B3C5D] truncate">${m.title}</div>
+              <div class="text-[10px] text-slate-500">${fmt(m.price)} / ${m.unit} ${qty > 0 ? `• <strong>${fmt(qty * m.price)}</strong>` : ''}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeMicro('${m.id}', -1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 font-bold text-slate-700 leading-none">−</button>
+              <span class="w-5 text-center font-bold text-[#0B3C5D]">${qty}</span>
+              <button type="button" onclick="changeMicro('${m.id}', 1)" class="w-6 h-6 rounded bg-[#0B3C5D] hover:bg-[#082c45] font-bold text-white leading-none">+</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
     }
 
     function updateQuote() {
@@ -1770,6 +1812,15 @@
       ADDONS.filter(a => selectedAddons.includes(a.id)).forEach(a => {
         items.push({ label: `${a.title}${a.unit ? ' (' + a.unit + ')' : ''}`, total: a.price });
         subtotal += a.price;
+      });
+
+      MICRO_ADDONS.forEach(m => {
+        const qty = microCounts[m.id] || 0;
+        if (qty > 0) {
+          const lineTotal = qty * m.price;
+          items.push({ label: `${m.title} (×${qty} ${m.unit}${qty > 1 ? 's' : ''})`, total: lineTotal });
+          subtotal += lineTotal;
+        }
       });
 
       let discount = 0;
