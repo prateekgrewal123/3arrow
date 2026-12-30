@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Confirmed | 3 Arrow Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  </style>
+</head>
+<body class="bg-[#F4F6F8] text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <div class="bg-[#0B3C5D] text-slate-100 text-xs py-1.5 px-4">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4">
+        <a href="tel:+15076205481" class="hover:text-[#FCD34D] font-medium">📞 +1 (507) 620-5481</a>
+        <a href="mailto:billing@3arrowservices.com" class="hidden sm:inline hover:text-[#FCD34D]">✉️ billing@3arrowservices.com</a>
+      </div>
+      <div class="text-[11px] text-slate-300">3 Arrow Logistics Inc (CA Entity #6060693)</div>
+    </div>
+  </div>
+
+  <!-- Main Confirmation Card -->
+  <main class="flex-1 flex items-center justify-center p-4 py-12">
+    <div class="max-w-xl w-full bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-br from-[#072840] to-[#0B3C5D] text-white px-8 py-10 text-center space-y-3">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-3xl text-emerald-300 shadow-lg">
+          ✓
+        </div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[#FCD34D]">Payment Successful</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold">Thank You for Your Order!</h1>
+        <p class="text-slate-300 text-sm max-w-md mx-auto">
+          Your payment to <strong>3 Arrow Logistics Inc</strong> has been received and your onboarding is now queued.
+        </p>
+      </div>
+
+      <!-- Body Details -->
+      <div class="p-8 space-y-6">
+        <!-- Order Reference Box -->
+        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3 text-sm">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-500">Order Reference</div>
+            <div id="ty-order-id" class="font-mono font-extrabold text-[#0B3C5D] text-base mt-0.5">Confirmed</div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+            ● Payment Received
+          </span>
+        </div>
+
+        <!-- What Happens Next -->
+        <div class="space-y-3">
+          <h2 class="text-sm font-extrabold text-[#0B3C5D] uppercase tracking-wider">What Happens Next</h2>
+          <div class="space-y-2.5 text-xs text-slate-700">
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-[#0B3C5D] text-white font-bold flex items-center justify-center text-[11px]">1</span>
+              <div><strong>Email Receipt & Descriptor:</strong> Stripe has sent a payment receipt. Your statement will clearly show <strong>3 ARROW LOGISTICS INC</strong>.</div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-[#0B3C5D] text-white font-bold flex items-center justify-center text-[11px]">2</span>
+              <div><strong>24–48 Hr Onboarding:</strong> Our operations desk will review your order and reach out within 24–48 business hours (Mon–Fri, 8 AM – 6 PM EST).</div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-[#D97706] text-white font-bold flex items-center justify-center text-[11px]">3</span>
+              <div><strong>Track in Client Portal:</strong> View your order status, raise support tickets, or update your USDOT profile anytime inside your portal.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="https://3arrowservices.com/#dashboard" class="flex-1 text-center py-3 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold text-sm shadow transition">
+            Open Client Portal →
+          </a>
+          <a href="https://3arrowservices.com/#home" class="flex-1 text-center py-3 rounded-lg border border-slate-300 hover:bg-slate-50 text-[#0B3C5D] font-bold text-sm transition">
+            Back to Home
+          </a>
+        </div>
+
+        <!-- Support Footer -->
+        <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
+          Questions about your order? Email <a href="mailto:billing@3arrowservices.com" class="font-semibold text-[#0B3C5D] underline">billing@3arrowservices.com</a> or call <a href="tel:+15076205481" class="font-semibold text-[#0B3C5D] underline">+1 (507) 620-5481</a>.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-5 text-center text-xs text-slate-400">
+    © 2026 3 Arrow Logistics Inc • 4657 W Cornell Ave, Fresno, CA 93722
+  </footer>
+
+  <script>
+    // Read Order ID from URL query string (e.g., ?orderId=3AL-2026-1234)
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('orderId');
+    const orderEl = document.getElementById('ty-order-id');
+    if (orderId && orderEl) {
+      orderEl.textContent = orderId;
+    }
+  </script>
+</body>
+</html>
