@@ -1868,309 +1868,358 @@
 
     window.currentUser = null;
     let pendingCheckoutAfterAuth = false;
+    let unsubOrders = null;
+    let unsubQuotes = null;
+    let unsubTickets = null;
 
-    window.handleAuthSubmit = async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('a-email').value;
-      const password = document.getElementById('a-password').value;
-      try {
-        if (isSignupMode) {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'main'), {
-            name: document.getElementById('a-name').value,
-            company: document.getElementById('a-company').value,
-            phone: document.getElementById('a-phone-signup').value,
-            usdot: document.getElementById('a-usdot').value,
-            email,
-            createdAt: new Date().toISOString()
-          });
-          notify('Account created! Welcome to your Client Portal.');
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-          notify('Signed in successfully!');
-        }
-        showPage('dashboard');
-      } catch (err) {
-        notify(err.message);
-      }
-    };
+    function clearUserListeners() {
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubQuotes) { unsubQuotes(); unsubQuotes = null; }
+      if (unsubTickets) { unsubTickets(); unsubTickets = null; }
+    }
 
-    window.handleGoogleLogin = async () => {
-      try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
-        notify('Signed in with Google!');
-        showPage('dashboard');
-      } catch (err) {
-        notify(err.message);
-      }
-    };
-
-    window.handleSignOut = async () => {
-      try {
-        await signOut(auth);
-        window.currentUser = null;
-        window.purchasedServices.clear();
-        auditDemoUnlocked = false;
-        const demoBtn = document.getElementById('demo-unlock-btn');
-        if (demoBtn) demoBtn.textContent = '🔓 Preview All 20 Modules (Demo)';
-        updateModuleLocks();
-        document.getElementById('portal-btn').textContent = 'Client Portal';
-        showPage('home');
-        notify('Signed out safely.');
-      } catch (err) {
-        notify(err.message);
-      }
-    };
+    function withTimeout(promise, ms = 12000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Firestore timeout — check your internet or Firestore Rules.')), ms)
+        )
+      ]);
+    }
 
     onAuthStateChanged(auth, (user) => {
+      clearUserListeners();
       window.currentUser = user;
-      const btn = document.getElementById('portal-btn');
+      const portalBtn = document.getElementById('portal-btn');
       if (user) {
-        btn.textContent = 'My Dashboard';
+        if (portalBtn) portalBtn.textContent = 'Dashboard';
         document.getElementById('dash-welcome').textContent = `Welcome, ${user.displayName || user.email || 'Client'}`;
         document.getElementById('dash-email').textContent = user.email || '';
-        document.getElementById('dash-uid').textContent = `User ID: ${user.uid}`;
+        document.getElementById('dash-uid').textContent = `UID: ${user.uid}`;
         loadUserData(user.uid);
         if (pendingCheckoutAfterAuth) {
           pendingCheckoutAfterAuth = false;
           showPage('quote');
-          notify('Signed in! Now review and click Checkout.');
+          notify('Signed in! Click Proceed to Secure Checkout to continue.');
         }
       } else {
-        btn.textContent = 'Client Portal';
+        if (portalBtn) portalBtn.textContent = 'Client Portal';
+        window.purchasedServices = new Set();
+        updateModuleLocks();
       }
     });
 
     function loadUserData(uid) {
-      if (!uid) return;
-      onSnapshot(
-        collection(db, 'artifacts', appId, 'users', uid, 'orders'),
-        (snap) => {
-          const list = snap.docs.map(d => d.data());
-          window.purchasedServices.clear();
-          let totalSpend = 0;
-          list.forEach(o => {
-            totalSpend += Number(o.total || 0);
-            if (o.status === 'In Progress' || o.status === 'Paid' || o.status === 'Completed') {
-              const text = (o.summary || '').toLowerCase();
-              if (text.includes('dispatch')) window.purchasedServices.add('srv-dispatch');
-              if (text.includes('eld') || text.includes('software')) window.purchasedServices.add('srv-eld');
-              if (text.includes('compliance')) window.purchasedServices.add('srv-compliance');
-              if (text.includes('marketing') || text.includes('lead')) window.purchasedServices.add('srv-marketing');
-              ADDONS.forEach(a => {
-                if (text.includes(a.title.toLowerCase())) window.purchasedServices.add(a.id);
-              });
-            }
-          });
-          document.getElementById('kpi-orders').textContent = list.length;
-          document.getElementById('kpi-spend').textContent = fmt(totalSpend);
-          updateModuleLocks();
-          document.getElementById('dash-orders').innerHTML = list.length
-            ? list.map(o => `<div class="p-3 border rounded-lg flex flex-wrap justify-between items-center gap-2"><div><div class="font-bold text-[#0B3C5D]">${o.orderId} <span class="ml-2 px-2 py-0.5 rounded-full text-[10px] ${o.status === 'Pending Payment' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${o.status}</span></div><div class="text-slate-600 mt-0.5">${o.summary}</div></div><div class="font-extrabold text-[#0B3C5D]">${fmt(o.total)}</div></div>`).join('')
-            : 'No orders yet.';
-        },
-        (err) => { console.warn('Orders sync error:', err.message); }
-      );
+      clearUserListeners();
 
-      onSnapshot(
-        collection(db, 'artifacts', appId, 'users', uid, 'quotes'),
-        (snap) => {
-          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          document.getElementById('kpi-quotes').textContent = list.length;
-          document.getElementById('dash-quotes').innerHTML = list.length
-            ? list.map(q => `<div class="p-4 border border-slate-200 rounded-xl flex flex-wrap justify-between items-center gap-3"><div><div class="font-mono font-bold text-[#0B3C5D]">${q.quoteId}</div><div class="text-slate-500">${q.duration} • ${(q.items || []).length} items</div></div><div class="flex items-center gap-2"><span class="font-extrabold text-[#0B3C5D] mr-1">${fmt(q.total)}</span><button onclick="window.resumeQuote('${q.duration}')" class="px-3 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-[11px] font-bold">Load in Calculator</button><button onclick="window.deleteSavedQuote('${q.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold">Delete</button></div></div>`).join('')
-            : 'No saved quotes yet.';
-        },
-        (err) => { console.warn('Quotes sync error:', err.message); notify('Could not load saved quotes: ' + err.message); }
-      );
+      const ordersCol = collection(db, 'artifacts', appId, 'users', uid, 'orders');
+      unsubOrders = onSnapshot(ordersCol, (snap) => {
+        if (!auth.currentUser) return;
+        const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        orders.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        const kpiOrders = document.getElementById('kpi-orders');
+        const kpiSpend = document.getElementById('kpi-spend');
+        if (kpiOrders) kpiOrders.textContent = orders.length;
+        const totalSpend = orders.reduce((s, o) => s + Number(o.amountPaid || 0), 0);
+        if (kpiSpend) kpiSpend.textContent = fmt(totalSpend);
 
-      onSnapshot(
-        collection(db, 'artifacts', appId, 'users', uid, 'tickets'),
-        (snap) => {
-          const list = snap.docs.map(d => d.data());
-          document.getElementById('kpi-tickets').textContent = list.length;
-          document.getElementById('dash-tickets').innerHTML = list.length
-            ? list.map(t => `<div class="p-4 border border-slate-200 rounded-xl space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-[#0B3C5D]">${t.subject}</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">${t.status}</span></div><div class="text-slate-500">${t.category} • Priority: <strong>${t.priority}</strong></div><p class="text-slate-700 pt-1">${t.message}</p></div>`).join('')
-            : 'No support tickets yet.';
-        },
-        (err) => { console.warn('Tickets sync error:', err.message); }
-      );
+        const purchased = new Set();
+        orders.forEach(o => {
+          (o.serviceIds || []).forEach(id => purchased.add(id));
+          (o.addonIds || []).forEach(id => purchased.add(id));
+        });
+        window.purchasedServices = purchased;
+        updateModuleLocks();
+
+        const container = document.getElementById('dash-orders');
+        if (!container) return;
+        container.innerHTML = orders.length ? orders.map(o => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <div class="font-mono font-bold text-[#0B3C5D]">${o.orderId || o.id}</div>
+              <div class="text-slate-600 mt-0.5">${o.summary || 'Custom Package'} • ${o.durationLabel || 'Custom'}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">${o.createdAt ? new Date(o.createdAt).toLocaleString() : ''}</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-extrabold text-[#0B3C5D] text-sm">${fmt(o.amountPaid || 0)}</span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${o.status || 'Pending'}</span>
+            </div>
+          </div>
+        `).join('') : '<div class="text-slate-500">No orders yet.</div>';
+      }, (err) => {
+        if (auth.currentUser && err?.code !== 'permission-denied') {
+          notify('Could not load orders: ' + err.message);
+        }
+      });
+
+      const quotesCol = collection(db, 'artifacts', appId, 'users', uid, 'quotes');
+      unsubQuotes = onSnapshot(quotesCol, (snap) => {
+        if (!auth.currentUser) return;
+        const quotes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        quotes.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        const kpiQuotes = document.getElementById('kpi-quotes');
+        if (kpiQuotes) kpiQuotes.textContent = quotes.length;
+
+        const container = document.getElementById('dash-quotes');
+        if (!container) return;
+        container.innerHTML = quotes.length ? quotes.map(q => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <div class="font-mono font-bold text-[#0B3C5D]">${q.quoteId || q.id}</div>
+              <div class="text-slate-600 mt-0.5">${q.durationLabel || 'Custom'} • ${(q.items || []).length} items</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">${q.createdAt ? new Date(q.createdAt).toLocaleString() : ''}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-[#0B3C5D] text-sm mr-2">${fmt(q.totalAmount || 0)}</span>
+              <button type="button" onclick="window.resumeQuote('${q.durationLabel || '30 Days'}')" class="px-3 py-1.5 rounded bg-[#0B3C5D] text-white text-[11px] font-bold">Resume</button>
+              <button type="button" onclick="window.deleteQuote('${q.id}')" class="px-3 py-1.5 rounded bg-red-50 text-red-700 border border-red-200 text-[11px] font-bold">Delete</button>
+            </div>
+          </div>
+        `).join('') : '<div class="text-slate-500">No saved quotes yet.</div>';
+      }, (err) => {
+        if (auth.currentUser && err?.code !== 'permission-denied') {
+          notify('Could not load saved quotes: ' + err.message);
+        }
+      });
+
+      const ticketsCol = collection(db, 'artifacts', appId, 'users', uid, 'tickets');
+      unsubTickets = onSnapshot(ticketsCol, (snap) => {
+        if (!auth.currentUser) return;
+        const tickets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        tickets.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        const kpiTickets = document.getElementById('kpi-tickets');
+        if (kpiTickets) kpiTickets.textContent = tickets.length;
+
+        const container = document.getElementById('dash-tickets');
+        if (!container) return;
+        container.innerHTML = tickets.length ? tickets.map(t => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-[#0B3C5D]">${t.subject}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">${t.status || 'Open'}</span>
+            </div>
+            <div class="text-[11px] text-slate-500">${t.category} • Priority: <strong>${t.priority}</strong></div>
+            <p class="text-slate-600 text-xs">${t.message}</p>
+          </div>
+        `).join('') : '<div class="text-slate-500">No support tickets yet.</div>';
+      }, (err) => {
+        if (auth.currentUser && err?.code !== 'permission-denied') {
+          notify('Could not load tickets: ' + err.message);
+        }
+      });
     }
 
-    window.deleteSavedQuote = async (docId) => {
-      if (!window.currentUser || !docId) return;
+    window.deleteQuote = async (docId) => {
+      if (!auth.currentUser) return;
       try {
-        await deleteDoc(doc(db, 'artifacts', appId, 'users', window.currentUser.uid, 'quotes', docId));
+        await deleteDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'quotes', docId));
         notify('Saved quote deleted.');
       } catch (err) {
         notify('Delete failed: ' + err.message);
       }
     };
 
+    window.handleAuthSubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('a-email').value.trim();
+      const password = document.getElementById('a-password').value;
+      const btn = document.getElementById('auth-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Please wait...';
+      try {
+        if (isSignupMode) {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'main'), {
+            fullName: document.getElementById('a-name').value.trim(),
+            companyName: document.getElementById('a-company').value.trim(),
+            phone: document.getElementById('a-phone-signup').value.trim(),
+            usdot: document.getElementById('a-usdot').value.trim(),
+            email,
+            createdAt: new Date().toISOString()
+          });
+          notify('Account created! Welcome to 3 Arrow Services.');
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          notify('Signed in successfully!');
+        }
+        showPage(pendingCheckoutAfterAuth ? 'quote' : 'dashboard');
+      } catch (err) {
+        notify(err.message || 'Authentication failed.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = isSignupMode ? 'Create Account' : 'Sign In';
+      }
+    };
+
+    window.handleGoogleLogin = async () => {
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+        notify('Signed in with Google!');
+        showPage(pendingCheckoutAfterAuth ? 'quote' : 'dashboard');
+      } catch (err) {
+        notify('Google Sign-In failed: ' + err.message);
+      }
+    };
+
+    window.handleSignOut = async () => {
+      clearUserListeners();
+      try {
+        await signOut(auth);
+        notify('Signed out successfully.');
+        showPage('home');
+      } catch (err) {
+        notify('Sign out error: ' + err.message);
+      }
+    };
+
     window.handleSaveQuote = async () => {
-      if (!window.currentUser) {
+      if (!auth.currentUser) {
         pendingCheckoutAfterAuth = true;
+        notify('Please sign in first to save your quote.');
         showPage('login');
-        window.notify('Please sign in or create an account to save quotes.');
         return;
       }
       const q = getQuoteState();
-      if (q.total <= 0) {
-        window.notify('Select at least one service or add-on before saving.');
+      if (!q.items.length) {
+        notify('Please select at least one service or add-on.');
         return;
       }
       const btn = document.getElementById('save-quote-btn');
-      const statusBox = document.getElementById('save-quote-status');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Saving...';
-      }
-      const quoteId = 'QT-' + Math.floor(10000 + Math.random() * 90000);
+      const status = document.getElementById('save-quote-status');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
       try {
-        const writePromise = addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'quotes'), {
+        const quoteId = 'QT-' + Math.floor(10000 + Math.random() * 90000);
+        await withTimeout(addDoc(collection(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'quotes'), {
           quoteId,
-          duration: q.dur.label,
+          userId: auth.currentUser.uid,
+          serviceIds: [...selectedServices],
+          addonIds: [...selectedAddons],
+          durationId: selectedDuration,
+          durationLabel: q.dur.label,
           items: q.items,
           subtotal: q.subtotal,
-          discount: q.discount || 0,
-          couponCode: q.couponCode || null,
-          total: q.total,
+          discount: q.discount,
+          couponCode: q.couponCode,
+          totalAmount: q.total,
           createdAt: new Date().toISOString()
-        });
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('Firestore timeout — check your internet or Firestore Rules.')), 6000)
-        );
-        await Promise.race([writePromise, timeoutPromise]);
-
-        if (btn) btn.textContent = '✓ Quote Saved!';
-        if (statusBox) {
-          statusBox.textContent = `✓ Quote ${quoteId} saved to your Client Portal!`;
-          statusBox.className = 'p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold text-center';
-          statusBox.classList.remove('hidden');
+        }));
+        if (status) {
+          status.textContent = `✓ Quote ${quoteId} saved to your Client Portal!`;
+          status.classList.remove('hidden');
         }
-        window.notify(`✓ Quote ${quoteId} saved to your Client Portal!`);
+        notify(`✓ Quote ${quoteId} saved to your Client Portal!`);
       } catch (err) {
-        if (btn) btn.textContent = 'Save Quote to Client Portal';
-        if (statusBox) {
-          statusBox.textContent = `Could not save quote: ${err.message}`;
-          statusBox.className = 'p-2.5 rounded-lg bg-red-50 border border-red-300 text-red-700 text-xs font-bold text-center';
-          statusBox.classList.remove('hidden');
-        }
-        window.notify('Save failed: ' + err.message);
+        notify('Could not save quote: ' + err.message);
       } finally {
-        setTimeout(() => {
-          if (btn) {
-            btn.disabled = false;
-            btn.textContent = 'Save Quote to Client Portal';
-          }
-          if (statusBox) statusBox.classList.add('hidden');
-        }, 4500);
+        btn.disabled = false;
+        btn.textContent = 'Save Quote to Client Portal';
+      }
+    };
+
+    window.handleCheckout = async () => {
+      const checked = document.getElementById('terms-check')?.checked;
+      if (!checked) {
+        notify('Please accept the Terms of Service, Refund Policy, and Privacy Policy first.');
+        return;
+      }
+      const q = getQuoteState();
+      if (!q.items.length || q.total <= 0) {
+        notify('Your quote is empty. Select at least one service or add-on.');
+        return;
+      }
+      if (!auth.currentUser) {
+        pendingCheckoutAfterAuth = true;
+        notify('Please sign in or create an account before checkout.');
+        showPage('login');
+        return;
+      }
+      const btn = document.getElementById('checkout-btn');
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+      try {
+        const orderId = '3AL-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const nowIso = new Date().toISOString();
+        await withTimeout(setDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'orders', orderId), {
+          orderId,
+          userId: auth.currentUser.uid,
+          serviceIds: [...selectedServices],
+          addonIds: [...selectedAddons],
+          summary: q.items.map(i => i.label).slice(0, 2).join(', '),
+          items: q.items,
+          durationLabel: q.dur.label,
+          amountPaid: q.total,
+          status: 'Pending Payment (Stripe Coming Soon)',
+          termsAcceptedAt: nowIso,
+          createdAt: nowIso
+        }));
+        notify(`Order ${orderId} saved! Stripe is not available right now — our team will contact you shortly.`);
+        showPage('dashboard');
+        switchDashTab('orders');
+      } catch (err) {
+        notify('Checkout error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Proceed to Secure Checkout (Stripe) →';
       }
     };
 
     window.handleCreateTicket = async (e) => {
       e.preventDefault();
-      if (!window.currentUser) return;
+      if (!auth.currentUser) {
+        notify('Please sign in to submit a support ticket.');
+        return;
+      }
       try {
-        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'tickets'), {
-          subject: document.getElementById('t-subject').value,
+        await withTimeout(addDoc(collection(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'tickets'), {
+          subject: document.getElementById('t-subject').value.trim(),
           category: document.getElementById('t-category').value,
           priority: document.getElementById('t-priority').value,
-          message: document.getElementById('t-message').value,
+          message: document.getElementById('t-message').value.trim(),
           status: 'Open',
           createdAt: new Date().toISOString()
-        });
+        }));
         e.target.reset();
-        notify('Support ticket submitted! Our ops team has been notified.');
-      } catch (err) { notify(err.message); }
+        notify('Support ticket submitted!');
+      } catch (err) {
+        notify('Could not create ticket: ' + err.message);
+      }
     };
 
     window.handleSaveProfile = async (e) => {
       e.preventDefault();
-      if (!window.currentUser) return;
+      if (!auth.currentUser) return;
       try {
-        await setDoc(doc(db, 'artifacts', appId, 'users', window.currentUser.uid, 'profile', 'main'), {
-          name: document.getElementById('p-name').value,
-          company: document.getElementById('p-company').value,
-          phone: document.getElementById('p-phone').value,
-          usdot: document.getElementById('p-usdot').value,
-          address: document.getElementById('p-address').value,
+        await withTimeout(setDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'profile', 'main'), {
+          fullName: document.getElementById('p-name').value.trim(),
+          companyName: document.getElementById('p-company').value.trim(),
+          phone: document.getElementById('p-phone').value.trim(),
+          usdot: document.getElementById('p-usdot').value.trim(),
+          billingAddress: document.getElementById('p-address').value.trim(),
           updatedAt: new Date().toISOString()
-        }, { merge: true });
-        notify('Company & USDOT profile saved!');
-      } catch (err) { notify(err.message); }
+        }, { merge: true }));
+        notify('Company profile saved!');
+      } catch (err) {
+        notify('Could not save profile: ' + err.message);
+      }
     };
 
     window.handleContactSubmit = async (e) => {
       e.preventDefault();
       try {
-        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'inquiries'), {
-          name: document.getElementById('c-name').value,
-          company: document.getElementById('c-company').value,
-          email: document.getElementById('c-email').value,
-          phone: document.getElementById('c-phone').value,
-          message: document.getElementById('c-message').value,
+        await withTimeout(addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'inquiries'), {
+          name: document.getElementById('c-name').value.trim(),
+          company: document.getElementById('c-company').value.trim(),
+          email: document.getElementById('c-email').value.trim(),
+          phone: document.getElementById('c-phone').value.trim(),
+          message: document.getElementById('c-message').value.trim(),
           createdAt: new Date().toISOString()
-        });
+        }));
         e.target.reset();
-        notify('Message sent! Our team responds within 1 business day.');
-      } catch (err) { notify(err.message); }
-    };
-
-    window.handleCheckout = async () => {
-      const termsEl = document.getElementById('terms-check');
-      if (!termsEl || !termsEl.checked) {
-        window.notify('Please accept the Terms of Service, Refund Policy, and Privacy Policy first.');
-        return;
-      }
-      const q = getQuoteState();
-      if (q.total <= 0) {
-        window.notify('Select at least one service.');
-        return;
-      }
-      if (!window.currentUser) {
-        pendingCheckoutAfterAuth = true;
-        showPage('login');
-        window.notify('Please Sign In or Create an Account to complete checkout.');
-        return;
-      }
-
-      const checkoutBtn = document.getElementById('checkout-btn');
-      const originalText = checkoutBtn ? checkoutBtn.textContent : 'Proceed to Secure Checkout (Stripe) →';
-      if (checkoutBtn) {
-        checkoutBtn.disabled = true;
-        checkoutBtn.textContent = 'Saving Pending Order...';
-      }
-
-      const orderId = '3AL-2026-' + Math.floor(1000 + Math.random() * 9000);
-      const nowIso = new Date().toISOString();
-      try {
-        const writePromise = addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'orders'), {
-          orderId,
-          summary: q.items.map(i => i.label).join(', '),
-          subtotal: q.subtotal,
-          discount: q.discount || 0,
-          couponCode: q.couponCode || null,
-          total: q.total,
-          status: 'Pending Payment',
-          termsAcceptedAt: nowIso,
-          createdAt: nowIso
-        });
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('Firestore timeout — check your internet or Firestore Rules.')), 6000)
-        );
-        await Promise.race([writePromise, timeoutPromise]);
-
-        window.notify('Stripe is not available right now. Order saved as Pending Payment — our billing team will follow up.');
-        showPage('dashboard');
-        switchDashTab('orders');
+        notify('Thank you! Your inquiry has been received.');
       } catch (err) {
-        window.notify('Checkout notice: ' + err.message);
-      } finally {
-        if (checkoutBtn) {
-          checkoutBtn.disabled = false;
-          checkoutBtn.textContent = originalText;
-        }
+        notify('Inquiry could not be sent: ' + err.message);
       }
     };
   </script>
