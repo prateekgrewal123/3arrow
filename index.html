@@ -546,6 +546,83 @@
       </div>
     </section>
 
+    <!-- SERVICES CATALOG PAGE -->
+    <section id="page-services" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 py-12 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Complete B2B Catalog</span>
+            <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">All Services & Modular Add-Ons</h1>
+            <p class="text-sm text-slate-600 mt-1">Select any core service or add-on to configure your exact USD quote.</p>
+          </div>
+          <button onclick="showPage('quote')" class="px-5 py-2.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-sm font-bold">
+            Open Quote Calculator →
+          </button>
+        </div>
+        <div id="services-catalog-grid" class="grid md:grid-cols-2 gap-6"></div>
+        <div>
+          <h2 class="text-xl font-bold text-[#0B3C5D] mb-4">16 Modular Add-Ons</h2>
+          <div id="services-addons-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM QUOTE CALCULATOR & CHECKOUT PAGE -->
+    <section id="page-quote" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Interactive Builder</span>
+          <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Custom Quote Calculator & Checkout</h1>
+          <p class="text-sm text-slate-600 mt-1">Select your services, duration, and add-ons for transparent itemized USD pricing.</p>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+              <h2 class="text-base font-bold text-[#0B3C5D] mb-4">1. Select Core Services</h2>
+              <div id="quote-services-list" class="grid sm:grid-cols-2 gap-3"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+              <h2 class="text-base font-bold text-[#0B3C5D] mb-3">2. Service Duration</h2>
+              <div id="quote-durations-list" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+              <h2 class="text-base font-bold text-[#0B3C5D] mb-4">3. Optional Modular Add-Ons</h2>
+              <div id="quote-addons-list" class="grid sm:grid-cols-2 gap-2"></div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 sticky top-24">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-lg overflow-hidden">
+              <div class="bg-[#0B3C5D] px-6 py-4 text-white flex justify-between items-center">
+                <span class="font-bold">Itemized Quote Summary</span>
+                <span class="text-xs bg-white/15 px-2.5 py-1 rounded font-semibold">USD</span>
+              </div>
+              <div class="p-6 space-y-4">
+                <div id="quote-items-list" class="divide-y divide-slate-100 max-h-64 overflow-y-auto text-xs"></div>
+                <div class="pt-4 border-t flex justify-between items-baseline">
+                  <span class="text-sm font-bold text-slate-700">Estimated Total</span>
+                  <span id="quote-total" class="text-3xl font-extrabold text-[#0B3C5D]">$0.00</span>
+                </div>
+                <div class="bg-[#F4F6F8] p-4 rounded-lg border text-xs space-y-2">
+                  <label class="flex items-start gap-2 cursor-pointer">
+                    <input type="checkbox" id="terms-check" class="mt-0.5 w-4 h-4 accent-[#0B3C5D]" />
+                    <span>I agree to the <button type="button" onclick="showPage('terms')" class="underline font-bold text-[#0B3C5D]">Terms of Service</button>, <button type="button" onclick="showPage('refund')" class="underline font-bold text-[#0B3C5D]">Refund Policy</button>, and <button type="button" onclick="showPage('privacy')" class="underline font-bold text-[#0B3C5D]">Privacy Policy</button>.</span>
+                  </label>
+                  <div class="text-[11px] text-slate-600 pt-1 border-t">Statement descriptor: <strong>3 ARROW LOGISTICS INC</strong></div>
+                </div>
+                <button type="button" onclick="window.handleCheckout()" class="w-full py-3.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold text-sm shadow transition">
+                  Proceed to Secure Checkout (Stripe) →
+                </button>
+                <p class="text-[11px] text-center text-slate-500">4 Core Pillars + 16 Modular Add-Ons available • Billed via Stripe</p>
+                <button type="button" onclick="window.handleSaveQuote()" class="w-full py-2.5 rounded-lg border border-[#0B3C5D] text-[#0B3C5D] hover:bg-[#0B3C5D]/5 font-bold text-xs transition">
+                  Save Quote to Client Portal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- LOGIN / SIGNUP PAGE (Email, Mobile OTP, Google) -->
     <section id="page-login" class="page-section">
       <div class="max-w-md mx-auto px-4 py-14">
@@ -614,7 +691,7 @@
           </div>
           <div class="flex flex-wrap gap-2 items-center">
             <button id="demo-unlock-btn" onclick="toggleAuditDemo()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-              🔓 Preview All Modules (Demo)
+              🔓 Preview All 20 Modules (Demo)
             </button>
             <button onclick="showPage('quote')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold transition">+ New Custom Quote</button>
             <button onclick="switchDashTab('tickets')" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Raise Support Ticket</button>
@@ -653,7 +730,7 @@
             </div>
           </div>
 
-          <!-- Working Service Modules (ONLY INSIDE CLIENT PORTAL — Unlocked by Purchase / Locked otherwise) -->
+          <!-- 4 CORE SERVICE MODULES -->
           <div class="grid md:grid-cols-2 gap-6">
             <!-- Module 1: Dispatch & Load Coordination -->
             <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
@@ -757,6 +834,25 @@
                 <button onclick="unlockAndBuy('srv-marketing')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
               </div>
             </div>
+          </div>
+
+          <!-- 16 MODULAR ADD-ON WORKSPACES (MENU & SUB-MENU) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">All 16 Modular Add-On Workspaces</div>
+                <h2 class="text-xl font-extrabold text-[#0B3C5D]">Category Menu & Sub-Menu Modules</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Filter by department below. Each module unlocks automatically once purchased (or use Preview Demo above).</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="addon-cat-filters">
+                <button onclick="renderPortalAddons('All')" data-cat="All" class="addon-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white">All (16)</button>
+                <button onclick="renderPortalAddons('Dispatch & Ops')" data-cat="Dispatch & Ops" class="addon-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Dispatch & Ops (4)</button>
+                <button onclick="renderPortalAddons('Software & ELD')" data-cat="Software & ELD" class="addon-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Software & ELD (4)</button>
+                <button onclick="renderPortalAddons('Marketing & Lead Gen')" data-cat="Marketing & Lead Gen" class="addon-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Marketing (4)</button>
+                <button onclick="renderPortalAddons('Compliance & Back-Office')" data-cat="Compliance & Back-Office" class="addon-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Compliance (4)</button>
+              </div>
+            </div>
+            <div id="portal-addons-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
           </div>
 
           <!-- Onboarding Tracker & Assigned Coordinator -->
@@ -1083,6 +1179,7 @@
     let auditDemoUnlocked = false;
 
     window.purchasedServices = new Set();
+    let currentAddonFilter = 'All';
 
     function unlockAndBuy(serviceId) {
       if (!selectedServices.includes(serviceId)) selectedServices.push(serviceId);
@@ -1090,6 +1187,89 @@
       updateQuote();
       showPage('quote');
       notify('Service added to your Custom Quote Calculator.');
+    }
+
+    function unlockAndBuyAddon(addonId) {
+      if (!selectedAddons.includes(addonId)) selectedAddons.push(addonId);
+      renderQuoteBuilder();
+      updateQuote();
+      showPage('quote');
+      notify('Add-on module added to your Custom Quote Calculator.');
+    }
+
+    function renderPortalAddons(filterCat = currentAddonFilter) {
+      currentAddonFilter = filterCat;
+      document.querySelectorAll('.addon-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === filterCat) {
+          btn.className = 'addon-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white';
+        } else {
+          btn.className = 'addon-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+
+      const grid = document.getElementById('portal-addons-grid');
+      if (!grid) return;
+
+      const list = filterCat === 'All' ? ADDONS : ADDONS.filter(a => a.cat === filterCat);
+      grid.innerHTML = list.map(a => {
+        const unlocked = auditDemoUnlocked || window.purchasedServices.has(a.id);
+        return `
+          <div class="relative bg-[#F8FAFC] rounded-xl border border-slate-200 p-4 flex flex-col justify-between min-h-[155px] overflow-hidden">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase text-[#D97706]">${a.cat}</span>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold ${unlocked ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">
+                  ${unlocked ? '● Active' : '🔒 Locked'}
+                </span>
+              </div>
+              <div class="font-bold text-xs text-[#0B3C5D] leading-snug">${a.title}</div>
+              <div class="text-[11px] text-slate-500 mt-1">Rate: <strong>+${fmt(a.price)}${a.unit}</strong></div>
+            </div>
+            <button type="button" onclick="notify('${a.title.replace(/'/g, "\\'")} workspace action triggered!')" class="mt-3 w-full py-1.5 rounded-lg bg-[#0B3C5D] text-white text-[11px] font-bold hover:bg-[#082c45]">
+              Open Tool →
+            </button>
+            ${unlocked ? '' : `
+              <div class="absolute inset-0 bg-white/85 backdrop-blur-[1.5px] flex flex-col items-center justify-center p-3 text-center z-10">
+                <div class="text-lg">🔒</div>
+                <div class="font-bold text-[#0B3C5D] text-[11px] mt-0.5 line-clamp-1">${a.title}</div>
+                <button type="button" onclick="unlockAndBuyAddon('${a.id}')" class="mt-2 px-3 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-[10px] font-bold shadow">
+                  Buy +${fmt(a.price)}${a.unit} →
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateModuleLocks() {
+      const map = [
+        { id: 'srv-dispatch', lock: 'lock-dispatch', badge: 'badge-dispatch' },
+        { id: 'srv-eld', lock: 'lock-eld', badge: 'badge-eld' },
+        { id: 'srv-compliance', lock: 'lock-compliance', badge: 'badge-compliance' },
+        { id: 'srv-marketing', lock: 'lock-marketing', badge: 'badge-marketing' }
+      ];
+      map.forEach(m => {
+        const unlocked = auditDemoUnlocked || window.purchasedServices.has(m.id);
+        const lockEl = document.getElementById(m.lock);
+        const badgeEl = document.getElementById(m.badge);
+        if (lockEl) lockEl.classList.toggle('hidden', unlocked);
+        if (badgeEl) {
+          badgeEl.textContent = unlocked ? '● Unlocked' : '🔒 Locked';
+          badgeEl.className = unlocked
+            ? 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700'
+            : 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+        }
+      });
+      renderPortalAddons();
+    }
+
+    function toggleAuditDemo() {
+      auditDemoUnlocked = !auditDemoUnlocked;
+      const btn = document.getElementById('demo-unlock-btn');
+      if (btn) btn.textContent = auditDemoUnlocked ? '🔒 Lock Back to Purchased Only' : '🔓 Preview All 20 Modules (Demo)';
+      updateModuleLocks();
+      notify(auditDemoUnlocked ? 'Audit Demo Mode ON: All 20 modules unlocked for preview.' : 'Demo Mode OFF: Showing only purchased modules.');
     }
 
     function updateModuleLocks() {
@@ -1135,6 +1315,9 @@
       const target = document.getElementById('page-' + id);
       if (target) target.classList.add('active');
       document.getElementById('mobile-menu').classList.add('hidden');
+      if (window.location.hash !== '#' + id) {
+        history.replaceState(null, '', '#' + id);
+      }
       document.querySelectorAll('.nav-btn').forEach(b => {
         if (b.dataset.nav === id) {
           b.classList.add('border-[#D97706]', 'text-[#0B3C5D]');
@@ -1278,10 +1461,28 @@
           </div>
         `).join('');
       }
+
+      const srvGrid = document.getElementById('services-catalog-grid');
+      if (srvGrid && homeGrid) srvGrid.innerHTML = homeGrid.innerHTML;
+
+      const addGrid = document.getElementById('services-addons-grid');
+      if (addGrid) {
+        addGrid.innerHTML = ADDONS.map(a => `
+          <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-[#D97706]">${a.cat}</div>
+              <div class="font-bold text-sm text-[#0B3C5D] mt-0.5">${a.title}</div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t">
+              <span class="font-extrabold text-sm text-[#0B3C5D]">+${fmt(a.price)}${a.unit}</span>
+              <button onclick="toggleAddon('${a.id}'); showPage('quote');" class="px-3 py-1 rounded bg-[#0B3C5D] text-white text-[11px] font-bold">+ Add</button>
+            </div>
+          </div>
+        `).join('');
+      }
     }
 
     function renderQuoteBuilder() {
-      // Safe no-op if the quote builder DOM elements are not currently present
       const srvContainer = document.getElementById('quote-services-list');
       if (srvContainer) {
         srvContainer.innerHTML = SERVICES.map(s => {
@@ -1290,6 +1491,13 @@
             <div class="font-bold text-sm text-[#0B3C5D]">${s.title}</div>
             <div class="text-xs text-slate-500 mt-1">Base: ${fmt(s.price)}</div>
           </button>`;
+        }).join('');
+      }
+      const durContainer = document.getElementById('quote-durations-list');
+      if (durContainer) {
+        durContainer.innerHTML = DURATIONS.map(d => {
+          const active = selectedDuration === d.id;
+          return `<button type="button" onclick="setDuration('${d.id}')" class="py-2 px-2 rounded-lg text-xs font-bold border ${active ? 'bg-[#0B3C5D] text-white border-[#0B3C5D]' : 'bg-white text-slate-700 border-slate-300'}">${d.label}</button>`;
         }).join('');
       }
       const addContainer = document.getElementById('quote-addons-list');
@@ -1303,37 +1511,51 @@
       }
     }
 
-    function getQuoteState() {
-      const dur = DURATIONS.find(d => d.id === selectedDuration) || DURATIONS[0];
-      const items = [];
-      let total = 0;
-      SERVICES.filter(s => selectedServices.includes(s.id)).forEach(s => {
-        const amt = Math.round(s.price * dur.mult);
-        total += amt;
-        items.push({ label: `${s.title} (${dur.label})`, qty: 1, unitPrice: amt, total: amt });
-      });
-      ADDONS.filter(a => selectedAddons.includes(a.id)).forEach(a => {
-        total += a.price;
-        items.push({ label: `${a.title}${a.unit ? ' ' + a.unit : ''}`, qty: 1, unitPrice: a.price, total: a.price });
-      });
-      return { dur, items, total };
-    }
-
     function updateQuote() {
       const q = getQuoteState();
       const totalEl = document.getElementById('quote-total');
       if (totalEl) totalEl.textContent = fmt(q.total);
+      const listEl = document.getElementById('quote-items-list');
+      if (listEl) {
+        listEl.innerHTML = q.items.length
+          ? q.items.map(i => `<div class="py-2 flex justify-between gap-2"><span>${i.label}</span><span class="font-bold text-[#0B3C5D]">${fmt(i.total)}</span></div>`).join('')
+          : '<div class="py-4 text-center text-slate-400">Select at least one service or add-on.</div>';
+      }
+    }
+
+    function getQuoteState() {
+      const dur = DURATIONS.find(d => d.id === selectedDuration) || DURATIONS[0];
+      const items = [];
+      let total = 0;
+
+      SERVICES.filter(s => selectedServices.includes(s.id)).forEach(s => {
+        const lineTotal = Math.round(s.price * dur.mult);
+        items.push({ label: `${s.title} (${dur.label})`, total: lineTotal });
+        total += lineTotal;
+      });
+
+      ADDONS.filter(a => selectedAddons.includes(a.id)).forEach(a => {
+        items.push({ label: `${a.title}${a.unit ? ' (' + a.unit + ')' : ''}`, total: a.price });
+        total += a.price;
+      });
+
+      return { dur, items, total };
     }
 
     renderStaticUI();
     renderQuoteBuilder();
     updateQuote();
+    renderPortalAddons('All');
+    const initialPage = (window.location.hash || '').replace('#', '');
+    if (initialPage && document.getElementById('page-' + initialPage)) {
+      showPage(initialPage);
+    }
   </script>
 
   <!-- Firebase Integration (Module CDN - Zero Build!) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1354,6 +1576,36 @@
     window.currentUser = null;
     let confirmationResult = null;
     let pendingCheckoutAfterAuth = false;
+
+    window.sendPhoneOTP = async () => {
+      const phone = (document.getElementById('p-number').value || '').trim();
+      if (!phone.startsWith('+')) {
+        notify('Please enter phone number with country code (e.g., +919876543210 or +15076205481).');
+        return;
+      }
+      try {
+        if (!window.recaptchaVerifier) {
+          window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'normal' });
+        }
+        confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+        document.getElementById('otp-verify-box').classList.remove('hidden');
+        notify('OTP sent successfully! Check your SMS.');
+      } catch (err) {
+        notify('OTP Error: ' + err.message);
+      }
+    };
+
+    window.verifyPhoneOTP = async () => {
+      const code = (document.getElementById('p-otp').value || '').trim();
+      if (!confirmationResult) { notify('Please send OTP first.'); return; }
+      try {
+        await confirmationResult.confirm(code);
+        notify('Mobile verified & signed in!');
+        showPage('dashboard');
+      } catch (err) {
+        notify('Invalid OTP: ' + err.message);
+      }
+    };
 
     window.handleAuthSubmit = async (e) => {
       e.preventDefault();
@@ -1437,6 +1689,9 @@
           if (text.includes('eld') || text.includes('software')) window.purchasedServices.add('srv-eld');
           if (text.includes('compliance')) window.purchasedServices.add('srv-compliance');
           if (text.includes('marketing') || text.includes('lead')) window.purchasedServices.add('srv-marketing');
+          ADDONS.forEach(a => {
+            if (text.includes(a.title.toLowerCase())) window.purchasedServices.add(a.id);
+          });
         });
         updateModuleLocks();
         document.getElementById('dash-orders').innerHTML = list.length
@@ -1558,6 +1813,14 @@
         notify('Please Sign In or Create an Account to complete checkout.');
         return;
       }
+
+      // ---------------------------------------------------------------
+      // STRIPE CHECKOUT CONFIG:
+      // Paste your live Stripe Payment Link below (from Stripe Dashboard)
+      // e.g., const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/your_link';
+      // ---------------------------------------------------------------
+      const STRIPE_PAYMENT_LINK = '';
+
       const orderId = '3AL-2026-' + Math.floor(1000 + Math.random() * 9000);
       const invoiceNumber = 'INV-' + orderId.replace('3AL-', '');
       const nowIso = new Date().toISOString();
@@ -1566,15 +1829,24 @@
           orderId,
           summary: q.items.map(i => i.label).join(', '),
           total: q.total,
-          status: 'In Progress',
+          status: STRIPE_PAYMENT_LINK ? 'Pending Payment' : 'In Progress',
           termsAcceptedAt: nowIso,
           createdAt: nowIso
         });
         const invData = { invoiceNumber, orderId, items: q.items, total: q.total, paidAt: nowIso };
         await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'invoices'), invData);
-        window.previewInvoice(invData);
+
+        if (STRIPE_PAYMENT_LINK) {
+          const emailParam = window.currentUser.email ? `&prefilled_email=${encodeURIComponent(window.currentUser.email)}` : '';
+          window.location.href = `${STRIPE_PAYMENT_LINK}?client_reference_id=${orderId}${emailParam}`;
+          return;
+        }
+
+        if (typeof window.previewInvoice === 'function') {
+          window.previewInvoice(invData);
+        }
         showPage('dashboard');
-        notify('Order confirmed! Printable invoice generated.');
+        notify('Order saved! Add your Stripe Payment Link in handleCheckout() to redirect to live Stripe payment.');
       } catch (err) { notify(err.message); }
     };
   </script>
