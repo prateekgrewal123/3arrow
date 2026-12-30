@@ -622,9 +622,12 @@
                   Proceed to Secure Checkout (Stripe) →
                 </button>
                 <p class="text-[11px] text-center text-slate-500">4 Core Pillars + 16 Modular Add-Ons available • Stripe online payment coming soon</p>
-                <button type="button" onclick="window.handleSaveQuote()" class="w-full py-2.5 rounded-lg border border-[#0B3C5D] text-[#0B3C5D] hover:bg-[#0B3C5D]/5 font-bold text-xs transition">
+                <button id="save-quote-btn" type="button" onclick="window.handleSaveQuote()" class="w-full py-2.5 rounded-lg border border-[#0B3C5D] text-[#0B3C5D] hover:bg-[#0B3C5D]/5 font-bold text-xs transition">
                   Save Quote to Client Portal
                 </button>
+                <div id="save-quote-status" class="hidden p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold text-center">
+                  ✓ Quote saved to your Client Portal!
+                </div>
               </div>
             </div>
           </div>
@@ -1121,7 +1124,7 @@
   </footer>
 
   <!-- Always-Visible Top-Right Toast Notification -->
-  <div id="toast" class="hidden fixed top-5 right-5 z-[100] bg-[#0B3C5D] text-white px-5 py-3.5 rounded-xl shadow-2xl text-sm font-semibold border border-[#FCD34D]/60 max-w-md"></div>
+  <div id="toast" style="z-index: 99999;" class="hidden fixed top-5 right-5 bg-[#0B3C5D] text-white px-5 py-3.5 rounded-xl shadow-2xl text-sm font-semibold border border-[#FCD34D]/60 max-w-md"></div>
 
   <!-- Pure Vanilla JS + UI Rendering -->
   <script>
@@ -1217,7 +1220,8 @@
         ...SERVICES.map(s => ({ id: s.id, title: s.title, cat: s.cat, price: s.price, unit: '', kind: 'Core' })),
         ...ADDONS.map(a => ({ id: a.id, title: a.title, cat: a.cat, price: a.price, unit: a.unit || '', kind: 'Add-On' }))
       ];
-      const activeCount = all20.filter(x => auditDemoUnlocked || window.purchasedServices.has(x.id)).length;
+      // Show ONLY real purchased services here (do not include Demo Mode preview)
+      const activeCount = all20.filter(x => window.purchasedServices.has(x.id)).length;
       const inactiveCount = all20.length - activeCount;
 
       const actEl = document.getElementById('count-active-20');
@@ -1246,14 +1250,14 @@
       if (!grid) return;
 
       const filtered = all20.filter(x => {
-        const isActive = auditDemoUnlocked || window.purchasedServices.has(x.id);
+        const isActive = window.purchasedServices.has(x.id);
         if (filterStatus === 'active') return isActive;
         if (filterStatus === 'inactive') return !isActive;
         return true;
       });
 
       grid.innerHTML = filtered.length ? filtered.map(x => {
-        const isActive = auditDemoUnlocked || window.purchasedServices.has(x.id);
+        const isActive = window.purchasedServices.has(x.id);
         const actionJs = x.kind === 'Core'
           ? `unlockAndBuy('${x.id}')`
           : `unlockAndBuyAddon('${x.id}')`;
@@ -1551,9 +1555,14 @@
       if (!el) return;
       el.textContent = msg;
       el.classList.remove('hidden');
+      el.style.display = 'block';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 4500);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.style.display = 'none';
+      }, 4500);
     }
+    window.notify = notify;
 
     function renderStaticUI() {
       const rateCard = document.getElementById('home-rate-card');
@@ -1807,46 +1816,59 @@
     });
 
     function loadUserData(uid) {
-      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'orders'), (snap) => {
-        const list = snap.docs.map(d => d.data());
-        window.purchasedServices.clear();
-        let totalSpend = 0;
-        list.forEach(o => {
-          totalSpend += Number(o.total || 0);
-          if (o.status === 'In Progress' || o.status === 'Paid' || o.status === 'Completed') {
-            const text = (o.summary || '').toLowerCase();
-            if (text.includes('dispatch')) window.purchasedServices.add('srv-dispatch');
-            if (text.includes('eld') || text.includes('software')) window.purchasedServices.add('srv-eld');
-            if (text.includes('compliance')) window.purchasedServices.add('srv-compliance');
-            if (text.includes('marketing') || text.includes('lead')) window.purchasedServices.add('srv-marketing');
-            ADDONS.forEach(a => {
-              if (text.includes(a.title.toLowerCase())) window.purchasedServices.add(a.id);
-            });
-          }
-        });
-        document.getElementById('kpi-orders').textContent = list.length;
-        document.getElementById('kpi-spend').textContent = fmt(totalSpend);
-        updateModuleLocks();
-        document.getElementById('dash-orders').innerHTML = list.length
-          ? list.map(o => `<div class="p-3 border rounded-lg flex flex-wrap justify-between items-center gap-2"><div><div class="font-bold text-[#0B3C5D]">${o.orderId} <span class="ml-2 px-2 py-0.5 rounded-full text-[10px] ${o.status === 'Pending Payment' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${o.status}</span></div><div class="text-slate-600 mt-0.5">${o.summary}</div></div><div class="font-extrabold text-[#0B3C5D]">${fmt(o.total)}</div></div>`).join('')
-          : 'No orders yet.';
-      });
+      if (!uid) return;
+      onSnapshot(
+        collection(db, 'artifacts', appId, 'users', uid, 'orders'),
+        (snap) => {
+          const list = snap.docs.map(d => d.data());
+          window.purchasedServices.clear();
+          let totalSpend = 0;
+          list.forEach(o => {
+            totalSpend += Number(o.total || 0);
+            if (o.status === 'In Progress' || o.status === 'Paid' || o.status === 'Completed') {
+              const text = (o.summary || '').toLowerCase();
+              if (text.includes('dispatch')) window.purchasedServices.add('srv-dispatch');
+              if (text.includes('eld') || text.includes('software')) window.purchasedServices.add('srv-eld');
+              if (text.includes('compliance')) window.purchasedServices.add('srv-compliance');
+              if (text.includes('marketing') || text.includes('lead')) window.purchasedServices.add('srv-marketing');
+              ADDONS.forEach(a => {
+                if (text.includes(a.title.toLowerCase())) window.purchasedServices.add(a.id);
+              });
+            }
+          });
+          document.getElementById('kpi-orders').textContent = list.length;
+          document.getElementById('kpi-spend').textContent = fmt(totalSpend);
+          updateModuleLocks();
+          document.getElementById('dash-orders').innerHTML = list.length
+            ? list.map(o => `<div class="p-3 border rounded-lg flex flex-wrap justify-between items-center gap-2"><div><div class="font-bold text-[#0B3C5D]">${o.orderId} <span class="ml-2 px-2 py-0.5 rounded-full text-[10px] ${o.status === 'Pending Payment' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${o.status}</span></div><div class="text-slate-600 mt-0.5">${o.summary}</div></div><div class="font-extrabold text-[#0B3C5D]">${fmt(o.total)}</div></div>`).join('')
+            : 'No orders yet.';
+        },
+        (err) => { console.warn('Orders sync error:', err.message); }
+      );
 
-      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'quotes'), (snap) => {
-        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        document.getElementById('kpi-quotes').textContent = list.length;
-        document.getElementById('dash-quotes').innerHTML = list.length
-          ? list.map(q => `<div class="p-4 border border-slate-200 rounded-xl flex flex-wrap justify-between items-center gap-3"><div><div class="font-mono font-bold text-[#0B3C5D]">${q.quoteId}</div><div class="text-slate-500">${q.duration} • ${(q.items || []).length} items</div></div><div class="flex items-center gap-2"><span class="font-extrabold text-[#0B3C5D] mr-1">${fmt(q.total)}</span><button onclick="window.resumeQuote('${q.duration}')" class="px-3 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-[11px] font-bold">Load in Calculator</button><button onclick="window.deleteSavedQuote('${q.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold">Delete</button></div></div>`).join('')
-          : 'No saved quotes yet.';
-      });
+      onSnapshot(
+        collection(db, 'artifacts', appId, 'users', uid, 'quotes'),
+        (snap) => {
+          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          document.getElementById('kpi-quotes').textContent = list.length;
+          document.getElementById('dash-quotes').innerHTML = list.length
+            ? list.map(q => `<div class="p-4 border border-slate-200 rounded-xl flex flex-wrap justify-between items-center gap-3"><div><div class="font-mono font-bold text-[#0B3C5D]">${q.quoteId}</div><div class="text-slate-500">${q.duration} • ${(q.items || []).length} items</div></div><div class="flex items-center gap-2"><span class="font-extrabold text-[#0B3C5D] mr-1">${fmt(q.total)}</span><button onclick="window.resumeQuote('${q.duration}')" class="px-3 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-[11px] font-bold">Load in Calculator</button><button onclick="window.deleteSavedQuote('${q.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold">Delete</button></div></div>`).join('')
+            : 'No saved quotes yet.';
+        },
+        (err) => { console.warn('Quotes sync error:', err.message); notify('Could not load saved quotes: ' + err.message); }
+      );
 
-      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'tickets'), (snap) => {
-        const list = snap.docs.map(d => d.data());
-        document.getElementById('kpi-tickets').textContent = list.length;
-        document.getElementById('dash-tickets').innerHTML = list.length
-          ? list.map(t => `<div class="p-4 border border-slate-200 rounded-xl space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-[#0B3C5D]">${t.subject}</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">${t.status}</span></div><div class="text-slate-500">${t.category} • Priority: <strong>${t.priority}</strong></div><p class="text-slate-700 pt-1">${t.message}</p></div>`).join('')
-          : 'No support tickets yet.';
-      });
+      onSnapshot(
+        collection(db, 'artifacts', appId, 'users', uid, 'tickets'),
+        (snap) => {
+          const list = snap.docs.map(d => d.data());
+          document.getElementById('kpi-tickets').textContent = list.length;
+          document.getElementById('dash-tickets').innerHTML = list.length
+            ? list.map(t => `<div class="p-4 border border-slate-200 rounded-xl space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-[#0B3C5D]">${t.subject}</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">${t.status}</span></div><div class="text-slate-500">${t.category} • Priority: <strong>${t.priority}</strong></div><p class="text-slate-700 pt-1">${t.message}</p></div>`).join('')
+            : 'No support tickets yet.';
+        },
+        (err) => { console.warn('Tickets sync error:', err.message); }
+      );
     }
 
     window.deleteSavedQuote = async (docId) => {
@@ -1863,24 +1885,40 @@
       if (!window.currentUser) {
         pendingCheckoutAfterAuth = true;
         showPage('login');
-        notify('Please sign in or create an account to save quotes.');
+        window.notify('Please sign in or create an account to save quotes.');
         return;
       }
       const q = getQuoteState();
       if (q.total <= 0) {
-        notify('Select at least one service or add-on before saving.');
+        window.notify('Select at least one service or add-on before saving.');
         return;
       }
+      const btn = document.getElementById('save-quote-btn');
+      const statusBox = document.getElementById('save-quote-status');
+      if (btn) btn.textContent = 'Saving...';
       try {
+        const quoteId = 'QT-' + Math.floor(10000 + Math.random() * 90000);
         await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'quotes'), {
-          quoteId: 'QT-' + Math.floor(10000 + Math.random() * 90000),
+          quoteId,
           duration: q.dur.label,
           items: q.items,
           total: q.total,
           createdAt: new Date().toISOString()
         });
-        notify('✓ Quote saved to your Client Portal!');
-      } catch (err) { notify('Save failed: ' + err.message); }
+        if (btn) btn.textContent = '✓ Quote Saved!';
+        if (statusBox) {
+          statusBox.textContent = `✓ Quote ${quoteId} saved to your Client Portal!`;
+          statusBox.classList.remove('hidden');
+        }
+        window.notify(`✓ Quote ${quoteId} saved to your Client Portal!`);
+        setTimeout(() => {
+          if (btn) btn.textContent = 'Save Quote to Client Portal';
+          if (statusBox) statusBox.classList.add('hidden');
+        }, 4000);
+      } catch (err) {
+        if (btn) btn.textContent = 'Save Quote to Client Portal';
+        window.notify('Save failed: ' + err.message);
+      }
     };
 
     window.handleCreateTicket = async (e) => {
