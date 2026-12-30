@@ -630,7 +630,7 @@
                   </label>
                   <div class="text-[11px] text-slate-600 pt-1 border-t">Statement descriptor: <strong>3 ARROW LOGISTICS INC</strong></div>
                 </div>
-                <button type="button" onclick="window.handleCheckout()" class="w-full py-3.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold text-sm shadow transition">
+                <button id="checkout-btn" type="button" onclick="window.handleCheckout()" class="w-full py-3.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold text-sm shadow transition">
                   Proceed to Secure Checkout (Stripe) →
                 </button>
                 <p class="text-[11px] text-center text-slate-500">4 Core Pillars + 16 Modular Add-Ons available • Stripe online payment coming soon</p>
@@ -1970,10 +1970,13 @@
       }
       const btn = document.getElementById('save-quote-btn');
       const statusBox = document.getElementById('save-quote-status');
-      if (btn) btn.textContent = 'Saving...';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+      }
+      const quoteId = 'QT-' + Math.floor(10000 + Math.random() * 90000);
       try {
-        const quoteId = 'QT-' + Math.floor(10000 + Math.random() * 90000);
-        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'quotes'), {
+        const writePromise = addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'quotes'), {
           quoteId,
           duration: q.dur.label,
           items: q.items,
@@ -1983,19 +1986,34 @@
           total: q.total,
           createdAt: new Date().toISOString()
         });
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Firestore timeout — check your internet or Firestore Rules.')), 6000)
+        );
+        await Promise.race([writePromise, timeoutPromise]);
+
         if (btn) btn.textContent = '✓ Quote Saved!';
         if (statusBox) {
           statusBox.textContent = `✓ Quote ${quoteId} saved to your Client Portal!`;
+          statusBox.className = 'p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold text-center';
           statusBox.classList.remove('hidden');
         }
         window.notify(`✓ Quote ${quoteId} saved to your Client Portal!`);
-        setTimeout(() => {
-          if (btn) btn.textContent = 'Save Quote to Client Portal';
-          if (statusBox) statusBox.classList.add('hidden');
-        }, 4000);
       } catch (err) {
         if (btn) btn.textContent = 'Save Quote to Client Portal';
+        if (statusBox) {
+          statusBox.textContent = `Could not save quote: ${err.message}`;
+          statusBox.className = 'p-2.5 rounded-lg bg-red-50 border border-red-300 text-red-700 text-xs font-bold text-center';
+          statusBox.classList.remove('hidden');
+        }
         window.notify('Save failed: ' + err.message);
+      } finally {
+        setTimeout(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Save Quote to Client Portal';
+          }
+          if (statusBox) statusBox.classList.add('hidden');
+        }, 4500);
       }
     };
 
@@ -2049,23 +2067,34 @@
     };
 
     window.handleCheckout = async () => {
-      if (!document.getElementById('terms-check').checked) {
-        notify('Please accept the Terms of Service, Refund Policy, and Privacy Policy first.');
+      const termsEl = document.getElementById('terms-check');
+      if (!termsEl || !termsEl.checked) {
+        window.notify('Please accept the Terms of Service, Refund Policy, and Privacy Policy first.');
         return;
       }
       const q = getQuoteState();
-      if (q.total <= 0) { notify('Select at least one service.'); return; }
+      if (q.total <= 0) {
+        window.notify('Select at least one service.');
+        return;
+      }
       if (!window.currentUser) {
         pendingCheckoutAfterAuth = true;
         showPage('login');
-        notify('Please Sign In or Create an Account to complete checkout.');
+        window.notify('Please Sign In or Create an Account to complete checkout.');
         return;
+      }
+
+      const checkoutBtn = document.getElementById('checkout-btn');
+      const originalText = checkoutBtn ? checkoutBtn.textContent : 'Proceed to Secure Checkout (Stripe) →';
+      if (checkoutBtn) {
+        checkoutBtn.disabled = true;
+        checkoutBtn.textContent = 'Saving Pending Order...';
       }
 
       const orderId = '3AL-2026-' + Math.floor(1000 + Math.random() * 9000);
       const nowIso = new Date().toISOString();
       try {
-        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'orders'), {
+        const writePromise = addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'orders'), {
           orderId,
           summary: q.items.map(i => i.label).join(', '),
           subtotal: q.subtotal,
@@ -2076,10 +2105,22 @@
           termsAcceptedAt: nowIso,
           createdAt: nowIso
         });
-        notify('Stripe is not available right now. Order saved as Pending Payment — our billing team will follow up.');
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Firestore timeout — check your internet or Firestore Rules.')), 6000)
+        );
+        await Promise.race([writePromise, timeoutPromise]);
+
+        window.notify('Stripe is not available right now. Order saved as Pending Payment — our billing team will follow up.');
         showPage('dashboard');
         switchDashTab('orders');
-      } catch (err) { notify(err.message); }
+      } catch (err) {
+        window.notify('Checkout notice: ' + err.message);
+      } finally {
+        if (checkoutBtn) {
+          checkoutBtn.disabled = false;
+          checkoutBtn.textContent = originalText;
+        }
+      }
     };
   </script>
 </body>
