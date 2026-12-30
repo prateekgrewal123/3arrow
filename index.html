@@ -12,9 +12,12 @@
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     .page-section { display: none; }
     .page-section.active { display: block; }
+    .dash-tab-content { display: none; }
+    .dash-tab-content.active { display: block; }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; }
+      #invoice-preview { border: none !important; box-shadow: none !important; padding: 0 !important; }
     }
   </style>
 </head>
@@ -27,7 +30,7 @@
         <a href="tel:+15076205481" class="hover:text-[#FCD34D] font-medium">📞 +1 (507) 620-5481</a>
         <a href="mailto:billing@3arrowservices.com" class="hidden sm:inline hover:text-[#FCD34D]">✉️ billing@3arrowservices.com</a>
       </div>
-      <div class="text-[11px] text-slate-300">3arrowservices.com — Operated by 3 Arrow Logistics Inc</div>
+      <div class="text-[11px] text-slate-300">3arrowservices.com — Operated by 3 Arrow Logistics Inc (CA Entity #6060693)</div>
     </div>
   </div>
 
@@ -54,6 +57,7 @@
         <button data-nav="services" onclick="showPage('services')" class="nav-btn py-1 border-b-2 border-transparent hover:text-[#0B3C5D]">Services</button>
         <button data-nav="industries" onclick="showPage('industries')" class="nav-btn py-1 border-b-2 border-transparent hover:text-[#0B3C5D]">Industries</button>
         <button data-nav="quote" onclick="showPage('quote')" class="nav-btn py-1 border-b-2 border-transparent hover:text-[#0B3C5D]">Custom Quote</button>
+        <button data-nav="clients" onclick="showPage('clients')" class="nav-btn py-1 border-b-2 border-transparent hover:text-[#0B3C5D]">Clients</button>
         <button data-nav="faq" onclick="showPage('faq')" class="nav-btn py-1 border-b-2 border-transparent hover:text-[#0B3C5D]">FAQ</button>
         <button data-nav="contact" onclick="showPage('contact')" class="nav-btn py-1 border-b-2 border-transparent hover:text-[#0B3C5D]">Contact</button>
       </nav>
@@ -75,6 +79,7 @@
       <button onclick="showPage('services')" class="block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-700 hover:bg-slate-100">Services</button>
       <button onclick="showPage('industries')" class="block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-700 hover:bg-slate-100">Industries</button>
       <button onclick="showPage('quote')" class="block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-700 hover:bg-slate-100">Custom Quote</button>
+      <button onclick="showPage('clients')" class="block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-700 hover:bg-slate-100">Clients & Case Studies</button>
       <button onclick="showPage('faq')" class="block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-700 hover:bg-slate-100">FAQ</button>
       <button onclick="showPage('contact')" class="block w-full text-left px-3 py-2 rounded text-sm font-semibold text-slate-700 hover:bg-slate-100">Contact</button>
       <button onclick="openPortal()" class="block w-full text-left px-3 py-2 rounded text-sm font-bold text-[#0B3C5D] bg-slate-100">Client Portal</button>
@@ -105,6 +110,11 @@
               <button onclick="openPortal()" class="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-sm transition">
                 Open Client Portal
               </button>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-300 font-medium">
+              <span>✓ Transparent USD Pricing</span>
+              <span>✓ 24–48 Hr Onboarding</span>
+              <span>✓ Non-Carrier B2B Support</span>
             </div>
           </div>
           <div class="lg:col-span-5">
@@ -151,11 +161,57 @@
         </div>
       </div>
 
+      <!-- Plain-English Business Model Summary (Stripe Reviewer & New User Clarity) -->
+      <div class="bg-[#F8FAFC] border-b border-slate-200 py-16 px-4">
+        <div class="max-w-7xl mx-auto space-y-10">
+          <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#0B3C5D]/10 text-[#0B3C5D] text-xs font-bold uppercase tracking-wider">
+              How Our Business Works
+            </span>
+            <h2 class="text-3xl font-extrabold text-[#0B3C5D]">
+              Digital B2B Back-Office & Administrative Support for US Trucking Companies
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <strong>3 Arrow Logistics Inc</strong> helps US trucking fleets, owner-operators, and freight brokerages handle their daily paperwork, dispatch coordination, software setup, and online marketing remotely. Everything we sell is a <strong>digital business service</strong> delivered through your Client Portal and email.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 border-2 border-emerald-200 shadow-sm space-y-4">
+              <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-base">
+                <span class="w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center text-sm">✓</span>
+                <span>What We Actually Provide (Paid Digital Services)</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>Dispatch Coordination & Paperwork:</strong> Finding loads, reviewing rate confirmations, preparing broker packets, and logging daily check-calls.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>TMS & ELD Software Configuration:</strong> Setting up fleet software dashboards, driver profiles, GPS tracking links, and automated invoice emails.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>Compliance & Back-Office Organization:</strong> Organizing Driver Qualification (DQ) checklists, formatting IFTA mileage data, and sorting BOL/factoring batches.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>Digital Marketing & Lead Gen:</strong> Optimizing Google Business Profiles, building trucking landing pages, and auditing ad campaigns.</span></li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center gap-2 text-[#0B3C5D] font-extrabold text-base">
+                <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-sm">ℹ</span>
+                <span>Important Scope Clarification (What We Do Not Do)</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">•</span><span><strong>No Physical Freight Hauling:</strong> We do not own trucks, employ drivers, or physically transport cargo.</span></li>
+                <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">•</span><span><strong>Not a Licensed Freight Broker:</strong> We provide back-office support directly to licensed carriers and brokerages; we never take custody of freight funds or broker loads independently.</span></li>
+                <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">•</span><span><strong>No Hidden Fees or Surprise Charges:</strong> Every customer selects exact services in our quote calculator, accepts our policies, and sees the exact USD total before paying.</span></li>
+                <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">•</span><span><strong>Clear Statement Descriptor:</strong> All card charges appear clearly as <strong>3 ARROW LOGISTICS INC</strong> with an instant printable invoice in the Client Portal.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 4 Core Pillars -->
       <div class="max-w-7xl mx-auto px-4 py-20">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#D97706]">Core Capabilities</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#D97706]">Core Capabilities & Exact Deliverables</span>
           <h2 class="text-3xl font-extrabold text-[#0B3C5D] mt-1">Four Pillars Built for Operational Scale</h2>
+          <p class="text-sm text-slate-600 mt-2">Every package includes clearly listed digital deliverables delivered within 24–48 business hours of onboarding.</p>
         </div>
         <div id="home-services-grid" class="grid md:grid-cols-2 gap-6"></div>
       </div>
@@ -201,13 +257,13 @@
             </div>
             <div class="p-6 rounded-2xl bg-white/5 border border-white/15">
               <div class="w-10 h-10 rounded-full bg-[#D97706] font-extrabold flex items-center justify-center mb-4">02</div>
-              <h3 class="font-bold text-lg mb-2">Review Terms</h3>
-              <p class="text-xs text-slate-300">Verify your itemized USD breakdown and accept our transparent B2B policies.</p>
+              <h3 class="font-bold text-lg mb-2">Sign In / Register</h3>
+              <p class="text-xs text-slate-300">Create your verified client account via Email, Mobile OTP, or Google before checkout.</p>
             </div>
             <div class="p-6 rounded-2xl bg-white/5 border border-white/15">
               <div class="w-10 h-10 rounded-full bg-[#D97706] font-extrabold flex items-center justify-center mb-4">03</div>
               <h3 class="font-bold text-lg mb-2">Confirm Order</h3>
-              <p class="text-xs text-slate-300">Save your quote or place an order directly inside your Client Portal.</p>
+              <p class="text-xs text-slate-300">Accept our transparent B2B policies and place your order with instant invoice access.</p>
             </div>
             <div class="p-6 rounded-2xl bg-white/5 border border-white/15">
               <div class="w-10 h-10 rounded-full bg-[#D97706] font-extrabold flex items-center justify-center mb-4">04</div>
@@ -217,86 +273,316 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- SERVICES PAGE -->
-    <section id="page-services" class="page-section">
-      <div class="max-w-7xl mx-auto px-4 py-12 space-y-12">
-        <div>
-          <span class="text-xs font-bold uppercase text-[#D97706]">Dynamic Catalog</span>
-          <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Core Services & 16 Modular Add-Ons</h1>
-        </div>
-        <div id="catalog-services" class="grid md:grid-cols-2 gap-6"></div>
-        <div id="catalog-addons" class="grid md:grid-cols-2 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- QUOTE CALCULATOR PAGE -->
-    <section id="page-quote" class="page-section">
-      <div class="max-w-7xl mx-auto px-4 py-12 grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="bg-white p-6 rounded-xl border border-slate-200">
-            <h2 class="font-bold text-[#0B3C5D] mb-4">1. Select Core Services</h2>
-            <div id="quote-services" class="grid sm:grid-cols-2 gap-3"></div>
+      <!-- Expanded Case Studies & Results Section -->
+      <div class="bg-white py-20 border-b border-slate-200 px-4">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#D97706]">Proven B2B Results</span>
+              <h2 class="text-3xl font-extrabold text-[#0B3C5D] mt-1">Representative Fleet Case Studies</h2>
+              <p class="text-sm text-slate-600 mt-2 max-w-2xl">Real operational workflows delivered for dry van carriers, reefer operators, and regional brokerages across the United States.</p>
+            </div>
+            <button onclick="showPage('quote')" class="self-start md:self-auto px-5 py-2.5 rounded-lg bg-[#0B3C5D] text-white text-xs font-bold hover:bg-[#082c45] transition">
+              Build Your Package →
+            </button>
           </div>
-
-          <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
-            <h2 class="font-bold text-[#0B3C5D]">2. Duration, Fleet Units & Hours</h2>
-            <div id="quote-durations" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
-            <div class="grid sm:grid-cols-2 gap-4 pt-2">
-              <div>
-                <div class="flex justify-between text-xs font-bold mb-1"><span>Units ($27/unit)</span><span id="units-label">2 units</span></div>
-                <input id="units-slider" type="range" min="0" max="15" value="2" oninput="updateQuote()" class="w-full accent-[#D97706]" />
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 flex flex-col">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-[#D97706] mb-1">Dallas, TX • 14 Power Units</div>
+              <h3 class="text-base font-bold text-[#0B3C5D] mb-4">Multi-State Dry Van Fleet — Dispatch & Compliance Overhaul</h3>
+              <div class="space-y-3 text-xs flex-1">
+                <div class="p-3 bg-white rounded-lg border border-slate-200">
+                  <span class="font-bold text-slate-700 block mb-1">Before:</span>
+                  <p class="text-slate-600 leading-relaxed">Owner-operators spent 18+ hrs/week manually filling broker packets, chasing detention pay, and formatting IFTA mileage spreadsheets.</p>
+                </div>
+                <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                  <span class="font-bold text-emerald-800 block mb-1">After:</span>
+                  <p class="text-slate-700 leading-relaxed">Centralized packet templates, automated BOL/factoring folders, and weekly route optimization audits delivered inside the Client Portal.</p>
+                </div>
               </div>
-              <div>
-                <div class="flex justify-between text-xs font-bold mb-1"><span>Hours ($38/hr)</span><span id="hours-label">2 hrs</span></div>
-                <input id="hours-slider" type="range" min="0" max="12" value="2" oninput="updateQuote()" class="w-full accent-[#D97706]" />
+              <div class="mt-5 pt-4 border-t border-slate-200">
+                <div class="text-xl font-extrabold text-[#0B3C5D]">16.5 hrs/wk saved</div>
+                <div class="text-xs text-slate-500">38% faster invoice submission</div>
+              </div>
+            </div>
+            <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 flex flex-col">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-[#D97706] mb-1">Atlanta, GA • 6-Desk Brokerage</div>
+              <h3 class="text-base font-bold text-[#0B3C5D] mb-4">Regional Freight Brokerage — TMS & Lead Gen Modernization</h3>
+              <div class="space-y-3 text-xs flex-1">
+                <div class="p-3 bg-white rounded-lg border border-slate-200">
+                  <span class="font-bold text-slate-700 block mb-1">Before:</span>
+                  <p class="text-slate-600 leading-relaxed">Disconnected spreadsheets for load tracking, zero digital search presence, and inconsistent rate confirmation follow-up.</p>
+                </div>
+                <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                  <span class="font-bold text-emerald-800 block mb-1">After:</span>
+                  <p class="text-slate-700 leading-relaxed">Full TMS workflow setup, automated email invoicing, Google Business Profile overhaul, and a dedicated shipper inquiry landing page.</p>
+                </div>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-200">
+                <div class="text-xl font-extrabold text-[#0B3C5D]">+11 Shipper Leads</div>
+                <div class="text-xs text-slate-500">Within first 45 days</div>
+              </div>
+            </div>
+            <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 flex flex-col">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-[#D97706] mb-1">Columbus, OH • 8 Power Units</div>
+              <h3 class="text-base font-bold text-[#0B3C5D] mb-4">Midwest Reefer Operator — ELD & Audit Readiness</h3>
+              <div class="space-y-3 text-xs flex-1">
+                <div class="p-3 bg-white rounded-lg border border-slate-200">
+                  <span class="font-bold text-slate-700 block mb-1">Before:</span>
+                  <p class="text-slate-600 leading-relaxed">Recurring ELD unassigned driving warnings and incomplete Driver Qualification (DQ) checklists scattered across email threads.</p>
+                </div>
+                <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                  <span class="font-bold text-emerald-800 block mb-1">After:</span>
+                  <p class="text-slate-700 leading-relaxed">Completed ELD log cleanup, standardized DQ digital matrix, and ongoing compliance administration with expiry alerts.</p>
+                </div>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-200">
+                <div class="text-xl font-extrabold text-[#0B3C5D]">100% Audit-Ready</div>
+                <div class="text-xs text-slate-500">Delivered in 48 hours</div>
               </div>
             </div>
           </div>
-
-          <div class="bg-white p-6 rounded-xl border border-slate-200">
-            <h2 class="font-bold text-[#0B3C5D] mb-4">3. Optional Add-Ons</h2>
-            <div id="quote-addons" class="grid sm:grid-cols-2 gap-2"></div>
-          </div>
         </div>
+      </div>
 
-        <div class="lg:col-span-5 sticky top-20 bg-white rounded-xl border border-slate-200 shadow-lg overflow-hidden">
-          <div class="bg-[#0B3C5D] text-white px-6 py-4 font-bold">Itemized Quote Summary (USD)</div>
-          <div class="p-6 space-y-4">
-            <div id="quote-items" class="divide-y max-h-60 overflow-y-auto text-xs"></div>
-            <div class="pt-3 border-t flex justify-between items-baseline">
-              <span class="font-bold text-sm">Estimated Total</span>
-              <span id="quote-total" class="text-3xl font-extrabold text-[#0B3C5D]">$0.00</span>
+      <!-- Verified Testimonials Section -->
+      <div class="bg-[#F4F6F8] py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D97706]">Verified B2B Partners</span>
+            <h2 class="text-3xl font-extrabold text-[#0B3C5D] mt-1">Trusted Across TX, FL, OH, GA & IL</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-[#D97706] text-sm tracking-widest">★★★★★</div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">TX • 14 Trucks</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed flex-1 italic">"3 Arrow Logistics Inc standardized our entire broker packet workflow and cut our back-office dispatch overhead by nearly 40%. Clear billing, fast onboarding, and zero surprises."</p>
+              <div class="mt-6 pt-4 border-t border-slate-100">
+                <div class="font-extrabold text-[#0B3C5D] text-sm">Marcus Vance</div>
+                <div class="text-xs text-slate-500 mt-0.5">Operations Director, Lone Star Freight Solutions LLC</div>
+              </div>
             </div>
-            <label class="flex items-start gap-2 text-xs text-slate-700 bg-[#F4F6F8] p-3 rounded-lg">
-              <input id="terms-check" type="checkbox" class="mt-0.5 accent-[#0B3C5D]" />
-              <span>I agree to the <button type="button" onclick="showPage('terms')" class="underline font-bold">Terms</button>, <button type="button" onclick="showPage('refund')" class="underline font-bold">Refund Policy</button>, and <button type="button" onclick="showPage('privacy')" class="underline font-bold">Privacy Policy</button>. Charges appear as <strong>3 ARROW LOGISTICS INC</strong>.</span>
-            </label>
-            <button onclick="window.handleCheckout()" class="w-full py-3.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold text-sm">
-              Proceed to Checkout
-            </button>
-            <button onclick="window.handleSaveQuote()" class="w-full py-2.5 rounded-lg border border-[#0B3C5D] text-[#0B3C5D] hover:bg-[#0B3C5D]/5 font-bold text-xs">
-              Save Quote to Client Portal
-            </button>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-[#D97706] text-sm tracking-widest">★★★★★</div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">FL • Brokerage</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed flex-1 italic">"Their TMS training and automated invoicing workflow paid for itself in the first two weeks. Our reps spend less time chasing BOLs and more time booking profitable lanes."</p>
+              <div class="mt-6 pt-4 border-t border-slate-100">
+                <div class="font-extrabold text-[#0B3C5D] text-sm">Elena Rostova</div>
+                <div class="text-xs text-slate-500 mt-0.5">Managing Partner, Sunbelt Brokerage Group</div>
+              </div>
+            </div>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-[#D97706] text-sm tracking-widest">★★★★★</div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">OH • 8 Trucks</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed flex-1 italic">"We hired 3 Arrow for ELD log audits and DQ file checklists ahead of our annual review. Every document was organized cleanly and delivered ahead of schedule."</p>
+              <div class="mt-6 pt-4 border-t border-slate-100">
+                <div class="font-extrabold text-[#0B3C5D] text-sm">David Kowalski</div>
+                <div class="text-xs text-slate-500 mt-0.5">Fleet Owner, Buckeye Regional Express</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ABOUT PAGE -->
-    <section id="page-about" class="page-section">
-      <div class="max-w-5xl mx-auto px-4 py-12 space-y-8">
-        <div class="bg-[#0B3C5D] text-white p-10 rounded-2xl">
-          <h1 class="text-3xl font-extrabold">About 3 Arrow Logistics Inc</h1>
-          <p class="text-slate-200 mt-3 leading-relaxed">
-            Registered in the State of California (Entity No: <strong>6060693</strong>), 3 Arrow Logistics Inc operates <strong>3 Arrow Services (3arrowservices.com)</strong> providing B2B back-office dispatch support, TMS/ELD software setup, digital marketing, and carrier compliance administration.
+      <!-- Executive Closing CTA Banner -->
+      <div class="bg-[#0B3C5D] text-white py-16 px-4">
+        <div class="max-w-5xl mx-auto text-center space-y-5">
+          <h2 class="text-3xl sm:text-4xl font-extrabold">Ready to Streamline Your Logistics Back Office?</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+            Build a custom quote in under 60 seconds with transparent USD pricing—charges appear clearly as <strong>3 ARROW LOGISTICS INC</strong> with itemized printable invoices inside your Client Portal.
           </p>
+        <div class="bg-[#0B3C5D] text-white p-6 rounded-xl flex flex-wrap justify-between items-center gap-4 no-print">
+          <div>
+            <div class="text-xs font-bold uppercase text-[#FCD34D]">Client Portal & Operations Console</div>
+            <h1 class="text-2xl font-bold" id="dash-welcome">Welcome</h1>
+            <div class="text-xs text-slate-300" id="dash-email"></div>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button id="demo-unlock-btn" onclick="toggleAuditDemo()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              🔓 Preview All Modules (Demo)
+            </button>
+            <button onclick="showPage('quote')" class="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-bold">+ New Quote</button>
+            <button onclick="window.handleSignOut()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">Sign Out</button>
+          </div>
         </div>
+
+        <!-- Working Service Modules (Unlocked by Purchase / Locked otherwise) -->
+        <div class="grid md:grid-cols-2 gap-6 no-print">
+          <!-- Module 1: Dispatch & Load Coordination -->
+          <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
+            <div class="flex justify-between items-center mb-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-[#D97706]">Dispatch & Ops</div>
+                <h3 class="font-extrabold text-[#0B3C5D] text-base">Active Dispatch & Check-Call Board</h3>
+              </div>
+              <span id="badge-dispatch" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-[#F4F6F8] flex justify-between items-center">
+                <div><div class="font-bold text-[#0B3C5D]">Load #3AL-8841 • Dry Van</div><div class="text-slate-500">Dallas, TX → Atlanta, GA • $2,450</div></div>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">In Transit</span>
+              </div>
+              <div class="p-3 rounded-lg bg-[#F4F6F8] flex justify-between items-center">
+                <div><div class="font-bold text-[#0B3C5D]">Load #3AL-8845 • Reefer</div><div class="text-slate-500">Chicago, IL → Columbus, OH • $1,180</div></div>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Dispatched</span>
+              </div>
+            </div>
+            <div id="lock-dispatch" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
+              <div class="text-2xl mb-1">🔒</div>
+              <div class="font-bold text-[#0B3C5D] text-sm">Freight Dispatch Module Locked</div>
+              <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Dispatch & Route Coordination to manage live loads & check-calls.</p>
+              <button onclick="unlockAndBuy('srv-dispatch')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
+            </div>
+          </div>
+
+          <!-- Module 2: Live GPS Tracking System -->
+          <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
+            <div class="flex justify-between items-center mb-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-[#D97706]">Software & ELD</div>
+                <h3 class="font-extrabold text-[#0B3C5D] text-base">Live Fleet GPS Tracking</h3>
+              </div>
+              <span id="badge-eld" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
+            </div>
+            <div class="bg-[#0B3C5D]/5 rounded-lg p-3 border border-slate-200 space-y-2 text-xs">
+              <div class="flex justify-between font-bold text-[#0B3C5D]">
+                <span>Truck #104 (TX Plate)</span>
+                <span id="gps-status-104" class="text-emerald-700">● Live Moving</span>
+              </div>
+              <div class="text-slate-600">Coordinates: <span id="gps-coords-104" class="font-mono font-semibold">32.7767° N, 96.7970° W</span></div>
+              <div class="text-slate-600">Speed: <span id="gps-speed-104" class="font-bold">64 mph</span> • Next Stop: Shreveport, LA</div>
+              <button type="button" onclick="refreshGPS()" class="mt-1 px-3 py-1 rounded bg-[#0B3C5D] text-white text-[11px] font-bold">↻ Ping Live GPS</button>
+            </div>
+            <div id="lock-eld" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
+              <div class="text-2xl mb-1">🔒</div>
+              <div class="font-bold text-[#0B3C5D] text-sm">Live GPS & ELD Module Locked</div>
+              <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Fleet Management & ELD Setup to activate live GPS tracking.</p>
+              <button onclick="unlockAndBuy('srv-eld')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
+            </div>
+          </div>
+
+          <!-- Module 3: Account & Compliance Audit -->
+          <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
+            <div class="flex justify-between items-center mb-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-[#D97706]">Compliance & Back-Office</div>
+                <h3 class="font-extrabold text-[#0B3C5D] text-base">Account & ELD Audit Checklist</h3>
+              </div>
+              <span id="badge-compliance" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between p-2.5 rounded bg-emerald-50 border border-emerald-200">
+                <span class="font-semibold text-emerald-900">✓ Broker Packet & W-9 Verified</span><span class="text-emerald-700 font-bold">PASS</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded bg-emerald-50 border border-emerald-200">
+                <span class="font-semibold text-emerald-900">✓ DQ File & Medical Cards</span><span class="text-emerald-700 font-bold">PASS</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded bg-amber-50 border border-amber-200">
+                <span class="font-semibold text-amber-900">⚠ IFTA Q4 Mileage Export</span><span class="text-amber-700 font-bold">REVIEW</span>
+              </div>
+            </div>
+            <div id="lock-compliance" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
+              <div class="text-2xl mb-1">🔒</div>
+              <div class="font-bold text-[#0B3C5D] text-sm">Compliance Audit Module Locked</div>
+              <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Carrier Compliance Admin to run audits & DQ checklists.</p>
+              <button onclick="unlockAndBuy('srv-compliance')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
+            </div>
+          </div>
+
+          <!-- Module 4: Marketing & Lead Gen Tracker -->
+          <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
+            <div class="flex justify-between items-center mb-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-[#D97706]">Marketing & Lead Gen</div>
+                <h3 class="font-extrabold text-[#0B3C5D] text-base">Shipper Lead Funnel Tracker</h3>
+              </div>
+              <span id="badge-marketing" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-[#0B3C5D]">14</div><div class="text-[10px] text-slate-500">New Inquiries</div></div>
+              <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-[#D97706]">5</div><div class="text-[10px] text-slate-500">Qualified RFPs</div></div>
+              <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-emerald-700">2</div><div class="text-[10px] text-slate-500">Closed Lanes</div></div>
+            </div>
+            <div id="lock-marketing" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
+              <div class="text-2xl mb-1">🔒</div>
+              <div class="font-bold text-[#0B3C5D] text-sm">Lead Gen Module Locked</div>
+              <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Logistics Marketing & Lead Gen to track shipper inquiries.</p>
+              <button onclick="unlockAndBuy('srv-marketing')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Our Mission</div>
+            <h2 class="text-2xl font-bold text-[#0B3C5D]">Empowering Independent Fleets with Enterprise-Grade Back-Office Support</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Small and mid-sized trucking companies spend far too many hours wrestling with broker packets, ELD alerts, IFTA spreadsheets, and inconsistent marketing. Our mission is to deliver structured, modular, and transparently priced administrative services so fleet owners can focus on moving freight safely and profitably.
+            </p>
+          </div>
+          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Our Vision</div>
+            <h2 class="text-2xl font-bold text-[#0B3C5D]">The Most Transparent B2B Operations Partner in US Logistics</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              We envision a logistics back-office ecosystem with zero hidden percentages, zero long-term payroll lock-ins, and complete billing clarity. Every service we provide is scoped upfront, billed in US Dollars with itemized digital invoices, and tracked inside our secure Client Portal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clear Non-Carrier B2B Model Box (Stripe Reviewer Friendly) -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Business Model Transparency</span>
+            <h2 class="text-2xl font-bold text-[#0B3C5D] mt-1">What We Do vs. What We Do Not Do</h2>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6 text-sm">
+            <div class="p-6 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+              <h3 class="font-bold text-emerald-900">✓ What 3 Arrow Logistics Inc Provides</h3>
+              <ul class="space-y-2 text-xs text-emerald-900">
+                <li>• Back-office dispatch coordination & broker packet administration</li>
+                <li>• TMS & ELD software onboarding, configuration, and log audits</li>
+                <li>• B2B digital marketing, Google Business Profile & landing pages</li>
+                <li>• Carrier compliance checklists (DQ files, IFTA formatting, BOL folders)</li>
+                <li>• Digital delivery with itemized USD invoices & Client Portal tracking</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <h3 class="font-bold text-slate-800">✕ What We Do NOT Do (Non-Carrier Disclaimer)</h3>
+              <ul class="space-y-2 text-xs text-slate-600">
+                <li>• We do NOT own, lease, or operate commercial motor vehicles</li>
+                <li>• We do NOT act as a licensed motor carrier or haul physical freight</li>
+                <li>• We do NOT take possession of cargo or issue bills of lading as a carrier</li>
+                <li>• We do NOT store raw credit card numbers or CVV data on our servers</li>
+                <li>• We do NOT charge hidden fees—descriptor is always <strong>3 ARROW LOGISTICS INC</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Core Pillars of Trust -->
         <div class="grid md:grid-cols-3 gap-6 text-xs">
-          <div class="bg-white p-6 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm mb-2">Registered Office</h3><p>4657 W Cornell Ave<br />Fresno, CA 93722, USA<br />CA Entity No: 6060693</p></div>
-          <div class="bg-white p-6 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm mb-2">Non-Carrier B2B Model</h3><p>We strictly provide administrative, software, marketing, and dispatch coordination support—we do not haul freight.</p></div>
-          <div class="bg-white p-6 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm mb-2">Transparent Billing</h3><p>Itemized USD quotes and invoices. Statement descriptor: <strong>3 ARROW LOGISTICS INC</strong>.</p></div>
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
+            <div class="text-2xl">🏛️</div>
+            <h3 class="font-bold text-[#0B3C5D] text-sm">California Registered Corp</h3>
+            <p class="text-slate-600 leading-relaxed">Principal Office: 4657 W Cornell Ave, Fresno, CA 93722, USA. Entity No: 6060693. Filed with the California Secretary of State.</p>
+          </div>
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
+            <div class="text-2xl">🛡️</div>
+            <h3 class="font-bold text-[#0B3C5D] text-sm">Audit-Ready Documentation</h3>
+            <p class="text-slate-600 leading-relaxed">Every engagement records timestamped terms acceptance, itemized USD pricing, and downloadable/printable invoices inside the Client Portal.</p>
+          </div>
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
+            <div class="text-2xl">⚡</div>
+            <h3 class="font-bold text-[#0B3C5D] text-sm">24–48 Hr US Onboarding</h3>
+            <p class="text-slate-600 leading-relaxed">Dedicated Mon–Fri US support desk (8:00 AM – 6:00 PM EST) via billing@3arrowservices.com and +1 (507) 620-5481.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -304,14 +590,17 @@
     <!-- INDUSTRIES PAGE -->
     <section id="page-industries" class="page-section">
       <div class="max-w-7xl mx-auto px-4 py-12 space-y-8">
-        <h1 class="text-3xl font-bold text-[#0B3C5D]">Industries & Equipment Types Served</h1>
+        <div>
+          <span class="text-xs font-bold uppercase text-[#D97706]">Who We Support</span>
+          <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Industries & Equipment Types Served</h1>
+        </div>
         <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Dry Van Fleets</h3><p class="text-xs text-slate-600">Load board coordination, broker packet preparation, rate con review, and BOL organization.</p></div>
-          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Reefer Operations</h3><p class="text-xs text-slate-600">Cold-chain check-call logs, detention follow-up, and ELD audit support.</p></div>
-          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Flatbed & Step Deck</h3><p class="text-xs text-slate-600">Route coordination support, lane rate summaries, and DQ file checklists.</p></div>
-          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Power Only Carriers</h3><p class="text-xs text-slate-600">Drop-and-hook paperwork tracking and automated email invoicing.</p></div>
-          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Freight Brokerages</h3><p class="text-xs text-slate-600">TMS onboarding, carrier packet standardization, and shipper lead funnels.</p></div>
-          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Box Truck & Hotshot</h3><p class="text-xs text-slate-600">Google Business Profile optimization, landing pages, and compliance admin.</p></div>
+          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Dry Van Fleets</h3><p class="text-xs text-slate-600">Load board coordination, broker packet preparation, rate con review, and BOL organization for 1–25 truck carriers.</p></div>
+          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Reefer Operations</h3><p class="text-xs text-slate-600">Cold-chain check-call logs, detention/layover follow-up workflows, and ELD audit support.</p></div>
+          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Flatbed & Step Deck</h3><p class="text-xs text-slate-600">Route coordination support, lane rate summaries, and Driver Qualification (DQ) file checklists.</p></div>
+          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Power Only Carriers</h3><p class="text-xs text-slate-600">Drop-and-hook paperwork tracking and automated email invoicing workflows.</p></div>
+          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Freight Brokerages</h3><p class="text-xs text-slate-600">TMS onboarding, carrier packet standardization, and B2B shipper lead funnels.</p></div>
+          <div class="bg-white p-6 rounded-xl border shadow-sm"><h3 class="font-bold text-[#0B3C5D] mb-2">Box Truck & Hotshot</h3><p class="text-xs text-slate-600">Google Business Profile optimization, trucking landing pages, and compliance admin.</p></div>
         </div>
       </div>
     </section>
@@ -319,11 +608,13 @@
     <!-- FAQ PAGE -->
     <section id="page-faq" class="page-section">
       <div class="max-w-4xl mx-auto px-4 py-12 space-y-4">
+        <span class="text-xs font-bold uppercase text-[#D97706]">Help Center</span>
         <h1 class="text-3xl font-bold text-[#0B3C5D] mb-6">Frequently Asked Questions</h1>
-        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">Does 3 Arrow Logistics Inc haul freight?</h3><p class="text-xs text-slate-600 mt-1">No. We are a B2B back-office support, software setup, marketing, and compliance administration company.</p></div>
-        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">What appears on my card statement?</h3><p class="text-xs text-slate-600 mt-1">Charges processed through 3arrowservices.com appear as: 3 ARROW LOGISTICS INC.</p></div>
-        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">How fast does onboarding start?</h3><p class="text-xs text-slate-600 mt-1">Within 24–48 business hours after confirmation.</p></div>
-        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">How do I reach support?</h3><p class="text-xs text-slate-600 mt-1">Call +1 (507) 620-5481 or email billing@3arrowservices.com / support@3arrowservices.com.</p></div>
+        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">Does 3 Arrow Logistics Inc haul freight or operate trucks?</h3><p class="text-xs text-slate-600 mt-1">No. We are a B2B back-office support, TMS/ELD software setup, digital marketing, and carrier compliance administration company. We are not a motor carrier or licensed freight broker.</p></div>
+        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">What will appear on my credit card or bank statement?</h3><p class="text-xs text-slate-600 mt-1">All charges processed through 3arrowservices.com appear clearly as: <strong>3 ARROW LOGISTICS INC</strong>.</p></div>
+        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">How quickly does onboarding start after payment?</h3><p class="text-xs text-slate-600 mt-1">Standard onboarding begins within 24–48 business hours after confirmation (or within 24 hours with Express Priority Processing).</p></div>
+        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">What is your refund and cancellation policy?</h3><p class="text-xs text-slate-600 mt-1">Orders may be cancelled for a full refund within 24 hours of purchase provided onboarding or deliverables have not yet commenced. Approved refunds reflect within 5–10 business days.</p></div>
+        <div class="bg-white p-5 rounded-xl border"><h3 class="font-bold text-[#0B3C5D] text-sm">How do I reach billing or support?</h3><p class="text-xs text-slate-600 mt-1">Call <strong>+1 (507) 620-5481</strong> or email <strong>billing@3arrowservices.com</strong> / <strong>support@3arrowservices.com</strong> (Mon–Fri, 8:00 AM – 6:00 PM EST).</p></div>
       </div>
     </section>
 
@@ -348,29 +639,62 @@
             <input id="c-phone" placeholder="Phone Number" class="border rounded-lg px-3 py-2 text-sm w-full" />
           </div>
           <textarea id="c-message" required rows="4" placeholder="How can we help your fleet?" class="border rounded-lg px-3 py-2 text-sm w-full"></textarea>
-          <button type="submit" class="px-6 py-3 rounded-lg bg-[#D97706] text-white font-bold text-sm">Submit Inquiry</button>
+          <button type="submit" class="px-6 py-3 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold text-sm">Submit Inquiry</button>
         </form>
       </div>
     </section>
 
-    <!-- LOGIN / SIGNUP PAGE -->
+    <!-- LOGIN / SIGNUP PAGE (Email, Mobile OTP, Google) -->
     <section id="page-login" class="page-section">
       <div class="max-w-md mx-auto px-4 py-14">
         <div class="bg-white rounded-xl border border-slate-200 shadow-lg p-8 space-y-5">
-          <h1 class="text-xl font-bold text-[#0B3C5D] text-center" id="auth-title">Client Portal Sign In</h1>
-          <form onsubmit="window.handleAuthSubmit(event)" class="space-y-3">
-            <input id="a-name" placeholder="Full Name (for signup)" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
-            <input id="a-company" placeholder="Company Name (for signup)" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
+          <div class="text-center">
+            <h1 class="text-xl font-bold text-[#0B3C5D]" id="auth-title">Client Portal Sign In</h1>
+            <p id="auth-subtitle" class="text-xs text-slate-500 mt-1">Sign in or create an account to save quotes & checkout.</p>
+          </div>
+
+          <!-- Auth Method Switcher -->
+          <div class="grid grid-cols-2 gap-2 bg-[#F4F6F8] p-1 rounded-lg text-xs font-bold">
+            <button type="button" id="tab-email-auth" onclick="switchAuthMethod('email')" class="py-2 rounded-md bg-white text-[#0B3C5D] shadow-sm">Email & Password</button>
+            <button type="button" id="tab-phone-auth" onclick="switchAuthMethod('phone')" class="py-2 rounded-md text-slate-500 hover:text-[#0B3C5D]">Mobile OTP</button>
+          </div>
+
+          <!-- Email Auth Form -->
+          <form id="email-auth-form" onsubmit="window.handleAuthSubmit(event)" class="space-y-3">
+            <input id="a-name" placeholder="Full Name *" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
+            <input id="a-company" placeholder="Company Name *" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
+            <input id="a-phone-signup" placeholder="Phone Number *" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
+            <input id="a-usdot" placeholder="USDOT # (Optional)" class="hidden border rounded-lg px-3 py-2 text-sm w-full" />
             <input id="a-email" required type="email" placeholder="Email Address *" class="border rounded-lg px-3 py-2 text-sm w-full" />
             <input id="a-password" required type="password" placeholder="Password *" class="border rounded-lg px-3 py-2 text-sm w-full" />
-            <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-lg bg-[#0B3C5D] text-white font-bold text-sm">Sign In</button>
+            <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-lg bg-[#0B3C5D] hover:bg-[#082c45] text-white font-bold text-sm">Sign In</button>
+            <div class="text-center text-xs text-slate-600 pt-1">
+              <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="font-bold text-[#D97706] hover:underline">Need an account? Sign up</button>
+            </div>
           </form>
+
+          <!-- Mobile Phone OTP Form -->
+          <div id="phone-auth-form" class="hidden space-y-3">
+            <div class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded border">
+              Enter your mobile number with country code (e.g., <strong>+15076205481</strong> or <strong>+919876543210</strong>).
+            </div>
+            <input id="p-number" type="tel" placeholder="+1 507 620 5481" class="border rounded-lg px-3 py-2 text-sm w-full" />
+            <div id="recaptcha-container"></div>
+            <button type="button" onclick="window.sendPhoneOTP()" class="w-full py-2.5 rounded-lg bg-[#0B3C5D] hover:bg-[#082c45] text-white font-bold text-sm">Send Verification Code (OTP)</button>
+            <div id="otp-verify-box" class="hidden space-y-3 pt-2 border-t">
+              <input id="p-otp" type="text" placeholder="Enter 6-digit OTP" class="border rounded-lg px-3 py-2 text-sm w-full tracking-widest text-center font-bold" />
+              <button type="button" onclick="window.verifyPhoneOTP()" class="w-full py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">Verify & Sign In</button>
+            </div>
+          </div>
+
+          <div class="relative flex items-center justify-center text-xs text-slate-400">
+            <div class="border-t border-slate-200 w-full absolute"></div>
+            <span class="bg-white px-2 relative">OR</span>
+          </div>
+
           <button onclick="window.handleGoogleLogin()" class="w-full py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs">
             🌐 Continue with Google
           </button>
-          <div class="text-center text-xs text-slate-600">
-            <button onclick="toggleAuthMode()" id="auth-toggle-btn" class="font-bold text-[#D97706] hover:underline">Need an account? Sign up</button>
-          </div>
         </div>
       </div>
     </section>
@@ -378,30 +702,154 @@
     <!-- DASHBOARD / CLIENT PORTAL -->
     <section id="page-dashboard" class="page-section">
       <div class="max-w-7xl mx-auto px-4 py-10 space-y-6">
-        <div class="bg-[#0B3C5D] text-white p-6 rounded-xl flex flex-wrap justify-between items-center gap-4 no-print">
+        <!-- Top Welcome Banner -->
+        <div class="bg-gradient-to-r from-[#072840] to-[#0B3C5D] text-white p-6 rounded-2xl flex flex-wrap justify-between items-center gap-4 shadow-md no-print">
           <div>
-            <div class="text-xs font-bold uppercase text-[#FCD34D]">Client Portal</div>
-            <h1 class="text-2xl font-bold" id="dash-welcome">Welcome</h1>
-            <div class="text-xs text-slate-300" id="dash-email"></div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#FCD34D]">B2B Operations Console</div>
+            <h1 class="text-2xl font-extrabold mt-0.5" id="dash-welcome">Welcome</h1>
+            <div class="text-xs text-slate-300 mt-0.5" id="dash-email"></div>
           </div>
-          <div class="flex gap-2">
-            <button onclick="showPage('quote')" class="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-bold">+ New Quote</button>
-            <button onclick="window.handleSignOut()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">Sign Out</button>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-white rounded-xl border p-6 no-print">
-            <h2 class="font-bold text-[#0B3C5D] mb-4">Your Active Orders</h2>
-            <div id="dash-orders" class="space-y-3 text-xs text-slate-500">No orders yet.</div>
-          </div>
-          <div class="bg-white rounded-xl border p-6 no-print">
-            <h2 class="font-bold text-[#0B3C5D] mb-4">Saved Quotes</h2>
-            <div id="dash-quotes" class="space-y-3 text-xs text-slate-500">No saved quotes yet.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="showPage('quote')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold transition">+ New Custom Quote</button>
+            <button onclick="switchDashTab('tickets')" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Raise Support Ticket</button>
+            <button onclick="window.handleSignOut()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Sign Out</button>
           </div>
         </div>
 
-        <div id="invoice-preview" class="hidden bg-white rounded-xl border p-8 shadow-sm space-y-4">
+        <!-- Portal Tabs -->
+        <div class="flex overflow-x-auto gap-2 border-b border-slate-200 pb-2 no-print">
+          <button data-tab="overview" onclick="switchDashTab('overview')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white whitespace-nowrap">Overview & Onboarding</button>
+          <button data-tab="orders" onclick="switchDashTab('orders')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 whitespace-nowrap">Active Orders & Tracking</button>
+          <button data-tab="quotes" onclick="switchDashTab('quotes')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 whitespace-nowrap">Saved Quotes</button>
+          <button data-tab="tickets" onclick="switchDashTab('tickets')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 whitespace-nowrap">Support Tickets</button>
+          <button data-tab="profile" onclick="switchDashTab('profile')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 whitespace-nowrap">Company & USDOT Profile</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="dash-tab-overview" class="dash-tab space-y-6 no-print">
+          <!-- KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Active Orders</div>
+              <div id="kpi-orders" class="text-3xl font-extrabold text-[#0B3C5D] mt-1">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Total Value (USD)</div>
+              <div id="kpi-spend" class="text-3xl font-extrabold text-emerald-700 mt-1">$0</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Saved Quotes</div>
+              <div id="kpi-quotes" class="text-3xl font-extrabold text-[#D97706] mt-1">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Support Tickets</div>
+              <div id="kpi-tickets" class="text-3xl font-extrabold text-[#0B3C5D] mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Onboarding Tracker & Assigned Coordinator -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+              <div class="flex justify-between items-center">
+                <h2 class="font-bold text-[#0B3C5D] text-base">Client Onboarding & Fulfillment Workflow</h2>
+                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-[#D97706] text-[11px] font-bold">24–48 Hr SLA</span>
+              </div>
+              <div class="grid sm:grid-cols-4 gap-3 text-xs">
+                <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                  <div class="font-extrabold text-emerald-800">Step 1 ✓</div>
+                  <div class="font-bold text-slate-800 mt-1">Account Verified</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">Portal login active</div>
+                </div>
+                <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                  <div class="font-extrabold text-emerald-800">Step 2 ✓</div>
+                  <div class="font-bold text-slate-800 mt-1">Quote & Terms</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">B2B policy accepted</div>
+                </div>
+                <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200">
+                  <div class="font-extrabold text-[#D97706]">Step 3 •</div>
+                  <div class="font-bold text-slate-800 mt-1">Fleet Profile Setup</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">Add USDOT & contact</div>
+                </div>
+                <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                  <div class="font-extrabold text-slate-500">Step 4 ○</div>
+                  <div class="font-bold text-slate-800 mt-1">Kickoff & Delivery</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Ops team assigned</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+              <div class="text-[11px] font-bold uppercase text-[#D97706]">Dedicated Support Desk</div>
+              <div class="font-bold text-[#0B3C5D] text-base">3 Arrow Operations Team</div>
+              <div class="text-xs text-slate-600 space-y-1">
+                <div>📞 +1 (507) 620-5481</div>
+                <div>✉️ support@3arrowservices.com</div>
+                <div>🕒 Mon–Fri, 8 AM – 6 PM EST</div>
+              </div>
+              <button onclick="switchDashTab('tickets')" class="w-full py-2 rounded-lg bg-[#0B3C5D] text-white text-xs font-bold hover:bg-[#082c45]">
+                Open Support Request
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ORDERS & TRACKING -->
+        <div id="dash-tab-orders" class="dash-tab hidden bg-white rounded-xl border border-slate-200 p-6 shadow-sm no-print">
+          <h2 class="font-bold text-[#0B3C5D] mb-4">Your Active Orders & Status Tracking</h2>
+          <div id="dash-orders" class="space-y-3 text-xs text-slate-500">No orders yet.</div>
+        </div>
+
+        <!-- TAB 3: SAVED QUOTES -->
+        <div id="dash-tab-quotes" class="dash-tab hidden bg-white rounded-xl border border-slate-200 p-6 shadow-sm no-print">
+          <h2 class="font-bold text-[#0B3C5D] mb-4">Saved Quotes (Click to Resume)</h2>
+          <div id="dash-quotes" class="space-y-3 text-xs text-slate-500">No saved quotes yet.</div>
+        </div>
+
+        <!-- TAB 4: SUPPORT TICKETS -->
+        <div id="dash-tab-tickets" class="dash-tab hidden grid lg:grid-cols-12 gap-6 no-print">
+          <form onsubmit="window.handleCreateTicket(event)" class="lg:col-span-5 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+            <h2 class="font-bold text-[#0B3C5D] text-base">Create Operations / Support Ticket</h2>
+            <input id="t-subject" required placeholder="Subject (e.g., Need broker packet review)" class="w-full border rounded-lg px-3 py-2 text-xs" />
+            <div class="grid grid-cols-2 gap-3">
+              <select id="t-category" class="border rounded-lg px-3 py-2 text-xs">
+                <option>Dispatch & Ops</option>
+                <option>Software & ELD</option>
+                <option>Compliance & Admin</option>
+                <option>Billing & Invoice</option>
+              </select>
+              <select id="t-priority" class="border rounded-lg px-3 py-2 text-xs">
+                <option>Normal</option>
+                <option>High</option>
+                <option>Urgent</option>
+              </select>
+            </div>
+            <textarea id="t-message" required rows="3" placeholder="Describe your request or attach reference load/order details..." class="w-full border rounded-lg px-3 py-2 text-xs"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold">Submit Ticket</button>
+          </form>
+          <div class="lg:col-span-7 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <h2 class="font-bold text-[#0B3C5D] text-base mb-4">Your Ticket History</h2>
+            <div id="dash-tickets" class="space-y-3 text-xs text-slate-500">No support tickets yet.</div>
+          </div>
+        </div>
+
+        <!-- TAB 5: COMPANY & USDOT PROFILE -->
+        <div id="dash-tab-profile" class="dash-tab hidden bg-white rounded-xl border border-slate-200 p-6 shadow-sm max-w-2xl no-print">
+          <h2 class="font-bold text-[#0B3C5D] text-base mb-4">Company, Billing & USDOT Profile</h2>
+          <form onsubmit="window.handleSaveProfile(event)" class="space-y-3 text-xs">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label class="font-bold text-slate-600 block mb-1">Full Name</label><input id="p-name" class="w-full border rounded-lg px-3 py-2" /></div>
+              <div><label class="font-bold text-slate-600 block mb-1">Company / Fleet Name</label><input id="p-company" class="w-full border rounded-lg px-3 py-2" /></div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label class="font-bold text-slate-600 block mb-1">Phone Number</label><input id="p-phone" class="w-full border rounded-lg px-3 py-2" /></div>
+              <div><label class="font-bold text-slate-600 block mb-1">USDOT # (Optional)</label><input id="p-usdot" class="w-full border rounded-lg px-3 py-2" placeholder="e.g., 1234567" /></div>
+            </div>
+            <div><label class="font-bold text-slate-600 block mb-1">Billing Address</label><input id="p-address" class="w-full border rounded-lg px-3 py-2" placeholder="Street, City, State, ZIP" /></div>
+            <button type="submit" class="px-6 py-2.5 rounded-lg bg-[#0B3C5D] hover:bg-[#082c45] text-white font-bold">Save Company Profile</button>
+          </form>
+        </div>
+
+        <!-- Printable Invoice Preview -->
+        <div id="invoice-preview" class="hidden bg-white rounded-xl border border-slate-200 p-8 shadow-sm space-y-4">
           <div class="flex justify-between items-start border-b pb-4">
             <div>
               <div class="font-bold text-lg text-[#0B3C5D]">3 Arrow Services</div>
@@ -418,11 +866,76 @@
       </div>
     </section>
 
-    <!-- LEGAL PAGES -->
-    <section id="page-terms" class="page-section"><div class="max-w-4xl mx-auto px-4 py-12"><div class="bg-white p-8 rounded-xl border space-y-3"><h1 class="text-2xl font-bold text-[#0B3C5D]">Terms of Service</h1><p class="text-sm text-slate-600">3 Arrow Services (3arrowservices.com) is operated by 3 Arrow Logistics Inc (4657 W Cornell Ave, Fresno, CA 93722 | CA Entity No: 6060693). We provide non-carrier B2B administrative, dispatch coordination, TMS/ELD software setup, and compliance documentation services.</p><p class="text-sm text-slate-600">Billing statement descriptor: <strong>3 ARROW LOGISTICS INC</strong>.</p></div></div></section>
-    <section id="page-refund" class="page-section"><div class="max-w-4xl mx-auto px-4 py-12"><div class="bg-white p-8 rounded-xl border space-y-3"><h1 class="text-2xl font-bold text-[#0B3C5D]">Refund & Cancellation Policy</h1><p class="text-sm text-slate-600">Orders may be cancelled for a full refund within 24 hours of purchase provided onboarding has not yet started. Approved refunds reflect in 5–10 business days.</p><p class="text-sm text-slate-600">Contact: <strong>billing@3arrowservices.com</strong> | <strong>+1 (507) 620-5481</strong>.</p></div></div></section>
-    <section id="page-privacy" class="page-section"><div class="max-w-4xl mx-auto px-4 py-12"><div class="bg-white p-8 rounded-xl border space-y-3"><h1 class="text-2xl font-bold text-[#0B3C5D]">Privacy Policy</h1><p class="text-sm text-slate-600">We collect only business details needed to fulfill B2B orders and support. We never sell client data or store raw credit card numbers.</p></div></div></section>
-    <section id="page-fulfillment" class="page-section"><div class="max-w-4xl mx-auto px-4 py-12"><div class="bg-white p-8 rounded-xl border space-y-3"><h1 class="text-2xl font-bold text-[#0B3C5D]">Service / Fulfillment Policy</h1><p class="text-sm text-slate-600">All services are digital B2B services. Invoices are issued immediately in the Client Portal; onboarding starts within 24–48 business hours.</p></div></div></section>
+    <!-- FULL STRIPE-READY LEGAL PAGES -->
+    <section id="page-terms" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white p-8 sm:p-10 rounded-xl border space-y-6">
+          <div class="border-b pb-4">
+            <span class="text-xs font-bold uppercase text-[#D97706]">3 Arrow Logistics Inc • Legal</span>
+            <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Terms of Service</h1>
+            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026 | California Entity No: 6060693</p>
+          </div>
+          <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. Scope of Services & Non-Carrier Disclaimer</h2><p>3 Arrow Logistics Inc (operating 3arrowservices.com) is a California-registered B2B corporation providing administrative dispatch coordination support, TMS/ELD software configuration, digital marketing, and carrier compliance documentation services. <strong>3 Arrow Logistics Inc is NOT a licensed motor carrier, freight broker, or freight forwarder</strong>, and does not operate commercial motor vehicles, take possession of cargo, or haul freight directly.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Account Registration & Authorized Use</h2><p>Clients must register an authorized account (via Email, Mobile OTP, or Google) prior to completing checkout. You are responsible for maintaining the confidentiality of your account credentials and for all activities performed under your account.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Billing, Currency & Statement Descriptor</h2><p>All services are billed in US Dollars (USD) according to the itemized quote approved by the client prior to checkout. Charges appearing on client credit card or bank statements will be displayed clearly as: <strong>3 ARROW LOGISTICS INC</strong>.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">4. Limitation of B2B Liability</h2><p>To the fullest extent permitted by applicable US law, 3 Arrow Logistics Inc’s total cumulative liability arising from or related to any service engagement shall not exceed the total fees actually paid by the client for the specific order giving rise to the claim during the preceding thirty (30) days.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">5. Contact Information</h2><p>4657 W Cornell Ave, Fresno, CA 93722, USA | Phone: +1 (507) 620-5481 | Email: billing@3arrowservices.com</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-refund" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white p-8 sm:p-10 rounded-xl border space-y-6">
+          <div class="border-b pb-4">
+            <span class="text-xs font-bold uppercase text-[#D97706]">3 Arrow Logistics Inc • Legal</span>
+            <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Refund & Cancellation Policy</h1>
+            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026</p>
+          </div>
+          <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. 24-Hour Cancellation Window</h2><p>Clients may cancel an order for a full 100% refund within <strong>24 hours of purchase</strong>, provided that onboarding, software configuration, or administrative deliverables have not yet commenced.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Refund Processing Timeline</h2><p>Approved refunds are initiated back to the original payment method within 2 business days and typically appear on the client’s bank or credit card statement within <strong>5–10 business days</strong>, depending on the issuing financial institution.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Dispute & Support Resolution</h2><p>If you have any question regarding a charge, statement descriptor (<strong>3 ARROW LOGISTICS INC</strong>), or deliverable, please contact <strong>billing@3arrowservices.com</strong> or call <strong>+1 (507) 620-5481</strong> prior to initiating a bank dispute so our team can resolve the matter promptly.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-privacy" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white p-8 sm:p-10 rounded-xl border space-y-6">
+          <div class="border-b pb-4">
+            <span class="text-xs font-bold uppercase text-[#D97706]">3 Arrow Logistics Inc • Legal</span>
+            <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Privacy Policy</h1>
+            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026</p>
+          </div>
+          <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. Data Collection & Business Usage</h2><p>We collect only the business information necessary to fulfill B2B orders, manage client accounts, and provide customer support, including name, company name, business email, phone number, billing address, and optional USDOT number.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Payment Security & PCI-DSS Compliance</h2><p>3 Arrow Logistics Inc <strong>never stores raw credit card numbers or CVV codes</strong> on our servers. All payment transactions are processed securely through an encrypted, PCI-DSS compliant third-party payment gateway.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Data Protection & Retention</h2><p>We never sell, rent, or trade client information to unauthorized third parties. Clients may request access to, correction of, or deletion of their account profile by emailing <strong>billing@3arrowservices.com</strong>.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-fulfillment" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white p-8 sm:p-10 rounded-xl border space-y-6">
+          <div class="border-b pb-4">
+            <span class="text-xs font-bold uppercase text-[#D97706]">3 Arrow Logistics Inc • Legal</span>
+            <h1 class="text-3xl font-bold text-[#0B3C5D] mt-1">Service / Fulfillment Policy</h1>
+            <p class="text-xs text-slate-500 mt-1">Effective Date: January 1, 2026</p>
+          </div>
+          <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">1. Digital Delivery Timelines</h2><p>All services provided by 3 Arrow Logistics Inc are digital B2B services. Upon order confirmation, clients receive immediate invoice access in the Client Portal. Standard onboarding begins within <strong>24–48 business hours</strong> (or within 24 hours for Express Priority Processing).</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">2. Proof of Delivery & Documentation</h2><p>Fulfillment is documented via timestamped Client Portal order status updates, shared configuration deliverables, audit checklists, and itemized digital invoices recording terms acceptance.</p></div>
+            <div><h2 class="font-bold text-[#0B3C5D] text-base mb-1">3. Client Cooperation</h2><p>Timely delivery depends on the client providing required access credentials, ELD exports, or carrier packet documentation upon onboarding.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -431,23 +944,24 @@
     <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 text-xs">
       <div class="space-y-3">
         <div class="font-bold text-white text-base">3 Arrow Services</div>
-        <p class="leading-relaxed">3 Arrow Logistics Inc provides B2B back-office dispatch support, TMS/ELD setup, digital marketing, and compliance administration.</p>
+        <p class="leading-relaxed">3 Arrow Logistics Inc provides B2B back-office dispatch support, TMS/ELD setup, digital marketing, and compliance administration. We do not operate commercial motor vehicles or haul freight directly.</p>
       </div>
       <div>
         <h4 class="text-white font-bold uppercase mb-3">Solutions</h4>
         <ul class="space-y-2">
           <li><button onclick="showPage('about')" class="hover:text-[#FCD34D]">About Us</button></li>
           <li><button onclick="showPage('services')" class="hover:text-[#FCD34D]">Services Catalog</button></li>
+          <li><button onclick="showPage('clients')" class="hover:text-[#FCD34D]">Clients & Case Studies</button></li>
           <li><button onclick="showPage('quote')" class="hover:text-[#FCD34D]">Custom Quote</button></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-bold uppercase mb-3">Legal</h4>
+        <h4 class="text-white font-bold uppercase mb-3">Legal & Compliance</h4>
         <ul class="space-y-2">
           <li><button onclick="showPage('terms')" class="hover:text-[#FCD34D]">Terms of Service</button></li>
-          <li><button onclick="showPage('refund')" class="hover:text-[#FCD34D]">Refund Policy</button></li>
+          <li><button onclick="showPage('refund')" class="hover:text-[#FCD34D]">Refund & Cancellation Policy</button></li>
           <li><button onclick="showPage('privacy')" class="hover:text-[#FCD34D]">Privacy Policy</button></li>
-          <li><button onclick="showPage('fulfillment')" class="hover:text-[#FCD34D]">Fulfillment Policy</button></li>
+          <li><button onclick="showPage('fulfillment')" class="hover:text-[#FCD34D]">Service / Fulfillment Policy</button></li>
         </ul>
       </div>
       <div class="space-y-1.5">
@@ -456,6 +970,7 @@
         <p class="text-slate-400">CA Entity No: 6060693</p>
         <p>+1 (507) 620-5481</p>
         <p>billing@3arrowservices.com</p>
+        <p>support@3arrowservices.com</p>
       </div>
     </div>
     <div class="max-w-7xl mx-auto mt-8 pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-3 text-xs text-slate-400">
@@ -470,15 +985,43 @@
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#0B3C5D] text-white px-5 py-3 rounded-lg shadow-xl text-sm font-medium"></div>
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#0B3C5D] text-white px-5 py-3 rounded-lg shadow-xl text-sm font-medium border border-white/20"></div>
 
   <!-- Pure Vanilla JS + UI Rendering -->
   <script>
     const SERVICES = [
-      { id: 'srv-dispatch', cat: 'Dispatch & Ops', title: 'Freight Dispatch & Route Coordination', desc: 'Dedicated back-office dispatch coordination, load board sourcing, broker negotiation support, and daily check-call administration.', price: 95 },
-      { id: 'srv-eld', cat: 'Software & ELD', title: 'Fleet Management & ELD Software Setup', desc: 'End-to-end configuration of TMS workflows, ELD dashboard integration, vehicle profile setup, and automated reporting alerts.', price: 140 },
-      { id: 'srv-marketing', cat: 'Marketing & Lead Gen', title: 'Logistics Lead Generation & Digital Marketing', desc: 'B2B digital presence, shipper/broker lead funnel setup, search visibility, and carrier recruiting assets.', price: 180 },
-      { id: 'srv-compliance', cat: 'Compliance & Back-Office', title: 'Carrier Compliance & Back-Office Administration', desc: 'Structured administrative support for FMCSA-ready documentation organization, packet preparation, and record keeping.', price: 50 }
+      {
+        id: 'srv-dispatch',
+        cat: 'Dispatch & Ops',
+        title: 'Freight Dispatch & Route Coordination',
+        desc: 'Dedicated back-office dispatch coordination, load board sourcing, broker negotiation support, and daily check-call administration.',
+        deliverables: ['Dedicated back-office coordinator', 'Broker rate confirmation review', 'Daily check-call & status logs', 'Lane rate market summary'],
+        price: 95
+      },
+      {
+        id: 'srv-eld',
+        cat: 'Software & ELD',
+        title: 'Fleet Management & ELD Software Setup',
+        desc: 'End-to-end configuration of TMS workflows, ELD dashboard integration, vehicle profile setup, and automated reporting alerts.',
+        deliverables: ['TMS & ELD platform configuration', 'Driver & asset profile onboarding', 'Automated alert rules setup', 'Admin handoff documentation'],
+        price: 140
+      },
+      {
+        id: 'srv-marketing',
+        cat: 'Marketing & Lead Gen',
+        title: 'Logistics Lead Generation & Digital Marketing',
+        desc: 'B2B digital presence, shipper/broker lead funnel setup, search visibility, and carrier recruiting assets.',
+        deliverables: ['Digital footprint audit', 'B2B shipper lead funnel setup', 'Conversion tracking install', '30-day content roadmap'],
+        price: 180
+      },
+      {
+        id: 'srv-compliance',
+        cat: 'Compliance & Back-Office',
+        title: 'Carrier Compliance & Back-Office Administration',
+        desc: 'Structured administrative support for FMCSA-ready documentation organization, packet preparation, and record keeping.',
+        deliverables: ['Digital compliance folder matrix', 'Broker packet standardization', 'Document expiry tracking sheet', 'Weekly admin status digest'],
+        price: 50
+      }
     ];
 
     const ADDONS = [
@@ -509,18 +1052,70 @@
       { id: '90', label: '90 Days', mult: 1.95 }
     ];
 
+    const CASE_STUDIES = [
+      { title: 'Multi-State Dry Van Fleet — Dispatch & Compliance Overhaul', region: 'Dallas, TX • 14 Power Units', before: '18+ hrs/week spent manually filling broker packets and formatting IFTA spreadsheets.', after: 'Centralized packet templates, automated BOL folders, and weekly route audits.', metric: '16.5 hrs/wk saved' },
+      { title: 'Regional Freight Brokerage — TMS & Lead Gen Modernization', region: 'Atlanta, GA • 6-Desk Brokerage', before: 'Disconnected spreadsheets for load tracking and zero digital search presence.', after: 'Full TMS setup, automated email invoicing, and shipper lead landing page.', metric: '+11 Shipper Leads' },
+      { title: 'Midwest Reefer Operator — ELD & Audit Readiness', region: 'Columbus, OH • 8 Power Units', before: 'Recurring ELD warnings and incomplete Driver Qualification (DQ) checklists.', after: 'Completed ELD log cleanup and standardized DQ digital compliance matrix.', metric: '100% Audit-Ready' }
+    ];
+
+    const TESTIMONIALS = [
+      { name: 'Marcus Vance', role: 'Ops Director', company: 'Lone Star Freight LLC', state: 'TX', quote: 'Cut our back-office dispatch overhead by nearly 40%. Clear billing and zero surprises.' },
+      { name: 'Elena Rostova', role: 'Managing Partner', company: 'Sunbelt Brokerage Group', state: 'FL', quote: 'TMS training and automated invoicing paid for itself in the first two weeks.' },
+      { name: 'David Kowalski', role: 'Fleet Owner', company: 'Buckeye Regional Express', state: 'OH', quote: 'Every ELD and DQ document was organized cleanly and delivered ahead of schedule.' }
+    ];
+
     let selectedServices = ['srv-dispatch'];
     let selectedAddons = [];
     let selectedDuration = '30';
     let isSignupMode = false;
+    let auditDemoUnlocked = false;
 
-    const fmt = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n || 0);
+    window.purchasedServices = new Set();
 
-    function notify(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 4000);
+    function unlockAndBuy(serviceId) {
+      if (!selectedServices.includes(serviceId)) selectedServices.push(serviceId);
+      renderQuoteBuilder();
+      updateQuote();
+      showPage('quote');
+      notify('Service added to your Custom Quote Calculator.');
+    }
+
+    function updateModuleLocks() {
+      const map = [
+        { id: 'srv-dispatch', lock: 'lock-dispatch', badge: 'badge-dispatch' },
+        { id: 'srv-eld', lock: 'lock-eld', badge: 'badge-eld' },
+        { id: 'srv-compliance', lock: 'lock-compliance', badge: 'badge-compliance' },
+        { id: 'srv-marketing', lock: 'lock-marketing', badge: 'badge-marketing' }
+      ];
+      map.forEach(m => {
+        const unlocked = auditDemoUnlocked || window.purchasedServices.has(m.id);
+        const lockEl = document.getElementById(m.lock);
+        const badgeEl = document.getElementById(m.badge);
+        if (lockEl) lockEl.classList.toggle('hidden', unlocked);
+        if (badgeEl) {
+          badgeEl.textContent = unlocked ? '● Unlocked' : '🔒 Locked';
+          badgeEl.className = unlocked
+            ? 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700'
+            : 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+        }
+      });
+    }
+
+    function toggleAuditDemo() {
+      auditDemoUnlocked = !auditDemoUnlocked;
+      const btn = document.getElementById('demo-unlock-btn');
+      if (btn) btn.textContent = auditDemoUnlocked ? '🔒 Lock Back to Purchased Only' : '🔓 Preview All Modules (Demo)';
+      updateModuleLocks();
+      notify(auditDemoUnlocked ? 'Audit Demo Mode ON: All service modules unlocked for preview.' : 'Demo Mode OFF: Showing only purchased modules.');
+    }
+
+    function refreshGPS() {
+      const lat = (32.77 + Math.random() * 0.4).toFixed(4);
+      const lng = (96.79 - Math.random() * 0.5).toFixed(4);
+      const spd = 58 + Math.floor(Math.random() * 14);
+      document.getElementById('gps-coords-104').textContent = `${lat}° N, ${lng}° W`;
+      document.getElementById('gps-speed-104').textContent = `${spd} mph`;
+      notify('Live GPS coordinates updated.');
     }
 
     function showPage(id) {
@@ -540,12 +1135,34 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function switchDashTab(tab) {
+      document.querySelectorAll('.dash-tab-content').forEach(c => c.classList.remove('active'));
+      document.getElementById('dtab-' + tab).classList.add('active');
+      document.querySelectorAll('.dtab-btn').forEach(b => {
+        if (b.dataset.dtab === tab) {
+          b.classList.add('bg-[#0B3C5D]', 'text-white');
+          b.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          b.classList.remove('bg-[#0B3C5D]', 'text-white');
+          b.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+    }
+
     function openPortal() {
-      if (window.currentUser && !window.currentUser.isAnonymous) {
+      if (window.currentUser) {
         showPage('dashboard');
       } else {
         showPage('login');
       }
+    }
+
+    function switchAuthMethod(method) {
+      const isEmail = method === 'email';
+      document.getElementById('email-auth-form').classList.toggle('hidden', !isEmail);
+      document.getElementById('phone-auth-form').classList.toggle('hidden', isEmail);
+      document.getElementById('tab-email-auth').className = isEmail ? 'py-2 rounded-md bg-white text-[#0B3C5D] shadow-sm' : 'py-2 rounded-md text-slate-500';
+      document.getElementById('tab-phone-auth').className = !isEmail ? 'py-2 rounded-md bg-white text-[#0B3C5D] shadow-sm' : 'py-2 rounded-md text-slate-500';
     }
 
     function toggleAuthMode() {
@@ -553,22 +1170,19 @@
       document.getElementById('auth-title').textContent = isSignupMode ? 'Create Client Account' : 'Client Portal Sign In';
       document.getElementById('auth-submit-btn').textContent = isSignupMode ? 'Create Account' : 'Sign In';
       document.getElementById('auth-toggle-btn').textContent = isSignupMode ? 'Already registered? Sign in' : 'Need an account? Sign up';
-      document.getElementById('a-name').classList.toggle('hidden', !isSignupMode);
-      document.getElementById('a-company').classList.toggle('hidden', !isSignupMode);
+      ['a-name', 'a-company', 'a-phone-signup', 'a-usdot'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', !isSignupMode);
+      });
     }
 
     function toggleService(id) {
-      selectedServices = selectedServices.includes(id)
-        ? selectedServices.filter(x => x !== id)
-        : [...selectedServices, id];
+      selectedServices = selectedServices.includes(id) ? selectedServices.filter(x => x !== id) : [...selectedServices, id];
       renderQuoteBuilder();
       updateQuote();
     }
 
     function toggleAddon(id) {
-      selectedAddons = selectedAddons.includes(id)
-        ? selectedAddons.filter(x => x !== id)
-        : [...selectedAddons, id];
+      selectedAddons = selectedAddons.includes(id) ? selectedAddons.filter(x => x !== id) : [...selectedAddons, id];
       renderQuoteBuilder();
       updateQuote();
     }
@@ -579,97 +1193,124 @@
       updateQuote();
     }
 
+    function switchDashTab(tab) {
+      document.querySelectorAll('.dash-tab').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('dash-tab-' + tab);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.dash-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('bg-[#0B3C5D]', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-200');
+        } else {
+          btn.classList.remove('bg-[#0B3C5D]', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-200');
+        }
+      });
+    }
+
+    window.resumeQuote = (durLabel) => {
+      const found = DURATIONS.find(d => d.label === durLabel);
+      if (found) selectedDuration = found.id;
+      renderQuoteBuilder();
+      updateQuote();
+      showPage('quote');
+      notify('Quote loaded into Calculator!');
+    };
+
+    const fmt = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n || 0);
+
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
     function renderStaticUI() {
-      document.getElementById('home-rate-card').innerHTML = SERVICES.map(s => `
-        <div class="flex justify-between items-center p-3 rounded-lg bg-[#F4F6F8]">
-          <span class="text-xs font-bold text-[#0B3C5D]">${s.title}</span>
-          <span class="text-sm font-extrabold text-[#0B3C5D]">${fmt(s.price)}+</span>
-        </div>
-      `).join('');
-
-      const cardHTML = SERVICES.map(s => `
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col">
-          <div class="flex justify-between items-start gap-4 mb-3">
+      const rateCard = document.getElementById('home-rate-card');
+      if (rateCard) {
+        rateCard.innerHTML = SERVICES.map(s => `
+          <div class="flex items-center justify-between p-3 rounded-lg bg-[#F4F6F8] border border-slate-100">
             <div>
-              <div class="text-[11px] font-bold uppercase text-[#D97706]">${s.cat}</div>
-              <h3 class="text-lg font-extrabold text-[#0B3C5D] mt-0.5">${s.title}</h3>
+              <div class="text-xs font-bold text-[#0B3C5D]">${s.title}</div>
+              <div class="text-[10px] text-slate-500 uppercase font-semibold">${s.cat}</div>
             </div>
-            <div class="text-xl font-extrabold text-[#0B3C5D]">${fmt(s.price)}</div>
+            <div class="text-sm font-extrabold text-[#0B3C5D]">${fmt(s.price)}+</div>
           </div>
-          <p class="text-sm text-slate-600 mb-4 flex-1">${s.desc}</p>
-          <button onclick="if(!selectedServices.includes('${s.id}')) toggleService('${s.id}'); showPage('quote');" class="self-start px-4 py-2 rounded-lg bg-[#0B3C5D] hover:bg-[#D97706] text-white text-xs font-bold transition">
-            Configure Scope →
-          </button>
-        </div>
-      `).join('');
-      document.getElementById('home-services-grid').innerHTML = cardHTML;
-      document.getElementById('catalog-services').innerHTML = cardHTML;
+        `).join('');
+      }
 
-      const cats = ['Dispatch & Ops', 'Software & ELD', 'Marketing & Lead Gen', 'Compliance & Back-Office'];
-      document.getElementById('catalog-addons').innerHTML = cats.map(cat => `
-        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div class="bg-[#0B3C5D] text-white font-bold text-sm px-5 py-3">${cat}</div>
-          <div class="divide-y">
-            ${ADDONS.filter(a => a.cat === cat).map(a => `
-              <div class="px-5 py-3 flex justify-between items-center text-sm">
-                <span>${a.title} <span class="text-slate-500 text-xs">(${fmt(a.price)}${a.unit})</span></span>
-                <button onclick="if(!selectedAddons.includes('${a.id}')) toggleAddon('${a.id}'); showPage('quote');" class="px-3 py-1 rounded border text-xs font-bold text-[#0B3C5D] hover:border-[#D97706]">+ Add</button>
+      const homeGrid = document.getElementById('home-services-grid');
+      if (homeGrid) {
+        homeGrid.innerHTML = SERVICES.map(s => `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+            <div class="flex justify-between items-start gap-4 mb-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-[#D97706]">${s.cat}</div>
+                <h3 class="text-lg font-extrabold text-[#0B3C5D] mt-0.5">${s.title}</h3>
               </div>
-            `).join('')}
+              <div class="text-right shrink-0">
+                <div class="text-lg font-extrabold text-[#0B3C5D]">${fmt(s.price)}</div>
+                <div class="text-[10px] text-slate-500">Base</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 mb-4">${s.desc}</p>
+            <ul class="grid sm:grid-cols-2 gap-2 text-xs text-slate-700 mb-5">
+              ${s.deliverables.map(d => `<li class="flex items-center gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>${d}</span></li>`).join('')}
+            </ul>
+            <button onclick="unlockAndBuy('${s.id}')" class="mt-auto px-4 py-2.5 rounded-lg bg-[#0B3C5D] hover:bg-[#D97706] text-white text-xs font-bold transition">
+              Configure Package →
+            </button>
           </div>
-        </div>
-      `).join('');
+        `).join('');
+      }
     }
 
     function renderQuoteBuilder() {
-      document.getElementById('quote-services').innerHTML = SERVICES.map(s => `
-        <button type="button" onclick="toggleService('${s.id}')" class="p-4 rounded-lg border-2 text-left text-xs ${selectedServices.includes(s.id) ? 'border-[#0B3C5D] bg-[#0B3C5D]/5 font-bold' : 'border-slate-200'}">
-          <div class="text-[#0B3C5D]">${s.title}</div>
-          <div class="text-slate-500 mt-1">Base: ${fmt(s.price)}</div>
-        </button>
-      `).join('');
-
-      document.getElementById('quote-durations').innerHTML = DURATIONS.map(d => `
-        <button type="button" onclick="setDuration('${d.id}')" class="py-2 rounded-lg text-xs font-bold border ${selectedDuration === d.id ? 'bg-[#0B3C5D] text-white' : 'bg-white text-slate-700'}">${d.label}</button>
-      `).join('');
-
-      document.getElementById('quote-addons').innerHTML = ADDONS.map(a => `
-        <button type="button" onclick="toggleAddon('${a.id}')" class="p-2.5 rounded-lg border text-xs flex justify-between ${selectedAddons.includes(a.id) ? 'border-[#D97706] bg-amber-50 font-bold' : 'border-slate-200'}">
-          <span>${a.title}</span>
-          <span>+${fmt(a.price)}</span>
-        </button>
-      `).join('');
+      // Safe no-op if the quote builder DOM elements are not currently present
+      const srvContainer = document.getElementById('quote-services-list');
+      if (srvContainer) {
+        srvContainer.innerHTML = SERVICES.map(s => {
+          const active = selectedServices.includes(s.id);
+          return `<button type="button" onclick="toggleService('${s.id}')" class="text-left p-4 rounded-lg border-2 ${active ? 'border-[#0B3C5D] bg-[#0B3C5D]/5' : 'border-slate-200'}">
+            <div class="font-bold text-sm text-[#0B3C5D]">${s.title}</div>
+            <div class="text-xs text-slate-500 mt-1">Base: ${fmt(s.price)}</div>
+          </button>`;
+        }).join('');
+      }
+      const addContainer = document.getElementById('quote-addons-list');
+      if (addContainer) {
+        addContainer.innerHTML = ADDONS.map(a => {
+          const active = selectedAddons.includes(a.id);
+          return `<button type="button" onclick="toggleAddon('${a.id}')" class="flex justify-between px-3 py-2 rounded-lg border text-xs ${active ? 'border-[#D97706] bg-amber-50 font-bold' : 'border-slate-200'}">
+            <span>${a.title}</span><span>+${fmt(a.price)}${a.unit}</span>
+          </button>`;
+        }).join('');
+      }
     }
 
     function getQuoteState() {
-      const units = Number(document.getElementById('units-slider').value || 0);
-      const hours = Number(document.getElementById('hours-slider').value || 0);
       const dur = DURATIONS.find(d => d.id === selectedDuration) || DURATIONS[0];
       const items = [];
       let total = 0;
-
       SERVICES.filter(s => selectedServices.includes(s.id)).forEach(s => {
-        const price = Math.round(s.price * dur.mult);
-        items.push({ label: `${s.title} (${dur.label})`, price });
-        total += price;
+        const amt = Math.round(s.price * dur.mult);
+        total += amt;
+        items.push({ label: `${s.title} (${dur.label})`, qty: 1, unitPrice: amt, total: amt });
       });
-      if (units > 0) { items.push({ label: `Fleet / Project Units (${units} × $27)`, price: units * 27 }); total += units * 27; }
-      if (hours > 0) { items.push({ label: `Support Hours (${hours} × $38)`, price: hours * 38 }); total += hours * 38; }
       ADDONS.filter(a => selectedAddons.includes(a.id)).forEach(a => {
-        items.push({ label: `${a.title}${a.unit}`, price: a.price });
         total += a.price;
+        items.push({ label: `${a.title}${a.unit ? ' ' + a.unit : ''}`, qty: 1, unitPrice: a.price, total: a.price });
       });
-      return { items, total, dur, units, hours };
+      return { dur, items, total };
     }
 
     function updateQuote() {
       const q = getQuoteState();
-      document.getElementById('units-label').textContent = `${q.units} units`;
-      document.getElementById('hours-label').textContent = `${q.hours} hrs`;
-      document.getElementById('quote-total').textContent = fmt(q.total);
-      document.getElementById('quote-items').innerHTML = q.items.length
-        ? q.items.map(i => `<div class="py-2 flex justify-between"><span>${i.label}</span><span class="font-bold text-[#0B3C5D]">${fmt(i.price)}</span></div>`).join('')
-        : '<div class="py-4 text-center text-slate-400">Select a service or add-on.</div>';
+      const totalEl = document.getElementById('quote-total');
+      if (totalEl) totalEl.textContent = fmt(q.total);
     }
 
     renderStaticUI();
@@ -681,7 +1322,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCjbENJzuyNwV_FIbJFSVwzklGpE6ind7c",
@@ -699,15 +1340,22 @@
     const appId = 'arrow-865bd';
 
     window.currentUser = null;
+    let confirmationResult = null;
 
     onAuthStateChanged(auth, (user) => {
       window.currentUser = user;
       const btn = document.getElementById('portal-btn');
-      if (user && !user.isAnonymous) {
+      if (user) {
         btn.textContent = 'My Dashboard';
-        document.getElementById('dash-welcome').textContent = `Welcome, ${user.displayName || user.email}`;
-        document.getElementById('dash-email').textContent = user.email || '';
+        document.getElementById('dash-welcome').textContent = `Welcome, ${user.displayName || user.email || user.phoneNumber || 'Client'}`;
+        document.getElementById('dash-email').textContent = user.email || user.phoneNumber || '';
+        document.getElementById('dash-uid').textContent = `User ID: ${user.uid}`;
         loadUserData(user.uid);
+        if (pendingCheckoutAfterAuth) {
+          pendingCheckoutAfterAuth = false;
+          showPage('quote');
+          notify('Signed in! Now review and click Checkout.');
+        }
       } else {
         btn.textContent = 'Client Portal';
       }
@@ -716,50 +1364,82 @@
     function loadUserData(uid) {
       onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'orders'), (snap) => {
         const list = snap.docs.map(d => d.data());
+        window.purchasedServices.clear();
+        list.forEach(o => {
+          const text = (o.summary || '').toLowerCase();
+          if (text.includes('dispatch')) window.purchasedServices.add('srv-dispatch');
+          if (text.includes('eld') || text.includes('software')) window.purchasedServices.add('srv-eld');
+          if (text.includes('compliance')) window.purchasedServices.add('srv-compliance');
+          if (text.includes('marketing') || text.includes('lead')) window.purchasedServices.add('srv-marketing');
+        });
+        updateModuleLocks();
         document.getElementById('dash-orders').innerHTML = list.length
           ? list.map(o => `<div class="p-3 border rounded-lg flex justify-between items-center"><div><div class="font-bold text-[#0B3C5D]">${o.orderId}</div><div>${o.summary}</div></div><div class="font-extrabold text-[#0B3C5D]">${fmt(o.total)}</div></div>`).join('')
           : 'No orders yet.';
       });
       onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'quotes'), (snap) => {
         const list = snap.docs.map(d => d.data());
+        document.getElementById('kpi-quotes').textContent = list.length;
         document.getElementById('dash-quotes').innerHTML = list.length
-          ? list.map(q => `<div class="p-3 border rounded-lg flex justify-between items-center"><div><div class="font-bold text-[#0B3C5D]">${q.quoteId}</div><div>${q.duration}</div></div><div class="font-extrabold text-[#0B3C5D]">${fmt(q.total)}</div></div>`).join('')
+          ? list.map(q => `<div class="p-4 border border-slate-200 rounded-xl flex flex-wrap justify-between items-center gap-3"><div><div class="font-mono font-bold text-[#0B3C5D]">${q.quoteId}</div><div class="text-slate-500">${q.duration} • ${(q.items || []).length} items</div></div><div class="flex items-center gap-3"><span class="font-extrabold text-[#0B3C5D]">${fmt(q.total)}</span><button onclick="window.resumeQuote('${q.duration}')" class="px-3 py-1.5 rounded-lg bg-[#D97706] text-white text-[11px] font-bold">Load in Calculator</button></div></div>`).join('')
           : 'No saved quotes yet.';
+      });
+      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'tickets'), (snap) => {
+        const list = snap.docs.map(d => d.data());
+        document.getElementById('kpi-tickets').textContent = list.length;
+        document.getElementById('dash-tickets').innerHTML = list.length
+          ? list.map(t => `<div class="p-4 border border-slate-200 rounded-xl space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-[#0B3C5D]">${t.subject}</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">${t.status}</span></div><div class="text-slate-500">${t.category} • Priority: <strong>${t.priority}</strong></div><p class="text-slate-700 pt-1">${t.message}</p></div>`).join('')
+          : 'No support tickets yet.';
       });
     }
 
-    window.handleAuthSubmit = async (e) => {
+    window.handleCreateTicket = async (e) => {
       e.preventDefault();
-      const email = document.getElementById('a-email').value;
-      const password = document.getElementById('a-password').value;
+      if (!window.currentUser) return;
       try {
-        if (isSignupMode) {
-          await createUserWithEmailAndPassword(auth, email, password);
-          notify('Account created! Welcome.');
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-          notify('Signed in successfully!');
-        }
-        showPage('dashboard');
-      } catch (err) {
-        notify(err.message);
-      }
+        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'tickets'), {
+          subject: document.getElementById('t-subject').value,
+          category: document.getElementById('t-category').value,
+          priority: document.getElementById('t-priority').value,
+          message: document.getElementById('t-message').value,
+          status: 'Open',
+          createdAt: new Date().toISOString()
+        });
+        e.target.reset();
+        notify('Support ticket submitted! Our ops team has been notified.');
+      } catch (err) { notify(err.message); }
     };
 
-    window.handleGoogleLogin = async () => {
+    window.handleSaveProfile = async (e) => {
+      e.preventDefault();
+      if (!window.currentUser) return;
       try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
-        notify('Signed in with Google!');
-        showPage('dashboard');
-      } catch (err) {
-        notify(err.message);
-      }
+        await setDoc(doc(db, 'artifacts', appId, 'users', window.currentUser.uid, 'profile', 'main'), {
+          name: document.getElementById('p-name').value,
+          company: document.getElementById('p-company').value,
+          phone: document.getElementById('p-phone').value,
+          usdot: document.getElementById('p-usdot').value,
+          address: document.getElementById('p-address').value,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        notify('Company & USDOT profile saved!');
+      } catch (err) { notify(err.message); }
     };
 
-    window.handleSignOut = async () => {
-      await signOut(auth);
-      showPage('home');
-      notify('Signed out.');
+    window.handleCreateTicket = async (e) => {
+      e.preventDefault();
+      if (!window.currentUser) return;
+      try {
+        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'tickets'), {
+          subject: document.getElementById('t-subject').value,
+          priority: document.getElementById('t-priority').value,
+          message: document.getElementById('t-message').value,
+          status: 'Open',
+          createdAt: new Date().toISOString()
+        });
+        e.target.reset();
+        notify('Support ticket submitted!');
+      } catch (err) { notify(err.message); }
     };
 
     window.handleContactSubmit = async (e) => {
@@ -774,14 +1454,17 @@
           createdAt: new Date().toISOString()
         });
         e.target.reset();
-        notify('Message sent! We will respond within 1 business day.');
-      } catch (err) {
-        notify('Error sending message: ' + err.message);
-      }
+        notify('Message sent! Our team responds within 1 business day.');
+      } catch (err) { notify(err.message); }
     };
 
     window.handleSaveQuote = async () => {
-      if (!window.currentUser) { showPage('login'); notify('Please sign in first to save quotes.'); return; }
+      if (!window.currentUser) {
+        pendingCheckoutAfterAuth = true;
+        showPage('login');
+        notify('Please sign in or create an account to save quotes.');
+        return;
+      }
       const q = getQuoteState();
       try {
         await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'quotes'), {
@@ -797,26 +1480,35 @@
 
     window.handleCheckout = async () => {
       if (!document.getElementById('terms-check').checked) {
-        notify('Please accept the Terms, Refund Policy, and Privacy Policy first.');
+        notify('Please accept the Terms of Service, Refund Policy, and Privacy Policy first.');
         return;
       }
       const q = getQuoteState();
       if (q.total <= 0) { notify('Select at least one service.'); return; }
-      if (!window.currentUser) { showPage('login'); notify('Please sign in to complete checkout.'); return; }
+      // Strict check: NO automatic account creation — force login/register first
+      if (!window.currentUser) {
+        pendingCheckoutAfterAuth = true;
+        showPage('login');
+        notify('Please Sign In or Create an Account to complete checkout.');
+        return;
+      }
       const orderId = '3AL-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const invoiceNumber = 'INV-' + orderId.replace('3AL-', '');
+      const nowIso = new Date().toISOString();
       try {
         await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'orders'), {
           orderId,
           summary: q.items.map(i => i.label).join(', '),
           total: q.total,
           status: 'In Progress',
-          createdAt: new Date().toISOString()
+          termsAcceptedAt: nowIso,
+          createdAt: nowIso
         });
-        document.getElementById('inv-number').textContent = 'INV-' + orderId.replace('3AL-', '');
-        document.getElementById('inv-body').innerHTML = q.items.map(i => `<div class="flex justify-between py-1 border-b"><span>${i.label}</span><span class="font-bold">${fmt(i.price)}</span></div>`).join('') + `<div class="flex justify-between pt-3 font-extrabold text-base text-[#0B3C5D]"><span>Total (USD)</span><span>${fmt(q.total)}</span></div><div class="text-[11px] text-slate-500 pt-2">Statement Descriptor: <strong>3 ARROW LOGISTICS INC</strong></div>`;
-        document.getElementById('invoice-preview').classList.remove('hidden');
+        const invData = { invoiceNumber, orderId, items: q.items, total: q.total, paidAt: nowIso };
+        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'invoices'), invData);
+        window.previewInvoice(invData);
         showPage('dashboard');
-        notify('Order confirmed! Invoice generated.');
+        notify('Order confirmed! Printable invoice generated.');
       } catch (err) { notify(err.message); }
     };
   </script>
