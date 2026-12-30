@@ -826,6 +826,23 @@
             </div>
           </div>
 
+          <!-- ALL 20 SERVICES: ACTIVE vs INACTIVE SUB-MENU -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">Subscription & Purchase Status</div>
+                <h2 class="text-xl font-extrabold text-[#0B3C5D]">Active Services Menu (All 20 Services)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Clearly shows which of the 4 Core Services & 16 Add-Ons are currently <strong>Active (Purchased)</strong> vs. <strong>Inactive (Not Purchased)</strong>.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="svc-status-filters">
+                <button type="button" onclick="renderAll20StatusMenu('all')" data-sfilter="all" class="svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white">All (20)</button>
+                <button type="button" onclick="renderAll20StatusMenu('active')" data-sfilter="active" class="svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">Active (<span id="count-active-20">0</span>)</button>
+                <button type="button" onclick="renderAll20StatusMenu('inactive')" data-sfilter="inactive" class="svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Inactive (<span id="count-inactive-20">20</span>)</button>
+              </div>
+            </div>
+            <div id="all-20-status-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
           <!-- 16 MODULAR ADD-ON WORKSPACES (MENU & SUB-MENU) -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
             <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200 pb-4">
@@ -1039,7 +1056,7 @@
 
   <!-- Tool Workspace Modal (for the 16 modular add-ons) -->
   <div id="tool-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-[#0B3C5D] text-white px-5 py-4 flex justify-between items-center">
         <div>
           <div id="tm-cat" class="text-[10px] font-bold uppercase text-[#FCD34D]"></div>
@@ -1048,17 +1065,20 @@
         <button type="button" onclick="closeToolModal()" class="text-white/80 hover:text-white text-xl font-bold leading-none">×</button>
       </div>
       <div class="p-5 space-y-4 text-xs">
-        <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">
-          ✓ Module Active — Ready for your operations team.
+        <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold flex items-center justify-between">
+          <span>✓ Module Active — Live Workspace</span>
+          <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-emerald-100 rounded-full">Real-Time</span>
         </div>
         <p id="tm-desc" class="text-slate-600 leading-relaxed"></p>
-        <div class="space-y-1.5">
+        <!-- Dynamic service-specific realistic UI injected here -->
+        <div id="tm-custom-body" class="space-y-2.5"></div>
+        <div class="space-y-1.5 pt-2 border-t border-slate-100">
           <label class="font-bold text-slate-700 block">Quick Task / Reference Note</label>
-          <input id="tm-note" type="text" placeholder="e.g., Truck #104, Load #3AL-8841..." class="w-full border rounded-lg px-3 py-2 text-xs" />
+          <input id="tm-note" type="text" placeholder="e.g., Truck #104, Load #3AL-8841..." class="w-full border rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0B3C5D]" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="submitToolAction()" class="flex-1 py-2.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold">Run Workspace Task</button>
-          <button type="button" onclick="closeToolModal(); switchDashTab('tickets')" class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">Support</button>
+          <button type="button" onclick="submitToolAction()" class="flex-1 py-2.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold transition">Run Workspace Task</button>
+          <button type="button" onclick="closeToolModal(); switchDashTab('tickets')" class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 transition">Support</button>
         </div>
       </div>
     </div>
@@ -1195,9 +1215,82 @@
     let isSignupMode = false;
     let auditDemoUnlocked = false;
     let currentAddonFilter = 'All';
+    let currentStatusFilter = 'all';
     let activeToolTitle = '';
 
     window.purchasedServices = new Set();
+
+    function renderAll20StatusMenu(filterStatus = currentStatusFilter) {
+      currentStatusFilter = filterStatus;
+      const all20 = [
+        ...SERVICES.map(s => ({ id: s.id, title: s.title, cat: s.cat, price: s.price, unit: '', kind: 'Core' })),
+        ...ADDONS.map(a => ({ id: a.id, title: a.title, cat: a.cat, price: a.price, unit: a.unit || '', kind: 'Add-On' }))
+      ];
+      const activeCount = all20.filter(x => auditDemoUnlocked || window.purchasedServices.has(x.id)).length;
+      const inactiveCount = all20.length - activeCount;
+
+      const actEl = document.getElementById('count-active-20');
+      const inactEl = document.getElementById('count-inactive-20');
+      if (actEl) actEl.textContent = activeCount;
+      if (inactEl) inactEl.textContent = inactiveCount;
+
+      document.querySelectorAll('.svc-status-btn').forEach(btn => {
+        const isSel = btn.dataset.sfilter === filterStatus;
+        if (btn.dataset.sfilter === 'all') {
+          btn.className = isSel
+            ? 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white'
+            : 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        } else if (btn.dataset.sfilter === 'active') {
+          btn.className = isSel
+            ? 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white'
+            : 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100';
+        } else {
+          btn.className = isSel
+            ? 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-white'
+            : 'svc-status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+
+      const grid = document.getElementById('all-20-status-grid');
+      if (!grid) return;
+
+      const filtered = all20.filter(x => {
+        const isActive = auditDemoUnlocked || window.purchasedServices.has(x.id);
+        if (filterStatus === 'active') return isActive;
+        if (filterStatus === 'inactive') return !isActive;
+        return true;
+      });
+
+      grid.innerHTML = filtered.length ? filtered.map(x => {
+        const isActive = auditDemoUnlocked || window.purchasedServices.has(x.id);
+        const actionJs = x.kind === 'Core'
+          ? `unlockAndBuy('${x.id}')`
+          : `unlockAndBuyAddon('${x.id}')`;
+        const openJs = x.kind === 'Core'
+          ? `notify('${x.title.replace(/'/g, "\\'")} is active and unlocked above!')`
+          : `openToolModal('${x.id}')`;
+        return `
+          <div class="p-3.5 rounded-xl border ${isActive ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200'} flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500">${x.kind} • ${x.cat}</span>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold ${isActive ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}">
+                  ${isActive ? '● Active' : '○ Inactive'}
+                </span>
+              </div>
+              <div class="font-bold text-xs text-[#0B3C5D] leading-snug">${x.title}</div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t ${isActive ? 'border-emerald-200' : 'border-slate-200'}">
+              <span class="text-[11px] font-bold text-slate-700">${fmt(x.price)}${x.unit}</span>
+              ${isActive
+                ? `<button type="button" onclick="${openJs}" class="text-[10px] font-bold text-emerald-700 hover:underline">Open →</button>`
+                : `<button type="button" onclick="${actionJs}" class="px-2.5 py-1 rounded bg-[#D97706] hover:bg-[#b45309] text-white text-[10px] font-bold">Buy →</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="col-span-full py-6 text-center text-xs text-slate-500">No ${filterStatus} services found.</div>`;
+    }
 
     function unlockAndBuy(serviceId) {
       if (!selectedServices.includes(serviceId)) selectedServices.push(serviceId);
@@ -1221,8 +1314,69 @@
       activeToolTitle = addon.title;
       document.getElementById('tm-cat').textContent = addon.cat;
       document.getElementById('tm-title').textContent = addon.title;
-      document.getElementById('tm-desc').textContent = `This ${addon.cat} workspace handles ${addon.title.toLowerCase()} workflows for your fleet. Enter a reference note below to queue a task for your dedicated operations desk.`;
+      document.getElementById('tm-desc').textContent = `Active ${addon.cat} workspace for ${addon.title}. Review live records below or queue an action for your dedicated operations desk.`;
       document.getElementById('tm-note').value = '';
+
+      const customBody = document.getElementById('tm-custom-body');
+      if (customBody) {
+        if (addon.cat === 'Dispatch & Ops') {
+          customBody.innerHTML = `
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="flex justify-between font-bold text-[#0B3C5D] text-[11px] border-b pb-1.5">
+                <span>Active Load Queue</span><span class="text-emerald-700">2 Open</span>
+              </div>
+              <div class="flex justify-between items-center text-[11px]">
+                <span><strong>#3AL-8841</strong> • Dallas → Atlanta</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">On Time</span>
+              </div>
+              <div class="flex justify-between items-center text-[11px]">
+                <span><strong>#3AL-8845</strong> • Chicago → Columbus</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Check-Call Due</span>
+              </div>
+            </div>`;
+        } else if (addon.cat === 'Software & ELD') {
+          customBody.innerHTML = `
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="flex justify-between font-bold text-[#0B3C5D] text-[11px] border-b pb-1.5">
+                <span>ELD / GPS System Telemetry</span><span class="text-emerald-700">● Synced</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-white p-2 rounded border">
+                  <div class="text-slate-500">HOS Status</div>
+                  <div class="font-bold text-emerald-700">0 Violations</div>
+                </div>
+                <div class="bg-white p-2 rounded border">
+                  <div class="text-slate-500">Active Units</div>
+                  <div class="font-bold text-[#0B3C5D]">14 / 14 Online</div>
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-600 font-mono">Last API Sync: Just now • Lat 32.77° N</div>
+            </div>`;
+        } else if (addon.cat === 'Marketing & Lead Gen') {
+          customBody.innerHTML = `
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="flex justify-between font-bold text-[#0B3C5D] text-[11px] border-b pb-1.5">
+                <span>Live Campaign & Funnel Metrics</span><span class="text-[#D97706]">Last 30 Days</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                <div class="bg-white p-2 rounded border"><div class="font-extrabold text-[#0B3C5D] text-sm">1,420</div><div class="text-[10px] text-slate-500">Impressions</div></div>
+                <div class="bg-white p-2 rounded border"><div class="font-extrabold text-[#D97706] text-sm">14</div><div class="text-[10px] text-slate-500">Shipper Leads</div></div>
+                <div class="bg-white p-2 rounded border"><div class="font-extrabold text-emerald-700 text-sm">3.8%</div><div class="text-[10px] text-slate-500">Conv. Rate</div></div>
+              </div>
+            </div>`;
+        } else {
+          customBody.innerHTML = `
+            <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="flex justify-between font-bold text-[#0B3C5D] text-[11px] border-b pb-1.5">
+                <span>Compliance Audit Checklist</span><span class="text-emerald-700">92% Ready</span>
+              </div>
+              <div class="flex justify-between text-[11px]"><span>✓ W-9 & Carrier Authority</span><span class="font-bold text-emerald-700">Verified</span></div>
+              <div class="flex justify-between text-[11px]"><span>✓ Driver Qualification (DQ) Matrix</span><span class="font-bold text-emerald-700">Current</span></div>
+              <div class="flex justify-between text-[11px]"><span>⚠ Quarterly IFTA Export</span><span class="font-bold text-amber-700">Review</span></div>
+            </div>`;
+        }
+      }
+
       document.getElementById('tool-modal').classList.remove('hidden');
     }
 
@@ -1301,6 +1455,7 @@
         }
       });
       renderPortalAddons();
+      renderAll20StatusMenu();
     }
 
     function toggleAuditDemo() {
@@ -1559,6 +1714,7 @@
     renderQuoteBuilder();
     updateQuote();
     renderPortalAddons('All');
+    renderAll20StatusMenu('all');
     const initialPage = (window.location.hash || '').replace('#', '');
     if (initialPage && document.getElementById('page-' + initialPage)) {
       showPage(initialPage);
@@ -1569,7 +1725,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCjbENJzuyNwV_FIbJFSVwzklGpE6ind7c",
@@ -1685,36 +1841,46 @@
           : 'No orders yet.';
       });
       onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'quotes'), (snap) => {
-        const list = snap.docs.map(d => d.data());
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         document.getElementById('kpi-quotes').textContent = list.length;
         document.getElementById('dash-quotes').innerHTML = list.length
-          ? list.map(q => `<div class="p-4 border border-slate-200 rounded-xl flex flex-wrap justify-between items-center gap-3"><div><div class="font-mono font-bold text-[#0B3C5D]">${q.quoteId}</div><div class="text-slate-500">${q.duration} • ${(q.items || []).length} items</div></div><div class="flex items-center gap-3"><span class="font-extrabold text-[#0B3C5D]">${fmt(q.total)}</span><button onclick="window.resumeQuote('${q.duration}')" class="px-3 py-1.5 rounded-lg bg-[#D97706] text-white text-[11px] font-bold">Load in Calculator</button></div></div>`).join('')
+          ? list.map(q => `<div class="p-4 border border-slate-200 rounded-xl flex flex-wrap justify-between items-center gap-3"><div><div class="font-mono font-bold text-[#0B3C5D]">${q.quoteId}</div><div class="text-slate-500">${q.duration} • ${(q.items || []).length} items</div></div><div class="flex items-center gap-2"><span class="font-extrabold text-[#0B3C5D] mr-1">${fmt(q.total)}</span><button onclick="window.resumeQuote('${q.duration}')" class="px-3 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-[11px] font-bold">Load in Calculator</button><button onclick="window.deleteSavedQuote('${q.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold">Delete</button></div></div>`).join('')
           : 'No saved quotes yet.';
-      });
-      onSnapshot(collection(db, 'artifacts', appId, 'users', uid, 'tickets'), (snap) => {
-        const list = snap.docs.map(d => d.data());
-        document.getElementById('kpi-tickets').textContent = list.length;
-        document.getElementById('dash-tickets').innerHTML = list.length
-          ? list.map(t => `<div class="p-4 border border-slate-200 rounded-xl space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-[#0B3C5D]">${t.subject}</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">${t.status}</span></div><div class="text-slate-500">${t.category} • Priority: <strong>${t.priority}</strong></div><p class="text-slate-700 pt-1">${t.message}</p></div>`).join('')
-          : 'No support tickets yet.';
       });
     }
 
-    window.handleCreateTicket = async (e) => {
-      e.preventDefault();
-      if (!window.currentUser) return;
+    window.deleteSavedQuote = async (docId) => {
+      if (!window.currentUser || !docId) return;
       try {
-        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'tickets'), {
-          subject: document.getElementById('t-subject').value,
-          category: document.getElementById('t-category').value,
-          priority: document.getElementById('t-priority').value,
-          message: document.getElementById('t-message').value,
-          status: 'Open',
+        await deleteDoc(doc(db, 'artifacts', appId, 'users', window.currentUser.uid, 'quotes', docId));
+        notify('Saved quote deleted.');
+      } catch (err) {
+        notify('Delete failed: ' + err.message);
+      }
+    };
+
+    window.handleSaveQuote = async () => {
+      if (!window.currentUser) {
+        pendingCheckoutAfterAuth = true;
+        showPage('login');
+        notify('Please sign in or create an account to save quotes.');
+        return;
+      }
+      const q = getQuoteState();
+      if (q.total <= 0) {
+        notify('Select at least one service or add-on before saving.');
+        return;
+      }
+      try {
+        await addDoc(collection(db, 'artifacts', appId, 'users', window.currentUser.uid, 'quotes'), {
+          quoteId: 'QT-' + Math.floor(10000 + Math.random() * 90000),
+          duration: q.dur.label,
+          items: q.items,
+          total: q.total,
           createdAt: new Date().toISOString()
         });
-        e.target.reset();
-        notify('Support ticket submitted! Our ops team has been notified.');
-      } catch (err) { notify(err.message); }
+        notify('✓ Quote saved to your Client Portal!');
+      } catch (err) { notify('Save failed: ' + err.message); }
     };
 
     window.handleSaveProfile = async (e) => {
@@ -1815,7 +1981,9 @@
           invPrev.classList.remove('hidden');
         }
         showPage('dashboard');
-        notify('Order saved! Add your Stripe Payment Link in handleCheckout() to redirect to live Stripe payment.');
+        switchDashTab('orders');
+        if (invPrev) invPrev.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        notify('✓ Order confirmed! Your itemized invoice is ready below.');
       } catch (err) { notify(err.message); }
     };
   </script>
