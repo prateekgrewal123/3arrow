@@ -2219,17 +2219,18 @@
           : q.items;
 
         // Call live Vercel Stripe Checkout API
-        const res = await fetch('https://3arrow.vercel.app/api/create-checkout-session', {
+        // Call live Vercel Stripe Checkout API with timeout
+        const res = await withTimeout(fetch('https://3arrow.vercel.app/api/create-checkout-session', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             items: stripeItems,
             customerEmail: auth.currentUser.email || undefined,
             orderId,
-            successUrl: 'https://3arrowservices.com/#dashboard?payment=success',
+            successUrl: `https://3arrowservices.com/thank-you.html?orderId=${encodeURIComponent(orderId)}&session_id={CHECKOUT_SESSION_ID}`,
             cancelUrl: 'https://3arrowservices.com/#quote?payment=cancelled'
           })
-        });
+        }), 15000);
 
         const data = await res.json();
         if (!res.ok || !data.url) {
@@ -2239,7 +2240,10 @@
         // Redirect user to Stripe Checkout
         window.location.href = data.url;
       } catch (err) {
-        notify('Checkout error: ' + err.message);
+        const msg = err.message === 'Failed to fetch'
+          ? 'Could not reach payment server (https://3arrow.vercel.app/api/create-checkout-session). Check that api/create-checkout-session.js is deployed on Vercel.'
+          : err.message;
+        notify('Checkout error: ' + msg);
         btn.disabled = false;
         btn.textContent = 'Proceed to Secure Checkout (Stripe) →';
       }
