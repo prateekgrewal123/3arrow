@@ -1849,7 +1849,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCjbENJzuyNwV_FIbJFSVwzklGpE6ind7c",
@@ -1865,47 +1865,47 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const appId = 'arrow-865bd';
+    function showPage(id, fromHistory = false) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('page-' + id);
+      if (target) target.classList.add('active');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
 
-    window.currentUser = null;
-    let pendingCheckoutAfterAuth = false;
-    let unsubOrders = null;
-    let unsubQuotes = null;
-    let unsubTickets = null;
-
-    function clearUserListeners() {
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-      if (unsubQuotes) { unsubQuotes(); unsubQuotes = null; }
-      if (unsubTickets) { unsubTickets(); unsubTickets = null; }
-    }
-
-    function withTimeout(promise, ms = 12000) {
-      return Promise.race([
-        promise,
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('Firestore timeout — check your internet or Firestore Rules.')), ms)
-        )
-      ]);
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      clearUserListeners();
-      window.currentUser = user;
-      const portalBtn = document.getElementById('portal-btn');
-      if (user) {
-        if (portalBtn) portalBtn.textContent = 'Dashboard';
-        document.getElementById('dash-welcome').textContent = `Welcome, ${user.displayName || user.email || 'Client'}`;
-        document.getElementById('dash-email').textContent = user.email || '';
-        document.getElementById('dash-uid').textContent = `UID: ${user.uid}`;
-        loadUserData(user.uid);
-        if (pendingCheckoutAfterAuth) {
-          pendingCheckoutAfterAuth = false;
-          showPage('quote');
-          notify('Signed in! Click Proceed to Secure Checkout to continue.');
+      if (!fromHistory) {
+        const cleanUrl = window.location.pathname + '#' + id;
+        if (window.location.hash !== '#' + id || window.location.search) {
+          history.pushState({ page: id }, '', cleanUrl);
         }
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.dataset.nav === id) {
+          b.classList.add('border-[#D97706]', 'text-[#0B3C5D]');
+          b.classList.remove('border-transparent');
+        } else {
+          b.classList.remove('border-[#D97706]', 'text-[#0B3C5D]');
+          b.classList.add('border-transparent');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('popstate', (e) => {
+      const pageFromState = e.state && e.state.page;
+      const pageFromHash = (window.location.hash || '').replace('#', '');
+      const targetPage = pageFromState || pageFromHash || 'home';
+      if (document.getElementById('page-' + targetPage)) {
+        showPage(targetPage, true);
       } else {
-        if (portalBtn) portalBtn.textContent = 'Client Portal';
-        window.purchasedServices = new Set();
-        updateModuleLocks();
+        showPage('home', true);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const pageFromHash = (window.location.hash || '').replace('#', '') || 'home';
+      if (document.getElementById('page-' + pageFromHash)) {
+        showPage(pageFromHash, true);
       }
     });
 
@@ -1940,9 +1940,11 @@
               <div class="text-slate-600 mt-0.5">${o.summary || 'Custom Package'} • ${o.durationLabel || 'Custom'}</div>
               <div class="text-[10px] text-slate-400 mt-0.5">${o.createdAt ? new Date(o.createdAt).toLocaleString() : ''}</div>
             </div>
-            <div class="flex items-center gap-3">
-              <span class="font-extrabold text-[#0B3C5D] text-sm">${fmt(o.amountPaid || 0)}</span>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${o.status || 'Pending'}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-[#0B3C5D] text-sm mr-1">${fmt(o.amountPaid || 0)}</span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${o.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${o.status || 'Pending'}</span>
+              ${o.status !== 'Approved' ? `<button type="button" onclick="window.approveOrder('${o.id}')" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">✓ Approve</button>` : ''}
+              <button type="button" onclick="window.deleteOrder('${o.id}')" class="px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold">Delete</button>
             </div>
           </div>
         `).join('') : '<div class="text-slate-500">No orders yet.</div>';
@@ -2014,6 +2016,29 @@
       try {
         await deleteDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'quotes', docId));
         notify('Saved quote deleted.');
+      } catch (err) {
+        notify('Delete failed: ' + err.message);
+      }
+    };
+
+    window.approveOrder = async (docId) => {
+      if (!auth.currentUser) return;
+      try {
+        await updateDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'orders', docId), {
+          status: 'Approved',
+          approvedAt: new Date().toISOString()
+        });
+        notify('Order approved successfully!');
+      } catch (err) {
+        notify('Approve failed: ' + err.message);
+      }
+    };
+
+    window.deleteOrder = async (docId) => {
+      if (!auth.currentUser) return;
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'orders', docId));
+        notify('Order deleted.');
       } catch (err) {
         notify('Delete failed: ' + err.message);
       }
@@ -2217,11 +2242,17 @@
           createdAt: new Date().toISOString()
         }));
         e.target.reset();
-        notify('Thank you! Your inquiry has been received.');
+        notify('Message sent! Our team responds within 1 business day.');
       } catch (err) {
-        notify('Inquiry could not be sent: ' + err.message);
+        notify('Could not send message: ' + err.message);
       }
     };
+
+    renderAll20StatusMenu('all');
+    const initialPage = (window.location.hash || '').replace('#', '');
+    const validInitial = (initialPage && document.getElementById('page-' + initialPage)) ? initialPage : 'home';
+    history.replaceState({ page: validInitial }, '', window.location.pathname + '#' + validInitial);
+    showPage(validInitial, true);
   </script>
 </body>
 </html>
