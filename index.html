@@ -1865,6 +1865,27 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const appId = 'arrow-865bd';
+
+    let unsubOrders = null;
+    let unsubQuotes = null;
+    let unsubTickets = null;
+    let pendingCheckoutAfterAuth = false;
+
+    function clearUserListeners() {
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubQuotes) { unsubQuotes(); unsubQuotes = null; }
+      if (unsubTickets) { unsubTickets(); unsubTickets = null; }
+    }
+
+    function withTimeout(promise, ms = 12000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Request timed out. Please check your connection and try again.')), ms)
+        )
+      ]);
+    }
+
     function showPage(id, fromHistory = false) {
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
       const target = document.getElementById('page-' + id);
@@ -1875,7 +1896,15 @@
       if (!fromHistory) {
         const cleanUrl = window.location.pathname + '#' + id;
         if (window.location.hash !== '#' + id || window.location.search) {
-          history.pushState({ page: id }, '', cleanUrl);
+          try {
+            if (window.location.protocol === 'blob:') {
+              history.pushState({ page: id }, '', '#' + id);
+            } else {
+              history.pushState({ page: id }, '', cleanUrl);
+            }
+          } catch (_) {
+            // Safe fallback for sandboxed/blob preview environments
+          }
         }
       }
 
@@ -2277,7 +2306,15 @@
     renderAll20StatusMenu('all');
     const initialPage = (window.location.hash || '').replace('#', '');
     const validInitial = (initialPage && document.getElementById('page-' + initialPage)) ? initialPage : 'home';
-    history.replaceState({ page: validInitial }, '', window.location.pathname + '#' + validInitial);
+    try {
+      if (window.location.protocol === 'blob:') {
+        history.replaceState({ page: validInitial }, '', '#' + validInitial);
+      } else {
+        history.replaceState({ page: validInitial }, '', window.location.pathname + '#' + validInitial);
+      }
+    } catch (_) {
+      // Safe fallback for sandboxed/blob preview environments
+    }
     showPage(validInitial, true);
   </script>
 </body>
