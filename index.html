@@ -1861,32 +1861,32 @@
         window.purchasedServices.clear();
         auditDemoUnlocked = false;
         const demoBtn = document.getElementById('demo-unlock-btn');
-    function showPage(id, pushHistory = true) {
-      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById('page-' + id);
-      if (target) target.classList.add('active');
-      document.getElementById('mobile-menu').classList.add('hidden');
-      if (pushHistory && window.location.hash !== '#' + id) {
-        history.pushState({ page: id }, '', '#' + id);
+        if (demoBtn) demoBtn.textContent = '🔓 Preview All 20 Modules (Demo)';
+        updateModuleLocks();
+        document.getElementById('portal-btn').textContent = 'Client Portal';
+        showPage('home');
+        notify('Signed out safely.');
+      } catch (err) {
+        notify(err.message);
       }
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        if (b.dataset.nav === id) {
-          b.classList.add('border-[#D97706]', 'text-[#0B3C5D]');
-          b.classList.remove('border-transparent');
-        } else {
-          b.classList.remove('border-[#D97706]', 'text-[#0B3C5D]');
-          b.classList.add('border-transparent');
-        }
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    };
 
-    window.addEventListener('popstate', () => {
-      const pageId = (window.location.hash || '#home').replace('#', '');
-      if (document.getElementById('page-' + pageId)) {
-        showPage(pageId, false);
+    onAuthStateChanged(auth, (user) => {
+      window.currentUser = user;
+      const btn = document.getElementById('portal-btn');
+      if (user) {
+        btn.textContent = 'My Dashboard';
+        document.getElementById('dash-welcome').textContent = `Welcome, ${user.displayName || user.email || 'Client'}`;
+        document.getElementById('dash-email').textContent = user.email || '';
+        document.getElementById('dash-uid').textContent = `User ID: ${user.uid}`;
+        loadUserData(user.uid);
+        if (pendingCheckoutAfterAuth) {
+          pendingCheckoutAfterAuth = false;
+          showPage('quote');
+          notify('Signed in! Now review and click Checkout.');
+        }
       } else {
-        showPage('home', false);
+        btn.textContent = 'Client Portal';
       }
     });
 
@@ -2116,12 +2116,12 @@
       } catch (err) {
         window.notify('Checkout notice: ' + err.message);
       } finally {
-    const initialPage = (window.location.hash || '').replace('#', '');
-    if (initialPage && document.getElementById('page-' + initialPage)) {
-      showPage(initialPage, false);
-    } else {
-      history.replaceState({ page: 'home' }, '', '#home');
-    }
+        if (checkoutBtn) {
+          checkoutBtn.disabled = false;
+          checkoutBtn.textContent = originalText;
+        }
+      }
+    };
   </script>
 </body>
 </html>
