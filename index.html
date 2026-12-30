@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -398,125 +398,27 @@
           <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
             Build a custom quote in under 60 seconds with transparent USD pricing—charges appear clearly as <strong>3 ARROW LOGISTICS INC</strong> with itemized printable invoices inside your Client Portal.
           </p>
-        <div class="bg-[#0B3C5D] text-white p-6 rounded-xl flex flex-wrap justify-between items-center gap-4 no-print">
-          <div>
-            <div class="text-xs font-bold uppercase text-[#FCD34D]">Client Portal & Operations Console</div>
-            <h1 class="text-2xl font-bold" id="dash-welcome">Welcome</h1>
-            <div class="text-xs text-slate-300" id="dash-email"></div>
-          </div>
-          <div class="flex flex-wrap gap-2 items-center">
-            <button id="demo-unlock-btn" onclick="toggleAuditDemo()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-              🔓 Preview All Modules (Demo)
+          <div class="flex flex-wrap justify-center gap-4 pt-2">
+            <button onclick="showPage('quote')" class="px-7 py-3.5 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white font-bold text-sm shadow-lg transition">
+              Build Custom Package →
             </button>
-            <button onclick="showPage('quote')" class="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-bold">+ New Quote</button>
-            <button onclick="window.handleSignOut()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">Sign Out</button>
+            <button onclick="showPage('contact')" class="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition">
+              Contact Operations Desk
+            </button>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Working Service Modules (Unlocked by Purchase / Locked otherwise) -->
-        <div class="grid md:grid-cols-2 gap-6 no-print">
-          <!-- Module 1: Dispatch & Load Coordination -->
-          <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
-            <div class="flex justify-between items-center mb-3">
-              <div>
-                <div class="text-[11px] font-bold uppercase text-[#D97706]">Dispatch & Ops</div>
-                <h3 class="font-extrabold text-[#0B3C5D] text-base">Active Dispatch & Check-Call Board</h3>
-              </div>
-              <span id="badge-dispatch" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
-            </div>
-            <div class="space-y-2.5 text-xs">
-              <div class="p-3 rounded-lg bg-[#F4F6F8] flex justify-between items-center">
-                <div><div class="font-bold text-[#0B3C5D]">Load #3AL-8841 • Dry Van</div><div class="text-slate-500">Dallas, TX → Atlanta, GA • $2,450</div></div>
-                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">In Transit</span>
-              </div>
-              <div class="p-3 rounded-lg bg-[#F4F6F8] flex justify-between items-center">
-                <div><div class="font-bold text-[#0B3C5D]">Load #3AL-8845 • Reefer</div><div class="text-slate-500">Chicago, IL → Columbus, OH • $1,180</div></div>
-                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Dispatched</span>
-              </div>
-            </div>
-            <div id="lock-dispatch" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
-              <div class="text-2xl mb-1">🔒</div>
-              <div class="font-bold text-[#0B3C5D] text-sm">Freight Dispatch Module Locked</div>
-              <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Dispatch & Route Coordination to manage live loads & check-calls.</p>
-              <button onclick="unlockAndBuy('srv-dispatch')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
-            </div>
-          </div>
-
-          <!-- Module 2: Live GPS Tracking System -->
-          <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
-            <div class="flex justify-between items-center mb-3">
-              <div>
-                <div class="text-[11px] font-bold uppercase text-[#D97706]">Software & ELD</div>
-                <h3 class="font-extrabold text-[#0B3C5D] text-base">Live Fleet GPS Tracking</h3>
-              </div>
-              <span id="badge-eld" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
-            </div>
-            <div class="bg-[#0B3C5D]/5 rounded-lg p-3 border border-slate-200 space-y-2 text-xs">
-              <div class="flex justify-between font-bold text-[#0B3C5D]">
-                <span>Truck #104 (TX Plate)</span>
-                <span id="gps-status-104" class="text-emerald-700">● Live Moving</span>
-              </div>
-              <div class="text-slate-600">Coordinates: <span id="gps-coords-104" class="font-mono font-semibold">32.7767° N, 96.7970° W</span></div>
-              <div class="text-slate-600">Speed: <span id="gps-speed-104" class="font-bold">64 mph</span> • Next Stop: Shreveport, LA</div>
-              <button type="button" onclick="refreshGPS()" class="mt-1 px-3 py-1 rounded bg-[#0B3C5D] text-white text-[11px] font-bold">↻ Ping Live GPS</button>
-            </div>
-            <div id="lock-eld" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
-              <div class="text-2xl mb-1">🔒</div>
-              <div class="font-bold text-[#0B3C5D] text-sm">Live GPS & ELD Module Locked</div>
-              <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Fleet Management & ELD Setup to activate live GPS tracking.</p>
-              <button onclick="unlockAndBuy('srv-eld')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
-            </div>
-          </div>
-
-          <!-- Module 3: Account & Compliance Audit -->
-          <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
-            <div class="flex justify-between items-center mb-3">
-              <div>
-                <div class="text-[11px] font-bold uppercase text-[#D97706]">Compliance & Back-Office</div>
-                <h3 class="font-extrabold text-[#0B3C5D] text-base">Account & ELD Audit Checklist</h3>
-              </div>
-              <span id="badge-compliance" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
-            </div>
-            <div class="space-y-2 text-xs">
-              <div class="flex items-center justify-between p-2.5 rounded bg-emerald-50 border border-emerald-200">
-                <span class="font-semibold text-emerald-900">✓ Broker Packet & W-9 Verified</span><span class="text-emerald-700 font-bold">PASS</span>
-              </div>
-              <div class="flex items-center justify-between p-2.5 rounded bg-emerald-50 border border-emerald-200">
-                <span class="font-semibold text-emerald-900">✓ DQ File & Medical Cards</span><span class="text-emerald-700 font-bold">PASS</span>
-              </div>
-              <div class="flex items-center justify-between p-2.5 rounded bg-amber-50 border border-amber-200">
-                <span class="font-semibold text-amber-900">⚠ IFTA Q4 Mileage Export</span><span class="text-amber-700 font-bold">REVIEW</span>
-              </div>
-            </div>
-            <div id="lock-compliance" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
-              <div class="text-2xl mb-1">🔒</div>
-              <div class="font-bold text-[#0B3C5D] text-sm">Compliance Audit Module Locked</div>
-              <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Carrier Compliance Admin to run audits & DQ checklists.</p>
-              <button onclick="unlockAndBuy('srv-compliance')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
-            </div>
-          </div>
-
-          <!-- Module 4: Marketing & Lead Gen Tracker -->
-          <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
-            <div class="flex justify-between items-center mb-3">
-              <div>
-                <div class="text-[11px] font-bold uppercase text-[#D97706]">Marketing & Lead Gen</div>
-                <h3 class="font-extrabold text-[#0B3C5D] text-base">Shipper Lead Funnel Tracker</h3>
-              </div>
-              <span id="badge-marketing" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 text-center text-xs">
-              <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-[#0B3C5D]">14</div><div class="text-[10px] text-slate-500">New Inquiries</div></div>
-              <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-[#D97706]">5</div><div class="text-[10px] text-slate-500">Qualified RFPs</div></div>
-              <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-emerald-700">2</div><div class="text-[10px] text-slate-500">Closed Lanes</div></div>
-            </div>
-            <div id="lock-marketing" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
-              <div class="text-2xl mb-1">🔒</div>
-              <div class="font-bold text-[#0B3C5D] text-sm">Lead Gen Module Locked</div>
-              <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Logistics Marketing & Lead Gen to track shipper inquiries.</p>
-              <button onclick="unlockAndBuy('srv-marketing')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
-            </div>
-          </div>
+    <!-- ABOUT US PAGE -->
+    <section id="page-about" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 py-12 space-y-10">
+        <div class="bg-[#0B3C5D] text-white rounded-2xl p-8 sm:p-12 shadow-md">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#FCD34D]">Corporate Profile</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">About 3 Arrow Logistics Inc</h1>
+          <p class="text-slate-200 text-sm sm:text-base mt-4 max-w-3xl leading-relaxed">
+            Registered in the State of California (Entity No: <strong>6060693</strong>), 3 Arrow Logistics Inc operates <strong>3 Arrow Services (3arrowservices.com)</strong> as a dedicated B2B back-office, dispatch support, TMS/ELD software setup, and carrier compliance partner for US fleets and freight brokerages.
+          </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
@@ -708,17 +610,21 @@
             <div class="text-xs font-bold uppercase tracking-wider text-[#FCD34D]">B2B Operations Console</div>
             <h1 class="text-2xl font-extrabold mt-0.5" id="dash-welcome">Welcome</h1>
             <div class="text-xs text-slate-300 mt-0.5" id="dash-email"></div>
+            <div class="text-[11px] text-slate-400 font-mono mt-0.5" id="dash-uid"></div>
           </div>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-2 items-center">
+            <button id="demo-unlock-btn" onclick="toggleAuditDemo()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              🔓 Preview All Modules (Demo)
+            </button>
             <button onclick="showPage('quote')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold transition">+ New Custom Quote</button>
             <button onclick="switchDashTab('tickets')" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Raise Support Ticket</button>
-            <button onclick="window.handleSignOut()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Sign Out</button>
+            <button onclick="window.handleSignOut()" class="px-4 py-2 rounded-lg bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold transition">Sign Out</button>
           </div>
         </div>
 
         <!-- Portal Tabs -->
         <div class="flex overflow-x-auto gap-2 border-b border-slate-200 pb-2 no-print">
-          <button data-tab="overview" onclick="switchDashTab('overview')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white whitespace-nowrap">Overview & Onboarding</button>
+          <button data-tab="overview" onclick="switchDashTab('overview')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white whitespace-nowrap">Overview & Services</button>
           <button data-tab="orders" onclick="switchDashTab('orders')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 whitespace-nowrap">Active Orders & Tracking</button>
           <button data-tab="quotes" onclick="switchDashTab('quotes')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 whitespace-nowrap">Saved Quotes</button>
           <button data-tab="tickets" onclick="switchDashTab('tickets')" class="dash-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200 whitespace-nowrap">Support Tickets</button>
@@ -744,6 +650,112 @@
             <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
               <div class="text-[11px] font-bold uppercase text-slate-500">Support Tickets</div>
               <div id="kpi-tickets" class="text-3xl font-extrabold text-[#0B3C5D] mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Working Service Modules (ONLY INSIDE CLIENT PORTAL — Unlocked by Purchase / Locked otherwise) -->
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Module 1: Dispatch & Load Coordination -->
+            <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
+              <div class="flex justify-between items-center mb-3">
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#D97706]">Dispatch & Ops</div>
+                  <h3 class="font-extrabold text-[#0B3C5D] text-base">Active Dispatch & Check-Call Board</h3>
+                </div>
+                <span id="badge-dispatch" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
+              </div>
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-lg bg-[#F4F6F8] flex justify-between items-center">
+                  <div><div class="font-bold text-[#0B3C5D]">Load #3AL-8841 • Dry Van</div><div class="text-slate-500">Dallas, TX → Atlanta, GA • $2,450</div></div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">In Transit</span>
+                </div>
+                <div class="p-3 rounded-lg bg-[#F4F6F8] flex justify-between items-center">
+                  <div><div class="font-bold text-[#0B3C5D]">Load #3AL-8845 • Reefer</div><div class="text-slate-500">Chicago, IL → Columbus, OH • $1,180</div></div>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Dispatched</span>
+                </div>
+              </div>
+              <div id="lock-dispatch" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
+                <div class="text-2xl mb-1">🔒</div>
+                <div class="font-bold text-[#0B3C5D] text-sm">Freight Dispatch Module Locked</div>
+                <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Dispatch & Route Coordination to manage live loads & check-calls.</p>
+                <button onclick="unlockAndBuy('srv-dispatch')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
+              </div>
+            </div>
+
+            <!-- Module 2: Live GPS Tracking System -->
+            <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
+              <div class="flex justify-between items-center mb-3">
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#D97706]">Software & ELD</div>
+                  <h3 class="font-extrabold text-[#0B3C5D] text-base">Live Fleet GPS Tracking</h3>
+                </div>
+                <span id="badge-eld" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
+              </div>
+              <div class="bg-[#0B3C5D]/5 rounded-lg p-3 border border-slate-200 space-y-2 text-xs">
+                <div class="flex justify-between font-bold text-[#0B3C5D]">
+                  <span>Truck #104 (TX Plate)</span>
+                  <span id="gps-status-104" class="text-emerald-700">● Live Moving</span>
+                </div>
+                <div class="text-slate-600">Coordinates: <span id="gps-coords-104" class="font-mono font-semibold">32.7767° N, 96.7970° W</span></div>
+                <div class="text-slate-600">Speed: <span id="gps-speed-104" class="font-bold">64 mph</span> • Next Stop: Shreveport, LA</div>
+                <button type="button" onclick="refreshGPS()" class="mt-1 px-3 py-1 rounded bg-[#0B3C5D] text-white text-[11px] font-bold">↻ Ping Live GPS</button>
+              </div>
+              <div id="lock-eld" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
+                <div class="text-2xl mb-1">🔒</div>
+                <div class="font-bold text-[#0B3C5D] text-sm">Live GPS & ELD Module Locked</div>
+                <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Fleet Management & ELD Setup to activate live GPS tracking.</p>
+                <button onclick="unlockAndBuy('srv-eld')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
+              </div>
+            </div>
+
+            <!-- Module 3: Account & Compliance Audit -->
+            <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
+              <div class="flex justify-between items-center mb-3">
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#D97706]">Compliance & Back-Office</div>
+                  <h3 class="font-extrabold text-[#0B3C5D] text-base">Account & ELD Audit Checklist</h3>
+                </div>
+                <span id="badge-compliance" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between p-2.5 rounded bg-emerald-50 border border-emerald-200">
+                  <span class="font-semibold text-emerald-900">✓ Broker Packet & W-9 Verified</span><span class="text-emerald-700 font-bold">PASS</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded bg-emerald-50 border border-emerald-200">
+                  <span class="font-semibold text-emerald-900">✓ DQ File & Medical Cards</span><span class="text-emerald-700 font-bold">PASS</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded bg-amber-50 border border-amber-200">
+                  <span class="font-semibold text-amber-900">⚠ IFTA Q4 Mileage Export</span><span class="text-amber-700 font-bold">REVIEW</span>
+                </div>
+              </div>
+              <div id="lock-compliance" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
+                <div class="text-2xl mb-1">🔒</div>
+                <div class="font-bold text-[#0B3C5D] text-sm">Compliance Audit Module Locked</div>
+                <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Carrier Compliance Admin to run audits & DQ checklists.</p>
+                <button onclick="unlockAndBuy('srv-compliance')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
+              </div>
+            </div>
+
+            <!-- Module 4: Marketing & Lead Gen Tracker -->
+            <div class="relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden">
+              <div class="flex justify-between items-center mb-3">
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#D97706]">Marketing & Lead Gen</div>
+                  <h3 class="font-extrabold text-[#0B3C5D] text-base">Shipper Lead Funnel Tracker</h3>
+                </div>
+                <span id="badge-marketing" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">🔒 Locked</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-[#0B3C5D]">14</div><div class="text-[10px] text-slate-500">New Inquiries</div></div>
+                <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-[#D97706]">5</div><div class="text-[10px] text-slate-500">Qualified RFPs</div></div>
+                <div class="p-3 rounded-lg bg-[#F4F6F8]"><div class="text-xl font-extrabold text-emerald-700">2</div><div class="text-[10px] text-slate-500">Closed Lanes</div></div>
+              </div>
+              <div id="lock-marketing" class="absolute inset-0 bg-white/80 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10">
+                <div class="text-2xl mb-1">🔒</div>
+                <div class="font-bold text-[#0B3C5D] text-sm">Lead Gen Module Locked</div>
+                <p class="text-[11px] text-slate-600 mt-1 mb-3">Purchase Logistics Marketing & Lead Gen to track shipper inquiries.</p>
+                <button onclick="unlockAndBuy('srv-marketing')" class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#b45309] text-white text-xs font-bold shadow">Buy This Service →</button>
+              </div>
             </div>
           </div>
 
@@ -1341,6 +1353,60 @@
 
     window.currentUser = null;
     let confirmationResult = null;
+    let pendingCheckoutAfterAuth = false;
+
+    window.handleAuthSubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('a-email').value;
+      const password = document.getElementById('a-password').value;
+      try {
+        if (isSignupMode) {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'main'), {
+            name: document.getElementById('a-name').value,
+            company: document.getElementById('a-company').value,
+            phone: document.getElementById('a-phone-signup').value,
+            usdot: document.getElementById('a-usdot').value,
+            email,
+            createdAt: new Date().toISOString()
+          });
+          notify('Account created! Welcome to your Client Portal.');
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          notify('Signed in successfully!');
+        }
+        showPage('dashboard');
+      } catch (err) {
+        notify(err.message);
+      }
+    };
+
+    window.handleGoogleLogin = async () => {
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        notify('Signed in with Google!');
+        showPage('dashboard');
+      } catch (err) {
+        notify(err.message);
+      }
+    };
+
+    window.handleSignOut = async () => {
+      try {
+        await signOut(auth);
+        window.currentUser = null;
+        window.purchasedServices.clear();
+        auditDemoUnlocked = false;
+        const demoBtn = document.getElementById('demo-unlock-btn');
+        if (demoBtn) demoBtn.textContent = '🔓 Preview All Modules (Demo)';
+        updateModuleLocks();
+        document.getElementById('portal-btn').textContent = 'Client Portal';
+        showPage('home');
+        notify('Signed out safely.');
+      } catch (err) {
+        notify(err.message);
+      }
+    };
 
     onAuthStateChanged(auth, (user) => {
       window.currentUser = user;
