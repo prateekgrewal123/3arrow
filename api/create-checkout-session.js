@@ -17,6 +17,12 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
+  if (!process.env.STRIPE_SECRET_KEY) {
+    return res.status(500).json({
+      error: 'STRIPE_SECRET_KEY is not set in Vercel Environment Variables. Add it with Key = STRIPE_SECRET_KEY and Redeploy.'
+    });
+  }
+
   try {
     const { items, customerEmail, orderId, successUrl, cancelUrl } = req.body;
 
@@ -43,7 +49,7 @@ export default async function handler(req, res) {
       customer_email: customerEmail || undefined,
       client_reference_id: orderId || undefined,
       line_items,
-      success_url: successUrl || 'https://3arrowservices.com/#dashboard?payment=success',
+      success_url: successUrl || `https://3arrowservices.com/thank-you.html?orderId=${encodeURIComponent(orderId || '')}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: cancelUrl || 'https://3arrowservices.com/#quote?payment=cancelled',
       payment_intent_data: {
         statement_descriptor: '3 ARROW LOGISTICS',
